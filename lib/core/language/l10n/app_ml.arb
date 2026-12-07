@@ -1,0 +1,105 @@
+
+{
+  "@@locale": "ml",
+
+
+
+"enter":"നൽകുക",
+  "your":"നിങ്ങളുടെ",
+  "mobile":"മൊബൈൽ",
+
+
+
+  "appName": "സെന്റ് മേരീസ് ഇടവക",
+
+  "welcomeBack": "തിരികെ സ്വാഗതം",
+  "signIn": "സൈൻ ഇൻ",
+  "sendOtp": "OTP അയക്കുക",
+  "password": "പാസ്‌വേഡ്",
+
+  "memberId":"അംഗത്വ നമ്പർ",
+  "email":"ഇമെയിൽ",
+  "password":"പാസ്‌വേഡ്",
+
+
+  
+
+  "mobileNumberHint":"രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ",
+  "verifyNumber": "നിങ്ങളുടെ നമ്പർ സ്ഥിരീകരിക്കുക",
+  "enterOtpDescription": "നിങ്ങളുടെ രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പറിലേക്ക് അയച്ച 6 അക്ക കോഡ് നൽകുക.",
+  "verifyContinue": "സ്ഥിരീകരിച്ച് തുടരുക",
+  "resendCode": "കോഡ് വീണ്ടും അയക്കുക",
+
+  "dontYouHaveAnAccount":"നിങ്ങൾക്ക് അക്കൗണ്ട് ഇല്ലേ?",
+
+  "familyRegistration": "കുടുംബ രജിസ്ട്രേഷൻ അഭ്യർത്ഥന",
+  "newMemberRegistration": "പുതിയ അംഗ രജിസ്ട്രേഷൻ",
+  "pendingVerification": "പാരിഷ് ഓഫീസ് ക്ലാർക്ക് പരിശോധിക്കുന്നതുവരെ നിങ്ങളുടെ അപേക്ഷ കാത്തിരിപ്പിലായിരിക്കും.",
+
+  "fullName": "പൂർണ്ണമായ പേര്",
+  "enterFullName": "പൂർണ്ണമായ പേര് നൽകുക",
+  "mobileNumber": "മൊബൈൽ നമ്പർ",
+  "registeredMobile": "രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ",
+  "houseName": "വീട്ടുപേര്",
+  "enterHouseName": "വീട്ടുപേര് നൽകുക",
+  "wardUnit": "വാർഡ് / യൂണിറ്റ്",
+  "selectWard": "വാർഡ് തിരഞ്ഞെടുക്കുക",
+  "address": "വിലാസം",
+  "currentAddress": "നിലവിലെ താമസ വിലാസം",
+  "familyMembers": "കുടുംബാംഗങ്ങൾ",
+  "familyMembersHint": "പേരുകളും ബന്ധങ്ങളും",
+  "submitRegistration": "രജിസ്ട്രേഷൻ അഭ്യർത്ഥന സമർപ്പിക്കുക",
+
+  "requiredFields": "ദയവായി എല്ലാ ഫീൽഡുകളും പൂരിപ്പിക്കുക",
+  "cancel": "റദ്ദാക്കുക",
+  "save": "സേവ് ചെയ്യുക",
+  "back": "തിരികെ",
+
+  "secondSundayAdvent": "ആഗമനകാലത്തിലെ രണ്ടാം ഞായർ",
+  "peaceBeWithYou": "സമാധാനം നിങ്ങളോടുകൂടെ, {name}",
+  "@peaceBeWithYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stayConnected": "നിങ്ങളുടെ ഇടവകയുമായും സമൂഹവുമായും ബന്ധപ്പെട്ടു തുടരുക.",
+  "liveHolyQurbana": "തത്സമയം · വിശുദ്ധ കുർബാന",
+  "joinLiveCelebration": "ഇടവക പള്ളിയിൽ നിന്നുള്ള തത്സമയ ശുശ്രൂഷയിൽ പങ്കെടുക്കുക.",
+  "watchLive": "തത്സമയം കാണുക",
+  "quickAccess": "വേഗത്തിലുള്ള സേവനങ്ങൾ",
+  "digitalMemberId": "ഡിജിറ്റൽ അംഗത്വ കാർഡ്",
+  "qrMembershipCard": "നിങ്ങളുടെ QR അംഗത്വ കാർഡ്",
+  "offeringsPay": "കാഴ്ചകളും പണമടയ്ക്കലും",
+  "duesContributions": "കുടിശ്ശികകളും സംഭാവനകളും",
+  "massIntentionBooking": "കുർബാന നിയോഗം",
+  "rememberInPrayer": "പ്രാർത്ഥനയിൽ ഒരാളെ ഓർക്കുക",
+  "facilityRental": "സൗകര്യങ്ങളുടെ പട്ടിക",
+  "bookHallsItems": "ഹാളുകളും മറ്റ് സാധനങ്ങളും ബുക്ക് ചെയ്യുക",
+  "prayerRequests": "പ്രാർത്ഥനാ അഭ്യർത്ഥനകൾ",
+  "sharePrayerIntention": "പ്രാർത്ഥനാ നിയോഗം പങ്കുവെക്കുക",
+  "certificateRequest": "സർട്ടിഫിക്കറ്റ് അപേക്ഷ",
+  "applyCertificates": "സർട്ടിഫിക്കറ്റുകൾക്ക് അപേക്ഷിക്കുക",
+  "todaysMassServices": "ഇന്നത്തെ വിശുദ്ധ കുർബാനയും ശുശ്രൂഷകളും",
+  "morningHolyQurbana": "രാവിലെ വിശുദ്ധ കുർബാന",
+  "mainChurch": "പ്രധാന പള്ളി",
+  "today": "ഇന്ന്",
+  "eveningPrayer": "സായാഹ്ന പ്രാർത്ഥന",
+  "parishAnnouncements": "ഇടവക അറിയിപ്പുകൾ",
+  "parishFeastPreparation": "ഇടവക തിരുനാൾ ഒരുക്കങ്ങൾ",
+  "volunteerMeeting": "സന്നദ്ധ പ്രവർത്തകരുടെ യോഗം · പാരിഷ് ഹാൾ",
+  "newLabel": "പുതിയത്",
+  "obituaryNotice": "മരണ അറിയിപ്പ്",
+  "prayerfulRemembrance": "പ്രാർത്ഥനാപൂർവ്വമായ അനുസ്മരണവും സംസ്കാര വിവരങ്ങളും",
+  "notice": "അറിയിപ്പ്",
+  "greetings": "ആശംസകൾ",
+  "birthdayWishes": "ജന്മദിനാശംസകൾ",
+  "birthdayBlessings": "ഈ വിശേഷദിനത്തിൽ ദൈവാനുഗ്രഹങ്ങൾ നേരുന്നു 🎂",
+
+  "home": "ഹോം",
+  "media": "മീഡിയ",
+  "pay": "പണമടയ്ക്കൽ",
+  "calendar": "കലണ്ടർ",
+  "profile": "പ്രൊഫൈൽ"
+}

@@ -1,0 +1,102 @@
+
+{
+  "@@locale": "en",
+
+
+
+ 
+   "enter":"Enter",
+  "your":"Your",
+  "mobile":"Mobile",
+
+  "appName": "St. Mary's Parish",
+
+  "welcomeBack": "Welcome back",
+  "signIn": "Sign In",
+  "sendOtp": "Send OTP",
+  "password": "Password",
+
+ "memberId":"Member ID",
+  "email":"email",
+
+"password":"Password",
+
+  "mobileNumberHint":"Registered mobile number",
+  "verifyNumber": "Verify your number",
+  "enterOtpDescription": "Enter the 6-digit code sent to your registered mobile number.",
+  "verifyContinue": "Verify & Continue",
+  "resendCode": "Resend code",
+
+
+"dontYouHaveAnAccount":"Don't you have an account?",
+  "familyRegistration": "Family Registration Request",
+  "newMemberRegistration": "New member registration",
+  "pendingVerification": "Your request remains pending until verified by the Parish Office Clerk.",
+
+  "fullName": "Full name",
+  "enterFullName": "Enter full name",
+  "mobileNumber": "Mobile number",
+  "registeredMobile": "Registered mobile",
+  "houseName": "House name (Veettu Peru)",
+  "enterHouseName": "Enter house name",
+  "wardUnit": "Ward / Unit",
+  "selectWard": "Select ward",
+  "address": "Address",
+  "currentAddress": "Current residential address",
+  "familyMembers": "Family members",
+  "familyMembersHint": "Names and relationships",
+  "submitRegistration": "Submit Registration Request",
+
+  "requiredFields": "Please fill in all the fields",
+  "cancel": "Cancel",
+  "save": "Save",
+  "back": "Back",
+
+  "secondSundayAdvent": "Second Sunday of Advent",
+  "peaceBeWithYou": "Peace be with you, {name}",
+  "@peaceBeWithYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stayConnected": "Stay connected with your parish and community.",
+  "liveHolyQurbana": "LIVE NOW · HOLY QURBANA",
+  "joinLiveCelebration": "Join the live celebration from the parish church.",
+  "watchLive": "Watch Live",
+  "quickAccess": "Quick access",
+  "digitalMemberId": "Digital Member ID",
+  "qrMembershipCard": "Your QR membership card",
+  "offeringsPay": "Offerings & Pay",
+  "duesContributions": "Dues and contributions",
+  "massIntentionBooking": "Mass Intention Booking",
+  "rememberInPrayer": "Remember someone in prayer",
+  "facilityRental": "Facility Rental Catalog",
+  "bookHallsItems": "Book halls and items",
+  "prayerRequests": "Prayer Requests",
+  "sharePrayerIntention": "Share a prayer intention",
+  "certificateRequest": "Certificate Request",
+  "applyCertificates": "Apply for certificates",
+  "todaysMassServices": "Today's Holy Mass & services",
+  "morningHolyQurbana": "Morning Holy Qurbana",
+  "mainChurch": "Main Church",
+  "today": "Today",
+  "eveningPrayer": "Evening Prayer",
+  "parishAnnouncements": "Parish announcements",
+  "parishFeastPreparation": "Parish Feast preparation",
+  "volunteerMeeting": "Volunteer coordination meeting · Parish Hall",
+  "newLabel": "New",
+  "obituaryNotice": "Obituary notice",
+  "prayerfulRemembrance": "Prayerful remembrance and funeral details",
+  "notice": "Notice",
+  "greetings": "Greetings",
+  "birthdayWishes": "Birthday wishes",
+  "birthdayBlessings": "Wishing you blessings on your special day 🎂",
+  
+  "home": "Home",
+  "media": "Media",
+  "pay": "Pay",
+  "calendar": "Calendar",
+  "profile": "Profile"
+}
