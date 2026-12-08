@@ -4,6 +4,7 @@ import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
 import 'package:church_user/shared/app_bar/app_bar.dart';
+import 'package:church_user/shared/app_bottom_sheet/app_bottom_sheet.dart';
 
 import 'package:church_user/shared/app_textfields/app_password_fields.dart';
 import 'package:church_user/shared/app_textfields/app_textfields.dart';
@@ -53,8 +54,14 @@ class _LoginPageState extends State<LoginPage>
     super.dispose();
   }
 
+  void changeLanguage(String languageCode){
+    context.read<LanguageBloc>().add(ChangeLanguageEvent(languageCode: languageCode));
+    context.pop();
+  }
+
   @override
   Widget build(BuildContext context) {
+          final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppAppBar(
@@ -63,12 +70,21 @@ class _LoginPageState extends State<LoginPage>
         actions: [
           IconButton(
             onPressed: () {
-              //currently  only  change to  malayalam
-              context.read<LanguageBloc>().add(
-                ChangeLanguageEvent(languageCode: 'ml'),
-              );
+              //showing language bottom sheet
+              AppBottomSheet.show(context: context, title: l10n!.chooseLanguage, child: Column(children: [
+                ListTile(title: Text(l10n.english),onTap:(){
+                  changeLanguage('en');
+                } ),
+                ListTile(title: Text(l10n.malayalam),
+                onTap: (){
+                  changeLanguage('ml');
+                },
+                ),
+              ],));
+
+           
             },
-            icon: Icon(Icons.language_outlined),
+            icon: Icon(Icons.translate_outlined),
           ),
         ],
       ),
@@ -101,7 +117,7 @@ class _LoginPageState extends State<LoginPage>
 
                           // Welcome heading
                           Text(
-                            AppLocalizations.of(context)!.welcomeBack,
+                            l10n!.welcomeBack,
                             textAlign: TextAlign.center,
                             style: AppFonts.heading1.copyWith(
                               color: AppColors.primaryDark,
@@ -142,8 +158,8 @@ class _LoginPageState extends State<LoginPage>
                               ),
                               unselectedLabelStyle: AppFonts.caption,
                               tabs:  [
-                                Tab(text: AppLocalizations.of(context)!.mobile),
-                                Tab(text: '${AppLocalizations.of(context)!.memberId} / ${AppLocalizations.of(context)!.email}'),
+                                Tab(text: l10n!.mobile),
+                                Tab(text: '${l10n!.memberId} / ${l10n!.email}'),
                               ],
                             ),
                           ),
@@ -166,7 +182,7 @@ class _LoginPageState extends State<LoginPage>
                                       children: [
                                         if (isMobile) ...[
                                           AppTextField(
-                                            label: AppLocalizations.of(context)!
+                                            label: l10n!
                                                 .mobileNumberHint,
                                             controller: mobileController,
                                             hint: '+91 98765 43210',
@@ -180,10 +196,10 @@ class _LoginPageState extends State<LoginPage>
                                             builder: (context, state) {
                                               return AppTextField(
                                                 label:
-                                                    '${AppLocalizations.of(context)!.memberId}/ ${AppLocalizations.of(context)!.email}',
+                                                    '${l10n!.memberId}/ ${l10n!.email}',
                                                 controller: memberController,
                                                 hint:
-                                                    state.locale == Locale('en')?"Enter your Member ID or Email":"${"${AppLocalizations.of(context)!.your} "}${AppLocalizations.of(context)!.memberId}/${"${AppLocalizations.of(context)!.email} "}${AppLocalizations.of(context)!.enter}",
+                                                    state.locale == Locale('en')?"Enter your Member ID or Email":"${"${l10n!.your} "}${l10n!.memberId}/${"${l10n!.email} "}${l10n!.enter}",
                                                 keyboardType:
                                                     TextInputType.emailAddress,
                                               );
@@ -198,10 +214,10 @@ class _LoginPageState extends State<LoginPage>
                                             builder: (context, state) {
                                               return AppPasswordField(
                                                 label:
-                                                    AppLocalizations.of(context)!.password,
+                                                    l10n!.password,
                                                 controller: passwordController,
                                                 hint:
-                                                    state.locale == Locale('en')?"Enter your password":"${"${AppLocalizations.of(context)!.your} "}${AppLocalizations.of(context)!.password+" "}${AppLocalizations.of(context)!.enter}",
+                                                    state.locale == Locale('en')?"Enter your password":"${"${l10n!.your} "}${"${l10n!.password} "}${l10n!.enter}",
                                             
                                               );
                                             },
@@ -220,42 +236,45 @@ class _LoginPageState extends State<LoginPage>
                                     height: AppSizes.buttonHeight * 0.9,
                                     child: ElevatedButton(
                                       onPressed: () {
-                                        if (isMobile) {
-                                          if (mobileController.text
-                                              .trim()
-                                              .isEmpty) {
-                                            _showMessage(
-                                              'Please enter your mobile number',
-                                            );
-                                            return;
-                                          } else {
-                                            //for otp  page
-                                            // context.push(AppRoutesConstants.verifyNumberPage);
-                                            context.push(
+                                         context.push(
                                               AppRoutesConstants.homePage,
                                             );
-                                          }
+                                        // if (isMobile) {
+                                        //   if (mobileController.text
+                                        //       .trim()
+                                        //       .isEmpty) {
+                                        //     _showMessage(
+                                        //       'Please enter your mobile number',
+                                        //     );
+                                        //     return;
+                                        //   } else {
+                                        //     //for otp  page
+                                        //     // context.push(AppRoutesConstants.verifyNumberPage);
+                                        //     context.push(
+                                        //       AppRoutesConstants.homePage,
+                                        //     );
+                                        //   }
 
-                                          // TODO: Call OTP API.
-                                        } else {
-                                          if (memberController.text
-                                              .trim()
-                                              .isEmpty) {
-                                            _showMessage(
-                                              'Please enter your Member ID or Email',
-                                            );
-                                            return;
-                                          }
+                                        //   // TODO: Call OTP API.
+                                        // } else {
+                                        //   if (memberController.text
+                                        //       .trim()
+                                        //       .isEmpty) {
+                                        //     _showMessage(
+                                        //       'Please enter your Member ID or Email',
+                                        //     );
+                                        //     return;
+                                        //   }
 
-                                          if (passwordController.text.isEmpty) {
-                                            _showMessage(
-                                              'Please enter your password',
-                                            );
-                                            return;
-                                          }
+                                        //   if (passwordController.text.isEmpty) {
+                                        //     _showMessage(
+                                        //       'Please enter your password',
+                                        //     );
+                                        //     return;
+                                        //   }
 
-                                          // TODO: Call login API.
-                                        }
+                                        //   // TODO: Call login API.
+                                        // }
                                       },
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: AppColors.primary,
@@ -269,9 +288,9 @@ class _LoginPageState extends State<LoginPage>
                                       ),
                                       child: Text(
                                         isMobile
-                                            ? AppLocalizations.of(context)!
+                                            ? l10n!
                                                   .sendOtp
-                                            : AppLocalizations.of(context)!
+                                            : l10n!
                                                   .signIn,
                                         style: AppFonts.button,
                                       ),
@@ -290,7 +309,7 @@ class _LoginPageState extends State<LoginPage>
                               alignment: WrapAlignment.center,
                               children: [
                                 Text(
-                                  AppLocalizations.of(context)!
+                                  l10n!
                                       .dontYouHaveAnAccount,
                                   style: AppFonts.caption,
                                 ),
@@ -301,7 +320,7 @@ class _LoginPageState extends State<LoginPage>
                                     );
                                   },
                                   child: Text(
-                                    AppLocalizations.of(context)!
+                                    l10n!
                                         .familyRegistration,
 
                                     style: AppFonts.caption.copyWith(

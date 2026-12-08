@@ -46,6 +46,8 @@ dependencies:
   intl: any
   shared_preferences: 
 
+  cupertino_ui: any
+  bloc: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

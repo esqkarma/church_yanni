@@ -1,7 +1,9 @@
 
+import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -24,7 +26,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         IconButton(
           onPressed: () {
-            // TODO: Open notifications.
+           context.push(AppRoutesConstants.homePage+AppRoutesConstants.notificationPage);
           },
           icon: const Icon(
             Icons.notifications_none_rounded,

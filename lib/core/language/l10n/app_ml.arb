@@ -20,6 +20,9 @@
   "memberId":"അംഗത്വ നമ്പർ",
   "email":"ഇമെയിൽ",
   "password":"പാസ്‌വേഡ്",
+  "chooseLanguage":"ഭാഷ തിരഞ്ഞെടുക്കുക",
+  "malayalam":"മലയാളം",
+  "english":"English",
 
 
   
@@ -101,5 +104,46 @@
   "media": "മീഡിയ",
   "pay": "പണമടയ്ക്കൽ",
   "calendar": "കലണ്ടർ",
-  "profile": "പ്രൊഫൈൽ"
+  "profile": "പ്രൊഫൈൽ",
+
+
+  "notificationInbox": "അറിയിപ്പുകൾ",
+  "all": "എല്ലാം",
+  "notices": "അറിയിപ്പുകൾ",
+  "payments": "പണമിടപാടുകൾ",
+
+
+
+  "liveAndMedia": "തത്സമയവും മീഡിയയും",
+  "memberServices": "സെന്റ് മേരീസ് ഇടവക · അംഗങ്ങളുടെ സേവനങ്ങൾ",
+  "liveStream": "തത്സമയ സംപ്രേഷണം",
+  "worshipTogether": "നമുക്ക് ഒരുമിച്ച് ആരാധിക്കാം",
+  "watchParishServices": "ഇടവക ശുശ്രൂഷകൾ തത്സമയം കാണുകയും റെക്കോർഡ് ചെയ്ത സന്ദേശങ്ങൾ ആസ്വദിക്കുകയും ചെയ്യുക.",
+  "liveNowHolyQurbana": "ഇപ്പോൾ തത്സമയം · വിശുദ്ധ കുർബാന",
+  "mainChurch": "പ്രധാന ദേവാലയം",
+  "watchCurrentStream": "നിലവിലെ തത്സമയ സംപ്രേഷണം കാണുക",
+  "watchLive": "തത്സമയം കാണുക",
+  "exploreMedia": "മീഡിയ പര്യവേക്ഷണം ചെയ്യുക",
+  "recordedSermons": "റെക്കോർഡ് ചെയ്ത പ്രസംഗങ്ങൾ",
+  "pastServicesAndTalks": "മുൻകാല ശുശ്രൂഷകളും പ്രഭാഷണങ്ങളും",
+  "audioPrayerLibrary": "ഓഡിയോ പ്രാർത്ഥനാ ശേഖരം",
+  "prayersAndNovenas": "പ്രാർത്ഥനകളും നൊവേനകളും",
+  "upcomingStreams": "വരാനിരിക്കുന്ന തത്സമയ സംപ്രേഷണങ്ങൾ",
+  "parishNovena": "ഇടവക നൊവേന",
+  "friday": "വെള്ളിയാഴ്ച",
+  "annualParishFeast": "വാർഷിക ഇടവക തിരുനാൾ",
+  "nextSunday": "അടുത്ത ഞായറാഴ്ച",
+  "remindMe": "എന്നെ ഓർമ്മിപ്പിക്കുക",
+
+  
+
+  "recordedSermons": "റെക്കോർഡ് ചെയ്ത പ്രസംഗങ്ങൾ",
+  "recordedVideoArchive": "റെക്കോർഡ് ചെയ്ത വീഡിയോകളുടെ ശേഖരം",
+  "search": "തിരയുക",
+  "searchSermonsHint": "തീയതി, വൈദികൻ / പ്രഭാഷകൻ അല്ലെങ്കിൽ പരിപാടിയുടെ പേര്",
+  "category": "വിഭാഗം",
+  "allCategories": "എല്ലാ വിഭാഗങ്ങളും",
+  "noSermonsFound": "പ്രസംഗങ്ങളൊന്നും കണ്ടെത്തിയില്ല"
+
+
 }

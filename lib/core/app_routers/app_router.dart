@@ -5,8 +5,10 @@ import 'package:church_user/features/authentication/presentation/pages/registrat
 import 'package:church_user/features/calendar_page/presentation/pages/calendar_page.dart';
 import 'package:church_user/features/home/presentation/pages/home_page.dart';
 import 'package:church_user/features/media_page/presentation/pages/media_page.dart';
+import 'package:church_user/features/notification_page/presentation/pages/notification_page.dart';
 import 'package:church_user/features/payment_page/presentation/pages/pyament_page.dart';
 import 'package:church_user/features/profile_page/presentation/pages/profile_page.dart';
+import 'package:church_user/features/recoreded_media_page/presentation/pages/recorded_media_page.dart';
 import 'package:church_user/shared/bottom_nav_bar/bottom_nav_bar.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,11 +17,17 @@ class AppRouter {
   static GoRouter goRoute = GoRouter(
     initialLocation: AppRoutesConstants.login,
     routes: [
+        GoRoute(path: AppRoutesConstants.recordedMediaPage,builder: (context,state){
+          return RecordedSermonsPage();
+        }),
 StatefulShellRoute.indexedStack(
   builder: (context, state, navigationShell) => Scaffold(
+   
     body: navigationShell,
     bottomNavigationBar: BottomNavBar(navigationShell: navigationShell),),
   branches: [
+
+  
 
     StatefulShellBranch(routes: [
 
@@ -28,6 +36,12 @@ StatefulShellRoute.indexedStack(
         builder: (context, state) {
           return HomePage();
         },
+        routes: [
+          GoRoute(path: AppRoutesConstants.notificationPage,
+          builder: (context, state) => NotificationPage(),
+          )
+        ]
+      
       ),
        
     ]),

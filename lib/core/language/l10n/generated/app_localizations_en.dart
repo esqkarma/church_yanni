@@ -40,6 +40,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get email => 'email';
 
   @override
+  String get chooseLanguage => 'Choose language.';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get malayalam => 'മലയാളം';
+
+  @override
   String get mobileNumberHint => 'Registered mobile number';
 
   @override
@@ -240,4 +249,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profile => 'Profile';
+
+  @override
+  String get notificationInbox => 'Notification Inbox';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get notices => 'Notices';
+
+  @override
+  String get payments => 'Payments';
+
+  @override
+  String get liveAndMedia => 'Live & Media';
+
+  @override
+  String get memberServices => 'St. Mary\'s Parish · Member services';
+
+  @override
+  String get liveStream => 'LIVE STREAM';
+
+  @override
+  String get worshipTogether => 'Worship together';
+
+  @override
+  String get watchParishServices =>
+      'Watch parish services and explore recorded messages.';
+
+  @override
+  String get liveNowHolyQurbana => 'Live now · Holy Qurbana';
+
+  @override
+  String get watchCurrentStream => 'Watch the current stream';
+
+  @override
+  String get exploreMedia => 'Explore media';
+
+  @override
+  String get recordedSermons => 'Recorded Sermons';
+
+  @override
+  String get pastServicesAndTalks => 'Past services and talks';
+
+  @override
+  String get audioPrayerLibrary => 'Audio Prayer Library';
+
+  @override
+  String get prayersAndNovenas => 'Prayers and novenas';
+
+  @override
+  String get upcomingStreams => 'Upcoming streams';
+
+  @override
+  String get parishNovena => 'Parish Novena';
+
+  @override
+  String get friday => 'Friday';
+
+  @override
+  String get annualParishFeast => 'Annual Parish Feast';
+
+  @override
+  String get nextSunday => 'Next Sunday';
+
+  @override
+  String get remindMe => 'Remind me';
+
+  @override
+  String get recordedVideoArchive => 'Recorded video archive';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get searchSermonsHint => 'Date, priest / preacher or event tag';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get noSermonsFound => 'No sermons found';
 }

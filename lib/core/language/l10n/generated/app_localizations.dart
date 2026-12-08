@@ -158,6 +158,24 @@ abstract class AppLocalizations {
   /// **'email'**
   String get email;
 
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose language.'**
+  String get chooseLanguage;
+
+  /// No description provided for @english.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get english;
+
+  /// No description provided for @malayalam.
+  ///
+  /// In en, this message translates to:
+  /// **'മലയാളം'**
+  String get malayalam;
+
   /// No description provided for @mobileNumberHint.
   ///
   /// In en, this message translates to:
@@ -547,6 +565,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get profile;
+
+  /// No description provided for @notificationInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Inbox'**
+  String get notificationInbox;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @notices.
+  ///
+  /// In en, this message translates to:
+  /// **'Notices'**
+  String get notices;
+
+  /// No description provided for @payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get payments;
+
+  /// No description provided for @liveAndMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Live & Media'**
+  String get liveAndMedia;
+
+  /// No description provided for @memberServices.
+  ///
+  /// In en, this message translates to:
+  /// **'St. Mary\'s Parish · Member services'**
+  String get memberServices;
+
+  /// No description provided for @liveStream.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE STREAM'**
+  String get liveStream;
+
+  /// No description provided for @worshipTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Worship together'**
+  String get worshipTogether;
+
+  /// No description provided for @watchParishServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch parish services and explore recorded messages.'**
+  String get watchParishServices;
+
+  /// No description provided for @liveNowHolyQurbana.
+  ///
+  /// In en, this message translates to:
+  /// **'Live now · Holy Qurbana'**
+  String get liveNowHolyQurbana;
+
+  /// No description provided for @watchCurrentStream.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the current stream'**
+  String get watchCurrentStream;
+
+  /// No description provided for @exploreMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore media'**
+  String get exploreMedia;
+
+  /// No description provided for @recordedSermons.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded Sermons'**
+  String get recordedSermons;
+
+  /// No description provided for @pastServicesAndTalks.
+  ///
+  /// In en, this message translates to:
+  /// **'Past services and talks'**
+  String get pastServicesAndTalks;
+
+  /// No description provided for @audioPrayerLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio Prayer Library'**
+  String get audioPrayerLibrary;
+
+  /// No description provided for @prayersAndNovenas.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayers and novenas'**
+  String get prayersAndNovenas;
+
+  /// No description provided for @upcomingStreams.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming streams'**
+  String get upcomingStreams;
+
+  /// No description provided for @parishNovena.
+  ///
+  /// In en, this message translates to:
+  /// **'Parish Novena'**
+  String get parishNovena;
+
+  /// No description provided for @friday.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get friday;
+
+  /// No description provided for @annualParishFeast.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Parish Feast'**
+  String get annualParishFeast;
+
+  /// No description provided for @nextSunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Sunday'**
+  String get nextSunday;
+
+  /// No description provided for @remindMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get remindMe;
+
+  /// No description provided for @recordedVideoArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded video archive'**
+  String get recordedVideoArchive;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @searchSermonsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Date, priest / preacher or event tag'**
+  String get searchSermonsHint;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All categories'**
+  String get allCategories;
+
+  /// No description provided for @noSermonsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No sermons found'**
+  String get noSermonsFound;
 }
 
 class _AppLocalizationsDelegate

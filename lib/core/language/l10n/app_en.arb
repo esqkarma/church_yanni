@@ -18,8 +18,11 @@
 
  "memberId":"Member ID",
   "email":"email",
-
 "password":"Password",
+"chooseLanguage":"Choose language.",
+"english":"English",
+"malayalam":"മലയാളം",
+
 
   "mobileNumberHint":"Registered mobile number",
   "verifyNumber": "Verify your number",
@@ -98,5 +101,48 @@
   "media": "Media",
   "pay": "Pay",
   "calendar": "Calendar",
-  "profile": "Profile"
+  "profile": "Profile",
+
+
+
+  "notificationInbox": "Notification Inbox",
+  "all": "All",
+  "notices": "Notices",
+  "payments": "Payments",
+
+
+
+  "liveAndMedia": "Live & Media",
+  "memberServices": "St. Mary's Parish · Member services",
+  "liveStream": "LIVE STREAM",
+  "worshipTogether": "Worship together",
+  "watchParishServices": "Watch parish services and explore recorded messages.",
+  "liveNowHolyQurbana": "Live now · Holy Qurbana",
+  "mainChurch": "Main Church",
+  "watchCurrentStream": "Watch the current stream",
+  "watchLive": "Watch Live",
+  "exploreMedia": "Explore media",
+  "recordedSermons": "Recorded Sermons",
+  "pastServicesAndTalks": "Past services and talks",
+  "audioPrayerLibrary": "Audio Prayer Library",
+  "prayersAndNovenas": "Prayers and novenas",
+  "upcomingStreams": "Upcoming streams",
+  "parishNovena": "Parish Novena",
+  "friday": "Friday",
+  "annualParishFeast": "Annual Parish Feast",
+  "nextSunday": "Next Sunday",
+  "remindMe": "Remind me",
+
+
+  
+
+  "recordedSermons": "Recorded Sermons",
+  "recordedVideoArchive": "Recorded video archive",
+  "search": "Search",
+  "searchSermonsHint": "Date, priest / preacher or event tag",
+  "category": "Category",
+  "allCategories": "All categories",
+  "noSermonsFound": "No sermons found"
+
+
 }

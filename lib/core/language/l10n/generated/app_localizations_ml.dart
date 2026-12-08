@@ -40,6 +40,15 @@ class AppLocalizationsMl extends AppLocalizations {
   String get email => 'ഇമെയിൽ';
 
   @override
+  String get chooseLanguage => 'ഭാഷ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get english => 'English';
+
+  @override
+  String get malayalam => 'മലയാളം';
+
+  @override
   String get mobileNumberHint => 'രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ';
 
   @override
@@ -187,7 +196,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get morningHolyQurbana => 'രാവിലെ വിശുദ്ധ കുർബാന';
 
   @override
-  String get mainChurch => 'പ്രധാന പള്ളി';
+  String get mainChurch => 'പ്രധാന ദേവാലയം';
 
   @override
   String get today => 'ഇന്ന്';
@@ -240,4 +249,90 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get profile => 'പ്രൊഫൈൽ';
+
+  @override
+  String get notificationInbox => 'അറിയിപ്പുകൾ';
+
+  @override
+  String get all => 'എല്ലാം';
+
+  @override
+  String get notices => 'അറിയിപ്പുകൾ';
+
+  @override
+  String get payments => 'പണമിടപാടുകൾ';
+
+  @override
+  String get liveAndMedia => 'തത്സമയവും മീഡിയയും';
+
+  @override
+  String get memberServices => 'സെന്റ് മേരീസ് ഇടവക · അംഗങ്ങളുടെ സേവനങ്ങൾ';
+
+  @override
+  String get liveStream => 'തത്സമയ സംപ്രേഷണം';
+
+  @override
+  String get worshipTogether => 'നമുക്ക് ഒരുമിച്ച് ആരാധിക്കാം';
+
+  @override
+  String get watchParishServices =>
+      'ഇടവക ശുശ്രൂഷകൾ തത്സമയം കാണുകയും റെക്കോർഡ് ചെയ്ത സന്ദേശങ്ങൾ ആസ്വദിക്കുകയും ചെയ്യുക.';
+
+  @override
+  String get liveNowHolyQurbana => 'ഇപ്പോൾ തത്സമയം · വിശുദ്ധ കുർബാന';
+
+  @override
+  String get watchCurrentStream => 'നിലവിലെ തത്സമയ സംപ്രേഷണം കാണുക';
+
+  @override
+  String get exploreMedia => 'മീഡിയ പര്യവേക്ഷണം ചെയ്യുക';
+
+  @override
+  String get recordedSermons => 'റെക്കോർഡ് ചെയ്ത പ്രസംഗങ്ങൾ';
+
+  @override
+  String get pastServicesAndTalks => 'മുൻകാല ശുശ്രൂഷകളും പ്രഭാഷണങ്ങളും';
+
+  @override
+  String get audioPrayerLibrary => 'ഓഡിയോ പ്രാർത്ഥനാ ശേഖരം';
+
+  @override
+  String get prayersAndNovenas => 'പ്രാർത്ഥനകളും നൊവേനകളും';
+
+  @override
+  String get upcomingStreams => 'വരാനിരിക്കുന്ന തത്സമയ സംപ്രേഷണങ്ങൾ';
+
+  @override
+  String get parishNovena => 'ഇടവക നൊവേന';
+
+  @override
+  String get friday => 'വെള്ളിയാഴ്ച';
+
+  @override
+  String get annualParishFeast => 'വാർഷിക ഇടവക തിരുനാൾ';
+
+  @override
+  String get nextSunday => 'അടുത്ത ഞായറാഴ്ച';
+
+  @override
+  String get remindMe => 'എന്നെ ഓർമ്മിപ്പിക്കുക';
+
+  @override
+  String get recordedVideoArchive => 'റെക്കോർഡ് ചെയ്ത വീഡിയോകളുടെ ശേഖരം';
+
+  @override
+  String get search => 'തിരയുക';
+
+  @override
+  String get searchSermonsHint =>
+      'തീയതി, വൈദികൻ / പ്രഭാഷകൻ അല്ലെങ്കിൽ പരിപാടിയുടെ പേര്';
+
+  @override
+  String get category => 'വിഭാഗം';
+
+  @override
+  String get allCategories => 'എല്ലാ വിഭാഗങ്ങളും';
+
+  @override
+  String get noSermonsFound => 'പ്രസംഗങ്ങളൊന്നും കണ്ടെത്തിയില്ല';
 }

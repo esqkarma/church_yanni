@@ -252,7 +252,7 @@ class _FamilyRegistrationPageState
             valueListenable: _selectedWard,
             builder: (context, selectedWard, child) {
               return DropdownButtonFormField<String>(
-                value: selectedWard,
+                initialValue: selectedWard,
                 isExpanded: true,
                 icon: Icon(
                   Icons.keyboard_arrow_down_rounded,

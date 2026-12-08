@@ -7,5 +7,7 @@ class AppRoutesConstants {
   static const String calendarPage = "/calendarPage";
   static const String profilePage = "/profilePage";
   static const String verifyNumberPage = "/verifyNumberPage";
+  static const String notificationPage = "/notificationPage";
+  static const String recordedMediaPage = "/recordedMediaPage";
 
 }
