@@ -9,5 +9,9 @@ class AppRoutesConstants {
   static const String verifyNumberPage = "/verifyNumberPage";
   static const String notificationPage = "/notificationPage";
   static const String recordedMediaPage = "/recordedMediaPage";
+  static const String familyDetailsPage = "/familyDetailsPage";
+  static const String updateProfilePage = "/updateProfilePage";
+  static const String sacramentalTimelinePage = "/sacramentalTimelinePage";
+  static const String bloodDonorsPage = "/bloodDonorsPage";
 
 }

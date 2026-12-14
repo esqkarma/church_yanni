@@ -31,7 +31,7 @@ class LanguageBloc extends Bloc<LanguageEvent, LanguageState> {
   Future<void> changeLanguage(ChangeLanguageEvent event,Emitter<LanguageState> emit) async{
    
     
-   emit(LanguageState(locale:state.locale.toString() =='en'? Locale('ml'):Locale('en')));
+   emit(LanguageState(locale: Locale(event.languageCode)));
   
     final LanguagePreferences languagePreferences = LanguagePreferences();
     languagePreferences.setLanguagePreferences(event.languageCode);

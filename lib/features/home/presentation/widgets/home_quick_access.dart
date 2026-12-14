@@ -1,8 +1,10 @@
 
+import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomeQuickAccessSection extends StatelessWidget {
@@ -57,6 +59,11 @@ class HomeQuickAccessSection extends StatelessWidget {
       ),
     ];
 
+    final navigations = [
+context.push(AppRoutesConstants.bloodDonorsPage)
+
+    ];
+
     return Padding(
       padding: EdgeInsets.only(top: AppSizes.marginLG),
       child: Column(
@@ -85,7 +92,7 @@ GridView.builder(
     return InkWell(
       borderRadius: BorderRadius.circular(AppSizes.radiusLG),
       onTap: () {
-        // TODO: Navigate to respective page.
+        navigations[index];
       },
       child: Container(
         padding: EdgeInsets.all(AppSizes.paddingSM),
