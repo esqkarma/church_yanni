@@ -6,8 +6,11 @@ import 'package:church_user/features/blood_donors_page/presentation/pages/blood_
 import 'package:church_user/features/calendar_page/presentation/pages/calendar_page.dart';
 import 'package:church_user/features/family_details_page/presentation/pages/family_details_page.dart';
 import 'package:church_user/features/home/presentation/pages/home_page.dart';
+import 'package:church_user/features/media_page/presentation/bloc/media_player_bloc.dart';
+import 'package:church_user/features/media_page/presentation/bloc/media_player_event.dart';
 import 'package:church_user/features/media_page/presentation/pages/example_media_palyer.dart';
 import 'package:church_user/features/media_page/presentation/pages/media_page.dart';
+import 'package:church_user/features/media_page/presentation/widgets/media_full_screen.dart';
 import 'package:church_user/features/notification_page/presentation/pages/notification_page.dart';
 import 'package:church_user/features/payment_page/presentation/pages/pyament_page.dart';
 import 'package:church_user/features/profile_page/presentation/pages/profile_page.dart';
@@ -15,8 +18,10 @@ import 'package:church_user/features/recoreded_media_page/presentation/pages/rec
 import 'package:church_user/features/sacramental_timeline_page/presentation/pages/sacramental_timeline_page.dart';
 import 'package:church_user/features/update_profile_page/presentation/pages/update_profile_page.dart';
 import 'package:church_user/shared/bottom_nav_bar/bottom_nav_bar.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 
 class AppRouter {
   static GoRouter goRoute = GoRouter(
@@ -56,7 +61,15 @@ StatefulShellRoute.indexedStack(
       GoRoute(
         path: AppRoutesConstants.mediaPage,
         builder: (context, state) {
-          return MediaPage();
+          return VisibilityDetector(key: const Key('media_player'), onVisibilityChanged: (info){
+            final bloc = context.read<MediaPlayerBloc>();
+            if(info.visibleFraction == 0)
+            {
+              bloc.add(PauseMedia());
+            }else {
+      bloc.add(PlayMedia());
+    }
+          }, child: MediaPage());
         },
       ),
        
@@ -115,7 +128,7 @@ StatefulShellRoute.indexedStack(
     GoRoute(
         path: AppRoutesConstants.login,
         builder: (context, state) {
-          return  ExampleMediaPalyer();
+          return  LoginPage();
         },
       ),
         GoRoute(
@@ -136,6 +149,15 @@ StatefulShellRoute.indexedStack(
           return  ParishBloodDonorsPage();
         },
       ),
+      GoRoute(
+  path: AppRoutesConstants.fullScreen,
+  builder: (context, state) {
+    return BlocProvider.value(
+      value: context.read<MediaPlayerBloc>(),
+      child: const FullScreenPlayerPage(),
+    );
+  },
+),
     ],
   );
 }

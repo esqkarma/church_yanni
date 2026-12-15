@@ -50,6 +50,8 @@ dependencies:
   bloc: any
   video_player: 
   qr_flutter: ^4.1.0
+  volume_controller: any
+  visibility_detector: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_fonts.dart';
@@ -16,6 +15,13 @@ class _ParishBloodDonorsPageState extends State<ParishBloodDonorsPage> {
   // Dropdown states
   String? _selectedBloodGroup = 'All groups';
   String? _selectedWard = 'All wards';
+
+@override
+  void initState() {
+debugPrintStack(label: 'BLOOD PAGE OPENED BY');
+    super.initState();
+  }
+
 
   @override
   Widget build(BuildContext context) {

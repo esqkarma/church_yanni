@@ -13,5 +13,6 @@ class AppRoutesConstants {
   static const String updateProfilePage = "/updateProfilePage";
   static const String sacramentalTimelinePage = "/sacramentalTimelinePage";
   static const String bloodDonorsPage = "/bloodDonorsPage";
+  static const String fullScreen = "/fullScreen'";
 
 }

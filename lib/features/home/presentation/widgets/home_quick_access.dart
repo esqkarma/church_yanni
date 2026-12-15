@@ -60,7 +60,6 @@ class HomeQuickAccessSection extends StatelessWidget {
     ];
 
     final navigations = [
-context.push(AppRoutesConstants.bloodDonorsPage)
 
     ];
 

@@ -1,113 +1,23 @@
-
-import 'dart:async';
-
-import 'package:flutter/material.dart';
+import 'package:church_user/core/app_routers/app_routes_constants.dart';
+import 'package:church_user/features/media_page/presentation/bloc/media_player_bloc.dart';
+import 'package:church_user/features/media_page/presentation/bloc/media_player_event.dart';
+import 'package:church_user/features/media_page/presentation/bloc/media_player_state.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:video_player/video_player.dart';
 
 class MediaPlayerWidget extends StatefulWidget {
-  const MediaPlayerWidget({super.key});
+  final bool isFullScreenMode;
+  const MediaPlayerWidget({super.key, this.isFullScreenMode = false});
 
   @override
   State<MediaPlayerWidget> createState() => _MediaPlayerWidgetState();
 }
 
 class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
-  late final VideoPlayerController controller;
-  late final Future<void> initializeFuture;
 
-  Timer? _hideTimer;
-
-  bool _isMuted = true;
-  bool _isFullscreen = false;
-  bool _showControls = true;
-  bool _isSeeking = false;
-  double _seekValue = 0;
-
-  @override
-  void initState() {
-    super.initState();
-
-    controller = VideoPlayerController.networkUrl(
-      Uri.parse(
-        'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4',
-      ),
-    );
-
-    initializeFuture = controller.initialize().then((_) async {
-      await controller.setVolume(0);
-      if (mounted) setState(() {});
-    });
-  }
-
-
-
-  void _showControlsTemporarily() {
-    _hideTimer?.cancel();
-
-    setState(() => _showControls = true);
-
-    if (!controller.value.isPlaying) return;
-
-    _hideTimer = Timer(const Duration(seconds: 3), () {
-      if (mounted && controller.value.isPlaying) {
-        setState(() => _showControls = false);
-      }
-    });
-  }
-
-  Future<void> _togglePlayback() async {
-    if (controller.value.isPlaying) {
-      await controller.pause();
-      _hideTimer?.cancel();
-      if (mounted) setState(() => _showControls = true);
-    } else {
-      if (controller.value.isCompleted) {
-        await controller.seekTo(Duration.zero);
-      }
-
-      await controller.play();
-      _showControlsTemporarily();
-    }
-  }
-
-  Future<void> _toggleMute() async {
-    final newMuted = !_isMuted;
-
-    setState(() => _isMuted = newMuted);
-
-    await controller.setVolume(newMuted ? 0 : 1);
-
-    _showControlsTemporarily();
-  }
-
-  Future<void> _toggleFullscreen() async {
-    if (_isFullscreen) {
-      await SystemChrome.setEnabledSystemUIMode(
-        SystemUiMode.edgeToEdge,
-      );
-      await SystemChrome.setPreferredOrientations([
-        DeviceOrientation.portraitUp,
-        DeviceOrientation.portraitDown,
-      ]);
-
-      if (mounted) Navigator.of(context).pop();
-    } else {
-      _hideTimer?.cancel();
-
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => _FullscreenVideoPage(
-            controller: controller,
-            isMuted: _isMuted,
-            onMute: _toggleMute,
-          ),
-        ),
-      );
-
-      _showControlsTemporarily();
-    }
-  }
 
   String _formatDuration(Duration duration) {
     final minutes = duration.inMinutes;
@@ -116,286 +26,255 @@ class _MediaPlayerWidgetState extends State<MediaPlayerWidget> {
     return '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 
-  @override
-  void dispose() {
-    _hideTimer?.cancel();
-    controller.dispose();
-    super.dispose();
+Future<void> _onFullScreenTap(BuildContext context) async {
+  final bloc = context.read<MediaPlayerBloc>();
+
+  if (widget.isFullScreenMode) {
+    context.pop();
+    return;
   }
 
+  if (bloc.state.isFullScreen) return;
+
+  bloc.add(EnterFullScreen());
+
+  await context.push(AppRoutesConstants.fullScreen);
+
+  bloc.add(ExitFullScreen());
+}
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<void>(
-      future: initializeFuture,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        }
+    return BlocBuilder<MediaPlayerBloc, MediaPlayerState>(
+      builder: (context, state) {
+        return FutureBuilder<void>(
+          future: state.initializeFuture,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            }
 
-        if (snapshot.hasError) {
-          return const Center(child: Text('Unable to load video'));
-        }
+            if (snapshot.hasError) {
+              return const Center(child: Text('Unable to load video'));
+            }
 
-        return _buildPlayer();
+            return _buildPlayer();
+          },
+        );
       },
     );
   }
+ Widget _buildPlayer() {
+  return BlocBuilder<MediaPlayerBloc, MediaPlayerState>(
+    builder: (context, state) {
+      final controller = state.controller;
+      if (controller == null) {
+        return const Center(child: CircularProgressIndicator());
+      }
 
-  Widget _buildPlayer() {
-    return Material(
-      color: Colors.transparent,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
-        child: AspectRatio(
-          aspectRatio: controller.value.aspectRatio,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              VideoPlayer(controller),
-        
-              GestureDetector(
-                behavior: HitTestBehavior.translucent,
-                onTap: _showControlsTemporarily,
-                child: const SizedBox.expand(),
-              ),
-        
-              ValueListenableBuilder(
-                valueListenable: controller,
-                builder: (context, value, child) {
-                  return AnimatedOpacity(
-                    opacity: _showControls ? 1 : 0,
-                    duration: const Duration(milliseconds: 250),
-                    child: IgnorePointer(
-                      ignoring: !_showControls,
-                      child: Stack(
-                        children: [
-                          // Center play / pause.
-                          Center(
-                            child: IconButton(
-                              onPressed: _togglePlayback,
-                              icon: Icon(
-                                value.isPlaying
-                                    ? Icons.pause
-                                    : Icons.play_arrow,
-                                color: Colors.white,
-                                size: 42,
-                              ),
-                            ),
-                          ),
-        
-                          // Bottom controls.
-                          Positioned(
-                            left: 8,
-                            right: 8,
-                            bottom: 4,
-                            child: Row(
+      final fs = widget.isFullScreenMode;
+
+      // Sizes that change between inline and fullscreen.
+      final playIconSize = fs ? 64.0 : 42.0;
+      final smallIconSize = fs ? 28.0 : 19.0;
+      final timeFontSize = fs ? 14.0 : 9.0;
+      final trackHeight = fs ? 4.0 : 3.0;
+      final thumbRadius = fs ? 7.0 : 2.5;
+      final overlayRadius = fs ? 16.0 : 7.0;
+      final sidePadding = fs ? 24.0 : 8.0;
+      final bottomPadding = fs ? 16.0 : 4.0;
+      final gap = fs ? 12.0 : 5.0;
+
+      return Material(
+        color: Colors.transparent,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(fs ? 0 : 10),
+          child: AspectRatio(
+            aspectRatio: controller.value.aspectRatio,
+            child: LayoutBuilder(
+              builder: (context, box) {
+                return Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    VideoPlayer(controller),
+
+                    // Tap area: toggle controls / double tap to skip.
+                    GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+                      onTap: () {
+                        final bloc = context.read<MediaPlayerBloc>();
+                        if (state.showControls) {
+                          bloc.add(HideControls());
+                          bloc.cancelControlsTimer();
+                        } else {
+                          bloc.resetControls();
+                        }
+                      },
+                      onDoubleTapDown: (details) {
+                        final bloc = context.read<MediaPlayerBloc>();
+                        if (details.localPosition.dx < box.maxWidth / 2) {
+                          bloc.add(SkipTime(skipLeft: true));
+                        } else {
+                          bloc.add(SkipTime(skipRight: true));
+                        }
+                      },
+                      child: const SizedBox.expand(),
+                    ),
+
+                    ValueListenableBuilder<VideoPlayerValue>(
+                      valueListenable: controller,
+                      builder: (context, value, child) {
+                        final maxMs = value.duration.inMilliseconds > 0
+                            ? value.duration.inMilliseconds.toDouble()
+                            : 1.0;
+                        final posMs = value.position.inMilliseconds
+                            .toDouble()
+                            .clamp(0.0, maxMs)
+                            .toDouble();
+                        final sliderValue = state.isSeeking
+                            ? state.seekValue.clamp(0.0, maxMs).toDouble()
+                            : posMs;
+
+                        return AnimatedOpacity(
+                          opacity: state.showControls ? 1 : 0,
+                          duration: const Duration(milliseconds: 250),
+                          child: IgnorePointer(
+                            ignoring: !state.showControls,
+                            child: Stack(
                               children: [
-                                Text(
-                                  '${_formatDuration(value.position)} - ${_formatDuration(value.duration)}',
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 9,
+                                // Center play / pause.
+                                Center(
+                                  child: IconButton(
+                                    iconSize: playIconSize,
+                                    onPressed: () => context
+                                        .read<MediaPlayerBloc>()
+                                        .add(ToggleController()),
+                                    icon: Icon(
+                                      value.isPlaying
+                                          ? Icons.pause
+                                          : Icons.play_arrow,
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
-        
-                                const SizedBox(width: 5),
-        
-                                Expanded(
-                                  child: SliderTheme(
-                                    data: SliderTheme.of(context).copyWith(
-                                      trackHeight: 3,
-                                      thumbShape:
-                                          const RoundSliderThumbShape(
-                                        enabledThumbRadius: 2.5,
+
+                                // Bottom controls (SafeArea keeps them off the notch).
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  bottom: 0,
+                                  child: SafeArea(
+                                    top: false,
+                                    child: Padding(
+                                      padding: EdgeInsets.only(
+                                        left: sidePadding,
+                                        right: sidePadding,
+                                        bottom: bottomPadding,
                                       ),
-                                      overlayShape:
-                                          const RoundSliderOverlayShape(
-                                        overlayRadius: 7,
-                                      ),
-                                      activeTrackColor: Colors.red,
-                                      inactiveTrackColor: Colors.white70,
-                                      thumbColor: Colors.white,
-                                    ),
-                                    child: Slider(
-                                      min: 0,
-                                      max: value.duration.inMilliseconds > 0
-                                          ? value.duration.inMilliseconds
-                                              .toDouble()
-                                          : 1,
-                                      value: _isSeeking
-                                          ? _seekValue
-                                          : value.position.inMilliseconds
-                                              .toDouble()
-                                              .clamp(
-                                                0,
-                                                value.duration.inMilliseconds
-                                                        .toDouble() >
-                                                    0
-                                                    ? value.duration
-                                                        .inMilliseconds
-                                                        .toDouble()
-                                                    : 1,
-                                              ),
-                                      onChangeStart: (v) {
-                                        _hideTimer?.cancel();
-                                        setState(() {
-                                          _isSeeking = true;
-                                          _seekValue = v;
-                                        });
-                                      },
-                                      onChanged: (v) {
-                                        setState(() => _seekValue = v);
-                                      },
-                                      onChangeEnd: (v) async {
-                                        await controller.seekTo(
-                                          Duration(
-                                            milliseconds: v.toInt(),
+                                      child: Row(
+                                        children: [
+                                          Text(
+                                            '${_formatDuration(value.position)} - ${_formatDuration(value.duration)}',
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: timeFontSize,
+                                            ),
                                           ),
-                                        );
-                                        setState(() => _isSeeking = false);
-                                        _showControlsTemporarily();
-                                      },
+                                          SizedBox(width: gap),
+                                          Expanded(
+                                            child: SliderTheme(
+                                              data: SliderTheme.of(context)
+                                                  .copyWith(
+                                                trackHeight: trackHeight,
+                                                thumbShape:
+                                                    RoundSliderThumbShape(
+                                                  enabledThumbRadius:
+                                                      thumbRadius,
+                                                ),
+                                                overlayShape:
+                                                    RoundSliderOverlayShape(
+                                                  overlayRadius: overlayRadius,
+                                                ),
+                                                activeTrackColor: Colors.red,
+                                                inactiveTrackColor:
+                                                    Colors.white70,
+                                                thumbColor: Colors.white,
+                                              ),
+                                              child: Slider(
+                                                min: 0,
+                                                max: maxMs,
+                                                value: sliderValue,
+                                                onChangeStart: (v) => context
+                                                    .read<MediaPlayerBloc>()
+                                                    .add(StartSeeking(v)),
+                                                onChanged: (v) => context
+                                                    .read<MediaPlayerBloc>()
+                                                    .add(UpdateSeekValue(v)),
+                                                onChangeEnd: (v) {
+                                                  final bloc = context
+                                                      .read<MediaPlayerBloc>();
+                                                  bloc.add(SeekToPosition(
+                                                    Duration(
+                                                      milliseconds: v.toInt(),
+                                                    ),
+                                                  ));
+                                                  bloc.resetControls();
+                                                },
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(width: gap),
+
+                                          // Mute / unmute.
+                                          GestureDetector(
+                                            behavior: HitTestBehavior.opaque,
+                                            onTap: () => context
+                                                .read<MediaPlayerBloc>()
+                                                .add(ToggleVolume()),
+                                            child: Padding(
+                                              padding: EdgeInsets.all(fs ? 6 : 2),
+                                              child: Icon(
+                                                state.isMuted
+                                                    ? Icons.volume_off
+                                                    : Icons.volume_up,
+                                                color: Colors.white,
+                                                size: smallIconSize,
+                                              ),
+                                            ),
+                                          ),
+
+                                          // Fullscreen / exit fullscreen.
+                                          GestureDetector(
+                                            behavior: HitTestBehavior.opaque,
+                                            onTap: () => _onFullScreenTap(context),
+                                            child: Padding(
+                                              padding: EdgeInsets.all(fs ? 6 : 2),
+                                              child: Icon(
+                                                fs
+                                                    ? Icons.fullscreen_exit
+                                                    : Icons.fullscreen,
+                                                color: Colors.white,
+                                                size: smallIconSize,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                ),
-        
-                                const SizedBox(width: 3),
-        
-                                // Mute / unmute.
-                                GestureDetector(
-                                  onTap: _toggleMute,
-                                  child: Icon(
-                                    _isMuted
-                                        ? Icons.volume_off
-                                        : Icons.volume_up,
-                                    color: Colors.white,
-                                    size: 19,
-                                  ),
-                                ),
-        
-                                const SizedBox(width: 8),
-        
-                                // Fullscreen.
-                                GestureDetector(
-                                  onTap: _toggleFullscreen,
-                                  child: const Icon(
-                                    Icons.fullscreen,
-                                    color: Colors.white,
-                                    size: 19,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _FullscreenVideoPage extends StatefulWidget {
-  final VideoPlayerController controller;
-  final bool isMuted;
-  final VoidCallback onMute;
-
-  const _FullscreenVideoPage({
-    required this.controller,
-    required this.isMuted,
-    required this.onMute,
-  });
-
-  @override
-  State<_FullscreenVideoPage> createState() =>
-      _FullscreenVideoPageState();
-}
-
-class _FullscreenVideoPageState extends State<_FullscreenVideoPage> {
-  @override
-  void initState() {
-    super.initState();
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.landscapeLeft,
-      DeviceOrientation.landscapeRight,
-    ]);
-  }
-
-  @override
-  void dispose() {
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ]);
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: Center(
-        child: AspectRatio(
-          aspectRatio: widget.controller.value.aspectRatio,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              VideoPlayer(widget.controller),
-              Center(
-                child: IconButton(
-                  onPressed: () {
-                    if (widget.controller.value.isPlaying) {
-                      widget.controller.pause();
-                    } else {
-                      widget.controller.play();
-                    }
-                    setState(() {});
-                  },
-                  icon: Icon(
-                    widget.controller.value.isPlaying
-                        ? Icons.pause
-                        : Icons.play_arrow,
-                    color: Colors.white,
-                    size: 48,
-                  ),
-                ),
-              ),
-              Positioned(
-                right: 15,
-                bottom: 15,
-                child: Row(
-                  children: [
-                    IconButton(
-                      onPressed: widget.onMute,
-                      icon: Icon(
-                        widget.isMuted
-                            ? Icons.volume_off
-                            : Icons.volume_up,
-                        color: Colors.white,
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: const Icon(
-                        Icons.fullscreen_exit,
-                        color: Colors.white,
-                      ),
+                        );
+                      },
                     ),
                   ],
-                ),
-              ),
-            ],
+                );
+              },
+            ),
           ),
         ),
-      ),
-    );
-  }
-}
+      );
+    },
+  );
+}}
