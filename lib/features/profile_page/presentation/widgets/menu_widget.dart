@@ -40,9 +40,11 @@ class MenuWidget extends StatelessWidget {
 
         MenuTileWidget(
           icon: Icons.volunteer_activism_outlined,
-          title: 'My Contributions',
-          subtitle: 'View your donations',
-          onTap: (){},
+          title: 'request certificate',
+          subtitle: 'request for a certificate',
+          onTap: (){
+            context.push(AppRoutesConstants.certificateRequestPage);
+          },
         ),
 
         MenuTileWidget(

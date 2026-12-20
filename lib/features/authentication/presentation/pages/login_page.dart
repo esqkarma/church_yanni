@@ -3,11 +3,11 @@ import 'package:church_user/core/language/l10n/generated/app_localizations.dart'
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
-import 'package:church_user/shared/app_bar/app_bar.dart';
-import 'package:church_user/shared/app_bottom_sheet/app_bottom_sheet.dart';
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/shared/widgets/app_bottom_sheet/app_bottom_sheet.dart';
 
-import 'package:church_user/shared/app_textfields/app_password_fields.dart';
-import 'package:church_user/shared/app_textfields/app_textfields.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_password_fields.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_textfields.dart';
 import 'package:church_user/shared/language_bloc/bloc/language_bloc.dart';
 import 'package:church_user/shared/language_bloc/bloc/language_event.dart';
 import 'package:church_user/shared/language_bloc/bloc/language_state.dart';

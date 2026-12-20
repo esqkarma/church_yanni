@@ -11,7 +11,7 @@ import 'package:church_user/features/media_page/presentation/widgets/media_live_
 import 'package:church_user/features/media_page/presentation/widgets/media_live_now.dart';
 import 'package:church_user/features/media_page/presentation/widgets/media_player_widget.dart';
 import 'package:church_user/features/media_page/presentation/widgets/media_upcoming_stream.dart';
-import 'package:church_user/shared/app_bar/app_bar.dart';
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -67,11 +67,7 @@ class _MediaPageState extends State<MediaPage> {
                   _buildSectionTitle(l10n.exploreMedia),
                   SizedBox(height: AppSizes.paddingSM),
 
-                  _buildExploreMedia(l10n,(){
-    context.read<MediaPlayerBloc>().add(PauseMedia());
-
-                     context.push(AppRoutesConstants.recordedMediaPage);
-                  }),
+                  _buildExploreMedia(l10n,),
                   SizedBox(height: AppSizes.paddingLG),
 
                   _buildSectionTitle(l10n.upcomingStreams),
@@ -93,7 +89,7 @@ class _MediaPageState extends State<MediaPage> {
     );
   }
 
-  Widget _buildExploreMedia(AppLocalizations l10n,VoidCallback onTap) {
+  Widget _buildExploreMedia(AppLocalizations l10n) {
     return Row(
       children: [
         Expanded(
@@ -101,7 +97,11 @@ class _MediaPageState extends State<MediaPage> {
             icon: Icons.play_arrow_rounded,
             title: l10n.recordedSermons,
             subtitle: l10n.pastServicesAndTalks,
-            onTap: onTap
+            onTap: (){
+               context.read<MediaPlayerBloc>().add(PauseMedia());
+                     context.push(AppRoutesConstants.mediaPage+AppRoutesConstants.recordedVideoPage);
+
+            }
           ),
         ),
 
@@ -113,7 +113,8 @@ class _MediaPageState extends State<MediaPage> {
             title: l10n.audioPrayerLibrary,
             subtitle: l10n.prayersAndNovenas,
             onTap: () {
-              // TODO: Open audio prayer library
+                     context.push(AppRoutesConstants.mediaPage+AppRoutesConstants.recordedAudioPage);
+              
             },
           ),
         ),

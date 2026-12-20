@@ -4,10 +4,12 @@ import 'package:church_user/core/language/l10n/generated/app_localizations.dart'
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/features/media_page/presentation/bloc/media_player_bloc.dart';
+import 'package:church_user/shared/audio_player/bloc/audio_player_bloc.dart';
 import 'package:church_user/shared/language_bloc/bloc/language_bloc.dart';
 import 'package:church_user/shared/language_bloc/bloc/language_event.dart';
 import 'package:church_user/shared/language_bloc/bloc/language_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -19,7 +21,8 @@ void main() {
           create: (ctx) =>
               LanguageBloc()..add(CheckSavedLanguageEvent()),
         ),
-        BlocProvider(create: (ctx)=>MediaPlayerBloc())
+        BlocProvider(create: (ctx)=>MediaPlayerBloc()),
+        BlocProvider(create: (ctx)=>AudioPlayerBloc(AudioPlayer())),
       ],
       child: const MyApp(),
     ),

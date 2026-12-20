@@ -17,15 +17,15 @@ class SermonItem {
   });
 }
 
-class RecordedSermonsPage extends StatefulWidget {
-  const RecordedSermonsPage({super.key});
+class RecordedVideoPage extends StatefulWidget {
+  const RecordedVideoPage({super.key});
 
   @override
-  State<RecordedSermonsPage> createState() =>
-      _RecordedSermonsPageState();
+  State<RecordedVideoPage> createState() =>
+      _RecordedVideoPageState();
 }
 
-class _RecordedSermonsPageState extends State<RecordedSermonsPage> {
+class _RecordedVideoPageState extends State<RecordedVideoPage> {
   final TextEditingController searchController =
       TextEditingController();
 

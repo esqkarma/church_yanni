@@ -46,4 +46,8 @@ class AppSizes {
   // Component sizes
   static double get cardPadding => 16.w;
   static double get bottomNavHeight => 70.h;
+
+  // Screen Percentage
+static double screenWidth(double percentage) => percentage.sw;
+static double screenHeight(double percentage) => percentage.sh;
 }

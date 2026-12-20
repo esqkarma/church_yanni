@@ -4,7 +4,7 @@ import 'dart:async';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
-import 'package:church_user/shared/app_bar/app_bar.dart';
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
 class VerifyNumberPage extends StatefulWidget {
