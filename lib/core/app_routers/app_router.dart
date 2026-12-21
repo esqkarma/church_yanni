@@ -4,6 +4,7 @@ import 'package:church_user/features/authentication/presentation/pages/login_pag
 import 'package:church_user/features/authentication/presentation/pages/registration_page.dart';
 import 'package:church_user/features/blood_donors_page/presentation/pages/blood_donors_page.dart';
 import 'package:church_user/features/calendar_page/presentation/pages/calendar_page.dart';
+import 'package:church_user/features/cemetery_family_vault_page/presentation/pages/cemetery_family_vault_page.dart';
 import 'package:church_user/features/certificate_request_page/presentation/pages/certificate_request_page.dart';
 import 'package:church_user/features/event_details_registration_page/presentation/pages/event_details_registration_page.dart';
 import 'package:church_user/features/facility_booking_details_page/presentation/pages/facility_booking_details_page.dart';
@@ -21,12 +22,23 @@ import 'package:church_user/features/my_certificate_page/presentation/pages/my_c
 import 'package:church_user/features/my_prayer_request_page/presentation/pages/my_prayer_requests.dart';
 import 'package:church_user/features/notification_page/presentation/pages/notification_page.dart';
 import 'package:church_user/features/offering_page/presentation/pages/offering_page.dart';
+import 'package:church_user/features/parish_survey_election_page/presentation/pages/parish_survey_election_page.dart';
+import 'package:church_user/features/pastoral_enquiry_page/presentation/pages/pastoral_enquiry_page.dart';
 import 'package:church_user/features/payment_checkout_page/presentation/pages/pyament_checkout_page.dart';
 import 'package:church_user/features/payment_page/presentation/pages/pyament_page.dart';
 import 'package:church_user/features/payment_reciept_page/presentation/pages/pyament_reciept_page.dart';
 import 'package:church_user/features/prayer_request_page/presentation/pages/prayer_request_page.dart';
 import 'package:church_user/features/profile_page/presentation/pages/profile_page.dart';
 import 'package:church_user/features/recoreded_audio_page/presentation/pages/recorded_audio_page.dart';
+import 'package:church_user/features/submitted_pastoral_enquiry_page/presentation/pages/submitted_pastoral_enquiry_page.dart.dart';
+import 'package:church_user/features/ward_leader_module/features/ward_announcement_page/presentation/pages/ward_announcement_page.dart';
+import 'package:church_user/features/ward_leader_module/features/ward_family_directory_page/presentation/pages/ward_family_directory_page.dart';
+import 'package:church_user/features/ward_leader_module/features/ward_family_visit_log_page/presentation/pages/ward_family_visit_log_page.dart';
+import 'package:church_user/features/ward_leader_module/features/ward_leader_dashboard/presentation/pages/ward_leader_dashboard.dart';
+import 'package:church_user/features/ward_leader_module/features/ward_offiline_cash_collection_page/presentation/pages/ward_offiline_cash_collection_page.dart';
+import 'package:church_user/features/ward_leader_module/features/ward_prayer_meeting_attendance_page/presentation/pages/ward_prayer_meeting_attendance_page.dart';
+import 'package:church_user/features/ward_leader_module/features/ward_recent_cash_collections_page/presentation/pages/ward_recent_cash_collections_page.dart';
+import 'package:church_user/features/ward_leader_module/features/ward_recent_family_visit_page/presentation/pages/ward_recent_family_visit_page.dart';
 import 'package:church_user/shared/audio_player/player_screen.dart';
 import 'package:church_user/features/recoreded_video_page/presentation/pages/recorded_video_page.dart';
 import 'package:church_user/features/sacramental_timeline_page/presentation/pages/sacramental_timeline_page.dart';
@@ -76,6 +88,44 @@ class AppRouter {
         }),
       GoRoute(path: AppRoutesConstants.myCertificatesPage,builder: (context,state){
           return MyCertificatesPage();
+        }),
+      GoRoute(path: AppRoutesConstants.pastoralEnquiryPage,builder: (context,state){
+          return PastoralEnquiryPage();
+        }),
+      GoRoute(path: AppRoutesConstants.submittedPastoralEnquiriesPage,builder: (context,state){
+          return SubmittedPastoralEnquiriesPage();
+        }),
+      GoRoute(path: AppRoutesConstants.cemeteryFamilyVaultPage,builder: (context,state){
+          return CemeteryFamilyVaultPage();
+        }),
+      GoRoute(path: AppRoutesConstants.parishSurveyElectionPage,builder: (context,state){
+          return ParishSurveyElectionPage();
+        }),
+
+        ///WARD LEADER DASHBOARD
+      GoRoute(path: AppRoutesConstants.wardLeaderDashboardPage,builder: (context,state){
+          return WardDashboardPage();
+        }),
+      GoRoute(path: AppRoutesConstants.wardFamilyDirectoryPage,builder: (context,state){
+          return WardFamilyDirectoryPage();
+        }),
+      GoRoute(path: AppRoutesConstants.prayerMeetingAttendancePage,builder: (context,state){
+          return PrayerMeetingAttendancePage();
+        }),
+      GoRoute(path: AppRoutesConstants.wardAnnouncementsPage,builder: (context,state){
+          return WardAnnouncementsPage();
+        }),
+      GoRoute(path: AppRoutesConstants.familyVisitLogPage,builder: (context,state){
+          return FamilyVisitLogPage();
+        }),
+      GoRoute(path: AppRoutesConstants.recentVisitsPage,builder: (context,state){
+          return RecentVisitsPage();
+        }),
+      GoRoute(path: AppRoutesConstants.offlineCollectionLogPage,builder: (context,state){
+          return OfflineCollectionLogPage();
+        }),
+      GoRoute(path: AppRoutesConstants.recentCashCollectionsPage,builder: (context,state){
+          return RecentCashCollectionsPage();
         }),
 StatefulShellRoute.indexedStack(
   builder: (context, state, navigationShell) => Scaffold(

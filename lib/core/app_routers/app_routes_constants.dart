@@ -29,5 +29,19 @@ class AppRoutesConstants {
   static const String eventDetailsRegistrationPage= "/eventDetailsRegistrationPage";
   static const String certificateRequestPage= "/certificateRequestPage";
   static const String myCertificatesPage= "/myCertificatesPage";
+  static const String pastoralEnquiryPage= "/pastoralEnquiryPage";
+  static const String submittedPastoralEnquiriesPage= "/submittedPastoralEnquiriesPage";
+  static const String cemeteryFamilyVaultPage= "/cemeteryFamilyVaultPage";
+  static const String parishSurveyElectionPage= "/parishSurveyElectionPage";
+
+  ///WARD LEADER 
+  static const String wardLeaderDashboardPage= "/wardLeaderDashboardPage";
+  static const String wardFamilyDirectoryPage= "/wardFamilyDirectoryPage";
+  static const String prayerMeetingAttendancePage= "/prayerMeetingAttendancePage";
+  static const String wardAnnouncementsPage= "/wardAnnouncementsPage";
+  static const String familyVisitLogPage= "/familyVisitLogPage";
+  static const String recentVisitsPage= "/recentVisitsPage";
+  static const String offlineCollectionLogPage= "/offlineCollectionLogPage";
+  static const String recentCashCollectionsPage= "/recentCashCollectionsPage";
 
 }

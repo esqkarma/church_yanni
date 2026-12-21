@@ -29,6 +29,14 @@ class MenuWidget extends StatelessWidget {
             context.push(AppRoutesConstants.profilePage+AppRoutesConstants.familyDetailsPage);
           }
         ),
+        MenuTileWidget(
+          icon: Icons.group_sharp,
+          title: 'survey & elections',
+          subtitle: 'View recent suverys and elections ',
+          onTap:(){
+            context.push(AppRoutesConstants.parishSurveyElectionPage);
+          }
+        ),
          MenuTileWidget(
           icon: Icons.family_restroom_outlined,
           title: 'Sacramental Records ',
@@ -44,6 +52,22 @@ class MenuWidget extends StatelessWidget {
           subtitle: 'request for a certificate',
           onTap: (){
             context.push(AppRoutesConstants.certificateRequestPage);
+          },
+        ),
+        MenuTileWidget(
+          icon: Icons.volunteer_activism_outlined,
+          title: 'pastoral enquiry',
+          subtitle: "enquire pastor's availability",
+          onTap: (){
+            context.push(AppRoutesConstants.pastoralEnquiryPage);
+          },
+        ),
+        MenuTileWidget(
+          icon: Icons.volunteer_activism_outlined,
+          title: 'Family Vault ',
+          subtitle: "Check cemetery family vault service",
+          onTap: (){
+            context.push(AppRoutesConstants.cemeteryFamilyVaultPage);
           },
         ),
 

@@ -14,7 +14,7 @@ class AppColors {
   static const Color secondaryLight = Color(0xFFFFD8D2);
 
   // Background — Sky (60%)
-  static const Color background = Color(0xFFEAFAFB);
+  static const Color background = Color.fromARGB(255, 245, 253, 253);
   static const Color surface = Color(0xFFFFFFFF);
 
   // Text
