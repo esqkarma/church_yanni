@@ -27,7 +27,7 @@ class HomeUpcomingEventsSection extends StatelessWidget {
 
           _InfoCard(
             title: l10n.morningHolyQurbana,
-            subtitle: '6:30 AM · ${l10n.mainChurch}',
+            subtitle: l10n.timeAtVenue(MaterialLocalizations.of(context).formatTimeOfDay(const TimeOfDay(hour: 6, minute: 30)), l10n.mainChurch),
             badge: l10n.today,
           ),
 
@@ -35,7 +35,7 @@ class HomeUpcomingEventsSection extends StatelessWidget {
 
           _InfoCard(
             title: l10n.eveningPrayer,
-            subtitle: '5:30 PM · ${l10n.mainChurch}',
+            subtitle: l10n.timeAtVenue(MaterialLocalizations.of(context).formatTimeOfDay(const TimeOfDay(hour: 17, minute: 30)), l10n.mainChurch),
           ),
 
           SizedBox(height: AppSizes.marginLG),
@@ -117,6 +117,7 @@ class _InfoCard extends StatelessWidget {
           ],
 
           Expanded(
+              flex: 2,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -140,21 +141,23 @@ class _InfoCard extends StatelessWidget {
           ),
 
           if (badge != null)
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: const Color(0xFFEAF0FC),
-                borderRadius: BorderRadius.circular(30),
-              ),
-              child: Text(
-                badge!,
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600,
-                  fontSize: AppSizes.fontXS,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEAF0FC),
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Text(
+                  badge!,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                    fontSize: AppSizes.fontXS,
+                  ),
                 ),
               ),
             ),

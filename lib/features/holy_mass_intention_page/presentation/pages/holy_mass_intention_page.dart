@@ -1,3 +1,6 @@
+import 'package:church_user/shared/widgets/app_textfields/app_dropdown.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -32,7 +35,6 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
@@ -71,12 +73,12 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Holy Mass intention',
+          AppLocalizations.of(context)!.holyMassIntention,
           style: AppFonts.heading3,
         ),
         SizedBox(height: AppSizes.marginXS),
         Text(
-          'Kurubana Sahayam · Request a Mass intention.',
+          AppLocalizations.of(context)!.kurubanaSahayamRequestAMassIntention,
           style: AppFonts.bodySecondary,
         ),
       ],
@@ -88,8 +90,9 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Intention type'),
-        _buildDropdown(
+        AppFieldLabel(AppLocalizations.of(context)!.intentionType),
+        AppDropdown(
+          optionLabel: _optionLabel,
           value: _selectedIntentionType,
           items: [
             'Thanksgiving',
@@ -112,10 +115,10 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Name(s) to be remembered'),
+        AppFieldLabel(AppLocalizations.of(context)!.nameSToBeRemembered),
         _buildTextField(
           controller: _namesController,
-          hintText: 'Enter name(s)',
+          hintText: AppLocalizations.of(context)!.enterNameS,
         ),
       ],
     );
@@ -126,7 +129,7 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Preferred date'),
+        AppFieldLabel(AppLocalizations.of(context)!.preferredDate),
         GestureDetector(
           onTap: () {
             // TODO: Show date picker
@@ -146,7 +149,7 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
                 Expanded(
                   child: Text(
                     _dateController.text.isEmpty
-                        ? 'dd - mm - yyyy'
+                        ? AppLocalizations.of(context)!.ddMmYyyy
                         : _dateController.text,
                     style: AppFonts.body.copyWith(
                       color: _dateController.text.isEmpty
@@ -173,8 +176,9 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Preferred Mass time'),
-        _buildDropdown(
+        AppFieldLabel(AppLocalizations.of(context)!.preferredMassTime),
+        AppDropdown(
+          optionLabel: _optionLabel,
           value: _selectedMassTime,
           items: [
             'Morning Mass · 6:30 AM',
@@ -204,27 +208,30 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
       child: Row(
         children: [
           Expanded(
+                flex: 2,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Standard parish offering',
+                  AppLocalizations.of(context)!.standardParishOffering,
                   style: AppFonts.body.copyWith(
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 SizedBox(height: AppSizes.marginXS),
                 Text(
-                  'Amount displayed by parish',
+                  AppLocalizations.of(context)!.amountDisplayedByParish,
                   style: AppFonts.caption,
                 ),
               ],
             ),
           ),
           SizedBox(width: AppSizes.marginSM),
-          Text(
-            '₹500',
-            style: AppFonts.heading3,
+          Flexible(
+            child: Text(
+              '₹500',
+              style: AppFonts.heading3,
+            ),
           ),
         ],
       ),
@@ -236,26 +243,13 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Additional offering (optional)'),
+        AppFieldLabel(AppLocalizations.of(context)!.additionalOfferingOptional),
         _buildTextField(
           controller: _additionalOfferingController,
-          hintText: 'Enter amount',
+          hintText: AppLocalizations.of(context)!.enterAmount,
           keyboardType: TextInputType.number,
         ),
       ],
-    );
-  }
-
-  // Reusable Label
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.paddingSM),
-      child: Text(
-        text,
-        style: AppFonts.body.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
     );
   }
 
@@ -290,53 +284,13 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
     );
   }
 
-  // Reusable Dropdown
-  Widget _buildDropdown({
-    required String? value,
-    required List<String> items,
-    required ValueChanged<String?> onChanged,
-  }) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: value,
-          isExpanded: true,
-          icon: Icon(
-            Icons.keyboard_arrow_down_rounded,
-            color: AppColors.textPrimary,
-            size: AppSizes.iconMD,
-          ),
-          style: AppFonts.body,
-          dropdownColor: AppColors.white,
-          borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-          items: items.map((String item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(
-                item,
-                style: AppFonts.body,
-              ),
-            );
-          }).toList(),
-          onChanged: onChanged,
-        ),
-      ),
-    );
-  }
-
   // Submit Button
   Widget _buildSubmitButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Continue to offering & submit
@@ -350,10 +304,21 @@ class _HolyMassIntentionPageState extends State<HolyMassIntentionPage> {
           ),
         ),
         child: Text(
-          'Continue to Offering & Submit',
+          AppLocalizations.of(context)!.continueToOfferingSubmit,
           style: AppFonts.button,
         ),
       ),
     );
   }
+
+  String _optionLabel(String value) => switch (value) {
+    "Thanksgiving" => AppLocalizations.of(context)!.thanksgiving,
+    "Morning Mass · 6:30 AM" => AppLocalizations.of(context)!.morningMass630Am,
+    "For the deceased" => AppLocalizations.of(context)!.forTheDeceased,
+    "For healing" => AppLocalizations.of(context)!.forHealing,
+    "Special intention" => AppLocalizations.of(context)!.specialIntention,
+    "Evening Mass · 6:00 PM" => AppLocalizations.of(context)!.eveningMass600Pm,
+    "Sunday Mass · 8:00 AM" => AppLocalizations.of(context)!.sundayMass800Am,
+    _ => value,
+  };
 }

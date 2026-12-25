@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/responsive_card_grid.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,17 +25,17 @@ class OfferingsAndPayPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeaderBanner(),
+              _buildHeaderBanner(context),
               SizedBox(height: AppSizes.marginLG),
-              _buildSummaryCards(),
+              _buildSummaryCards(context),
               SizedBox(height: AppSizes.marginLG),
-              _buildSectionTitle('Payment services'),
+              _buildSectionTitle(AppLocalizations.of(context)!.paymentServices),
               SizedBox(height: AppSizes.marginSM),
               _buildServiceCards(context),
               SizedBox(height: AppSizes.marginLG),
-              _buildSectionTitle('Recent payments'),
+              _buildSectionTitle(AppLocalizations.of(context)!.recentPayments),
               SizedBox(height: AppSizes.marginSM),
-              _buildRecentPayments(),
+              _buildRecentPayments(context),
             ],
           ),
         ),
@@ -42,7 +44,7 @@ class OfferingsAndPayPage extends StatelessWidget {
   }
 
   // Header Banner
-  Widget _buildHeaderBanner() {
+  Widget _buildHeaderBanner(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(AppSizes.paddingMD),
@@ -54,14 +56,14 @@ class OfferingsAndPayPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Offerings & Pay',
+            AppLocalizations.of(context)!.offeringsPay,
             style: AppFonts.heading3.copyWith(
               color: AppColors.white,
             ),
           ),
           SizedBox(height: AppSizes.marginXS),
           Text(
-            'View dues, make contributions and access receipts.',
+            AppLocalizations.of(context)!.viewDuesMakeContributionsAndAccessReceipts,
             style: AppFonts.bodySecondary.copyWith(
               color: AppColors.white,
             ),
@@ -72,22 +74,22 @@ class OfferingsAndPayPage extends StatelessWidget {
   }
 
   // Summary Cards (Pending dues & Paid this year)
-  Widget _buildSummaryCards() {
+  Widget _buildSummaryCards(BuildContext context) {
     return Row(
       children: [
         Expanded(
           child: _buildSummaryCard(
-            label: 'Pending dues',
+            label: AppLocalizations.of(context)!.pendingDues,
             amount: '₹2,400',
-            subtitle: 'Family subscription',
+            subtitle: AppLocalizations.of(context)!.familySubscription,
           ),
         ),
         SizedBox(width: AppSizes.marginMD),
         Expanded(
           child: _buildSummaryCard(
-            label: 'Paid this year',
+            label: AppLocalizations.of(context)!.paidThisYear,
             amount: '₹8,000',
-            subtitle: 'Contribution total',
+            subtitle: AppLocalizations.of(context)!.contributionTotal,
           ),
         ),
       ],
@@ -142,18 +144,12 @@ class OfferingsAndPayPage extends StatelessWidget {
 
   // Payment Services
 Widget _buildServiceCards(BuildContext context) {
-  return GridView.count(
-    crossAxisCount: 2,
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    crossAxisSpacing: AppSizes.marginMD,
-    mainAxisSpacing: AppSizes.marginMD,
-    childAspectRatio: 1.1,
+  return ResponsiveCardGrid(
     children: [
       _buildServiceCard(
         icon: Icons.receipt_long_rounded,
-        title: 'Subscription Ledger',
-        subtitle: 'Pori / Vari dues',
+        title: AppLocalizations.of(context)!.subscriptionLedger,
+        subtitle: AppLocalizations.of(context)!.poriVariDues,
         onTap: () {
           context.push(
             AppRoutesConstants.paymentPage +
@@ -163,8 +159,8 @@ Widget _buildServiceCards(BuildContext context) {
       ),
       _buildServiceCard(
         icon: Icons.favorite_border_rounded,
-        title: 'Make an Offering',
-        subtitle: 'Funds and donations',
+        title: AppLocalizations.of(context)!.makeAnOffering,
+        subtitle: AppLocalizations.of(context)!.fundsAndDonations,
         onTap: () {
           context.push(
             AppRoutesConstants.paymentPage +
@@ -174,32 +170,32 @@ Widget _buildServiceCards(BuildContext context) {
       ),
       _buildServiceCard(
         icon: Icons.request_page,
-        title: 'Prayer Request',
-        subtitle: 'Request for a prayer',
+        title: AppLocalizations.of(context)!.prayerRequest,
+        subtitle: AppLocalizations.of(context)!.requestForAPrayer,
         onTap: () {
           context.push(AppRoutesConstants.prayerRequestPage);
         },
       ),
       _buildServiceCard(
         icon: Icons.holiday_village,
-        title: 'holy mass Intention',
-        subtitle: 'holy mass Intention',
+        title: AppLocalizations.of(context)!.holyMassIntention2,
+        subtitle: AppLocalizations.of(context)!.holyMassIntention2,
         onTap: () {
           context.push(AppRoutesConstants.holyMassIntentionPage);
         },
       ),
       _buildServiceCard(
         icon: Icons.holiday_village,
-        title: 'Prayer Requests',
-        subtitle: 'all  prayer requests',
+        title: AppLocalizations.of(context)!.prayerRequests,
+        subtitle: AppLocalizations.of(context)!.allPrayerRequests,
         onTap: () {
           context.push(AppRoutesConstants.myPrayerRequestsPage);
         },
       ),
       _buildServiceCard(
         icon: Icons.price_check,
-        title: 'Rental facilities',
-        subtitle: 'Rent for an occation',
+        title: AppLocalizations.of(context)!.rentalFacilities,
+        subtitle: AppLocalizations.of(context)!.rentForAnOccasion,
         onTap: () {
           context.push(AppRoutesConstants.facilityRentalCataloguePage);
         },
@@ -256,23 +252,23 @@ Widget _buildServiceCards(BuildContext context) {
   }
 
   // Recent Payments
-  Widget _buildRecentPayments() {
+  Widget _buildRecentPayments(BuildContext context) {
     return Column(
       children: [
-        _buildPaymentTile(
-          title: 'Monthly family contribution',
-          subtitle: '₹800 · 01 Dec 2026',
+        _buildPaymentTile(context,
+          title: AppLocalizations.of(context)!.monthlyFamilyContribution,
+          subtitle: AppLocalizations.of(context)!.label80001Dec2026,
         ),
         SizedBox(height: AppSizes.marginSM),
-        _buildPaymentTile(
-          title: 'Parish feast fund',
-          subtitle: '₹1,000 · 12 Nov 2026',
+        _buildPaymentTile(context,
+          title: AppLocalizations.of(context)!.parishFeastFund2,
+          subtitle: AppLocalizations.of(context)!.label100012Nov2026,
         ),
       ],
     );
   }
 
-  Widget _buildPaymentTile({
+  Widget _buildPaymentTile(BuildContext context, {
     required String title,
     required String subtitle,
   }) {
@@ -290,6 +286,7 @@ Widget _buildServiceCards(BuildContext context) {
         child: Row(
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -308,20 +305,22 @@ Widget _buildServiceCards(BuildContext context) {
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                'Paid',
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.success,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  AppLocalizations.of(context)!.paid,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.success,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),

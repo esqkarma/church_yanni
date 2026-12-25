@@ -1,3 +1,7 @@
+import 'package:church_user/shared/widgets/app_textfields/app_dropdown.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -35,11 +39,16 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.pastoralEnquiry,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.history,
+              onAction: () => context.push(AppRoutesConstants.submittedPastoralEnquiriesPage),
+              actionTooltip: AppLocalizations.of(context)!.submittedPastoralRequests,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -73,66 +82,10 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Pastoral Enquiry',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-             context.push(AppRoutesConstants.submittedPastoralEnquiriesPage);
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.history,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
   Widget _buildHeader() {
     return Text(
-      'Pastoral enquiry',
+      AppLocalizations.of(context)!.pastoralEnquiry2,
       style: AppFonts.heading3,
     );
   }
@@ -142,49 +95,21 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Request type'),
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizes.paddingMD,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: _selectedRequestType,
-              isExpanded: true,
-              icon: Icon(
-                Icons.keyboard_arrow_down_rounded,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-              style: AppFonts.body,
-              dropdownColor: AppColors.white,
-              borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-              items: [
-                'House blessing',
-                'Pastoral visit',
-                'Confession appointment',
-                'Other enquiry',
-              ].map((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(
-                    value,
-                    style: AppFonts.body,
-                  ),
-                );
-              }).toList(),
-              onChanged: (newValue) {
-                setState(() {
-                  _selectedRequestType = newValue;
-                });
-              },
-            ),
-          ),
+        AppFieldLabel(AppLocalizations.of(context)!.requestType),
+        AppDropdown(
+          value: _selectedRequestType,
+          optionLabel: _optionLabel,
+          items: [
+            'House blessing',
+            'Pastoral visit',
+            'Confession appointment',
+            'Other enquiry',
+          ],
+          onChanged: (newValue) {
+            setState(() {
+              _selectedRequestType = newValue;
+            });
+          },
         ),
       ],
     );
@@ -195,7 +120,7 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Preferred date'),
+        AppFieldLabel(AppLocalizations.of(context)!.preferredDate),
         GestureDetector(
           onTap: () {
             // TODO: Show date picker
@@ -215,7 +140,7 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
                 Expanded(
                   child: Text(
                     _dateController.text.isEmpty
-                        ? 'dd - mm - yyyy'
+                        ? AppLocalizations.of(context)!.ddMmYyyy
                         : _dateController.text,
                     style: AppFonts.body.copyWith(
                       color: _dateController.text.isEmpty
@@ -242,7 +167,7 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Preferred time'),
+        AppFieldLabel(AppLocalizations.of(context)!.preferredTime),
         GestureDetector(
           onTap: () {
             // TODO: Show time picker
@@ -289,7 +214,7 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Contact number'),
+        AppFieldLabel(AppLocalizations.of(context)!.contactNumber),
         Container(
           decoration: BoxDecoration(
             color: AppColors.white,
@@ -301,7 +226,7 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
             keyboardType: TextInputType.phone,
             style: AppFonts.body,
             decoration: InputDecoration(
-              hintText: 'Mobile number',
+              hintText: AppLocalizations.of(context)!.mobileNumber,
               hintStyle: AppFonts.bodySecondary.copyWith(
                 color: AppColors.textLight,
               ),
@@ -322,7 +247,7 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Message'),
+        AppFieldLabel(AppLocalizations.of(context)!.message),
         Container(
           decoration: BoxDecoration(
             color: AppColors.white,
@@ -334,7 +259,7 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
             maxLines: 4,
             style: AppFonts.body,
             decoration: InputDecoration(
-              hintText: 'Share any details relevant to your request',
+              hintText: AppLocalizations.of(context)!.shareAnyDetailsRelevantToYourRequest,
               hintStyle: AppFonts.bodySecondary.copyWith(
                 color: AppColors.textLight,
               ),
@@ -350,24 +275,13 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
     );
   }
 
-  // Reusable Label
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.paddingSM),
-      child: Text(
-        text,
-        style: AppFonts.body.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-    );
-  }
-
   // Submit Button
   Widget _buildSubmitButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Submit enquiry
@@ -381,10 +295,18 @@ class _PastoralEnquiryPageState extends State<PastoralEnquiryPage> {
           ),
         ),
         child: Text(
-          'Submit Enquiry',
+          AppLocalizations.of(context)!.submitEnquiry,
           style: AppFonts.button,
         ),
       ),
     );
   }
+
+  String _optionLabel(String value) => switch (value) {
+    "House blessing" => AppLocalizations.of(context)!.houseBlessing,
+    "Pastoral visit" => AppLocalizations.of(context)!.pastoralVisit,
+    "Confession appointment" => AppLocalizations.of(context)!.confessionAppointment,
+    "Other enquiry" => AppLocalizations.of(context)!.otherEnquiry,
+    _ => value,
+  };
 }

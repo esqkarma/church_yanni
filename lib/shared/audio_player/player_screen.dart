@@ -1,3 +1,6 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
+import 'package:church_user/core/theme/app_sizes.dart';
 import 'package:church_user/shared/audio_player/bloc/audio_player_bloc.dart';
 import 'package:church_user/shared/audio_player/bloc/audio_player_event.dart';
 import 'package:church_user/shared/audio_player/bloc/audio_player_state.dart';
@@ -16,18 +19,14 @@ class AudioPlayerPage extends StatelessWidget {
       builder: (context, state) {
         return Scaffold(
           backgroundColor: Colors.white,
-          appBar: AppBar(
-            backgroundColor: Colors.white,
-            elevation: 0,
+          appBar: AppAppBar(
+            title: AppLocalizations.of(context)!.nowPlaying,
+            titleStyle: const TextStyle(
+              color: ocean,
+              fontWeight: FontWeight.w600,
+            ),
+            foregroundColor: ocean,
             centerTitle: true,
-            title: const Text(
-              'Now Playing',
-              style: TextStyle(color: ocean, fontWeight: FontWeight.w600),
-            ),
-            leading: IconButton(
-              onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.arrow_back, color: ocean),
-            ),
             actions: [
               IconButton(
                 onPressed: () {},
@@ -37,47 +36,58 @@ class AudioPlayerPage extends StatelessWidget {
           ),
           body: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Column(
+              padding: EdgeInsets.symmetric(horizontal: AppSizes.paddingLG),
+              child: ListView(
+                padding: EdgeInsets.symmetric(vertical: AppSizes.paddingLG),
                 children: [
-                  const Spacer(),
-
-                  // Audio Artwork
-                  Container(
-                    width: 280,
-                    height: 280,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFEAF5F8),
-                      borderRadius: BorderRadius.circular(24),
-                    ),
-                    child: const Icon(
-                      Icons.graphic_eq_rounded,
-                      size: 110,
-                      color: ocean,
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: AppSizes.artworkMaxSize,
+                      ),
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEAF5F8),
+                            borderRadius: BorderRadius.circular(
+                              AppSizes.radiusXL,
+                            ),
+                          ),
+                          child: Icon(
+                            Icons.graphic_eq_rounded,
+                            size: AppSizes.iconXL * 2,
+                            color: ocean,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-
-                  const SizedBox(height: 36),
+                  SizedBox(height: AppSizes.marginXL),
 
                   // Audio Information
-                  const Text(
-                    'Sunday Reflection',
+                  Text(
+                    AppLocalizations.of(context)!.sundayReflection,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 24,
+                      fontSize: AppSizes.fontXXL,
                       fontWeight: FontWeight.bold,
                       color: ocean,
                     ),
                   ),
 
-                  const SizedBox(height: 8),
+                  SizedBox(height: AppSizes.paddingSM),
 
-                  const Text(
-                    'Fr. Thomas • Spiritual Message',
-                    style: TextStyle(fontSize: 14, color: Colors.grey),
+                  Text(
+                    AppLocalizations.of(context)!.frThomasSpiritualMessage,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: AppSizes.fontMD,
+                      color: Colors.grey,
+                    ),
                   ),
 
-                  const SizedBox(height: 36),
+                  SizedBox(height: AppSizes.marginLG),
 
                   // Progress Slider
                   SliderTheme(
@@ -98,8 +108,10 @@ class AudioPlayerPage extends StatelessWidget {
                     ),
                   ),
 
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 4),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: AppSizes.paddingXS,
+                    ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -109,11 +121,13 @@ class AudioPlayerPage extends StatelessWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 24),
+                  SizedBox(height: AppSizes.marginLG),
 
                   // Playback Controls
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  Wrap(
+                    alignment: WrapAlignment.spaceEvenly,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    runSpacing: AppSizes.marginSM,
                     children: [
                       IconButton(
                         onPressed: () {},
@@ -122,30 +136,42 @@ class AudioPlayerPage extends StatelessWidget {
                       ),
                       IconButton(
                         onPressed: () {},
-                        icon: const Icon(Icons.skip_previous_rounded, size: 38),
+                        icon: Icon(
+                          Icons.skip_previous_rounded,
+                          size: AppSizes.iconLG,
+                        ),
                         color: ocean,
                       ),
                       Container(
-                        width: 68,
-                        height: 68,
+                        width: AppSizes.buttonHeight + AppSizes.paddingMD,
+                        height: AppSizes.buttonHeight + AppSizes.paddingMD,
                         decoration: const BoxDecoration(
                           color: coral,
                           shape: BoxShape.circle,
                         ),
                         child: IconButton(
                           onPressed: () {
-                           state.isPlaying?context.read<AudioPlayerBloc>().add(PauseAudio()): context.read<AudioPlayerBloc>().add(PlayAudio());
+                            state.isPlaying
+                                ? context.read<AudioPlayerBloc>().add(
+                                    PauseAudio(),
+                                  )
+                                : context.read<AudioPlayerBloc>().add(
+                                    PlayAudio(),
+                                  );
                           },
-                          icon:  Icon(
-                           state.isPlaying?Icons.pause: Icons.add,
-                            size: 40,
+                          icon: Icon(
+                            state.isPlaying ? Icons.pause : Icons.add,
+                            size: AppSizes.iconLG,
                             color: Colors.white,
                           ),
                         ),
                       ),
                       IconButton(
                         onPressed: () {},
-                        icon: const Icon(Icons.skip_next_rounded, size: 38),
+                        icon: Icon(
+                          Icons.skip_next_rounded,
+                          size: AppSizes.iconLG,
+                        ),
                         color: ocean,
                       ),
                       IconButton(
@@ -156,11 +182,13 @@ class AudioPlayerPage extends StatelessWidget {
                     ],
                   ),
 
-                  const SizedBox(height: 28),
+                  SizedBox(height: AppSizes.marginLG),
 
                   // Additional Controls
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    runSpacing: AppSizes.marginSM,
                     children: [
                       TextButton(
                         onPressed: () {},
@@ -192,8 +220,6 @@ class AudioPlayerPage extends StatelessWidget {
                       ),
                     ],
                   ),
-
-                  const Spacer(),
                 ],
               ),
             ),

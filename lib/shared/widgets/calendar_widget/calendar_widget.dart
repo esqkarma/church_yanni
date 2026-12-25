@@ -1,12 +1,14 @@
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
-import 'package:material_ui/material_ui.dart' ;
+import 'package:material_ui/material_ui.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:flutter/material.dart' as flutter;
+
 class CalendarWidget extends StatefulWidget {
   VoidCallback onTap;
-   CalendarWidget({super.key,required this.onTap});
+  CalendarWidget({super.key, required this.onTap});
 
   @override
   State<CalendarWidget> createState() => _CalendarWidgetState();
@@ -32,14 +34,14 @@ class _CalendarWidgetState extends State<CalendarWidget> {
   bool _isHighlighted(DateTime day) {
     return _highlightedDates.any((d) => _isSameDay(d, day));
   }
-///HERE USING FLUTTER PACKAGE EXPLICITLY  BECAUSE THE TABLE CALENDAR PACKAGE IS NOT MIGRATED TO  material_ui 
+
+  ///HERE USING FLUTTER PACKAGE EXPLICITLY  BECAUSE THE TABLE CALENDAR PACKAGE IS NOT MIGRATED TO  material_ui
   @override
   Widget build(BuildContext context) {
-    return  flutter.Material(
-  color: AppColors.white,
-  child: Container(
+    return flutter.Material(
+      color: AppColors.white,
+      child: Container(
         width: double.infinity,
-        height: AppSizes.screenWidth(0.9),
         padding: EdgeInsets.all(AppSizes.paddingSM),
         decoration: BoxDecoration(
           color: AppColors.white,
@@ -48,14 +50,25 @@ class _CalendarWidgetState extends State<CalendarWidget> {
         ),
         child: LayoutBuilder(
           builder: (context, constraints) {
+            final daySize = constraints.maxWidth / DateTime.daysPerWeek;
+            final captionHeight = MediaQuery.textScalerOf(context)
+                .scale(AppSizes.fontSM);
             return TableCalendar(
+              rowHeight:
+                  daySize.clamp(
+                    AppSizes.minTapTarget * 0.75,
+                    AppSizes.buttonHeight,
+                  ) +
+                  captionHeight,
+              daysOfWeekHeight: captionHeight + AppSizes.paddingSM,
+              locale: Localizations.localeOf(context).toLanguageTag(),
               firstDay: DateTime(2026, 1, 1),
               lastDay: DateTime(2027, 12, 31),
               focusedDay: _focusedDay,
               calendarFormat: CalendarFormat.month,
               startingDayOfWeek: StartingDayOfWeek.sunday,
-              availableCalendarFormats: const {
-                CalendarFormat.month: 'Month',
+              availableCalendarFormats: {
+                CalendarFormat.month: AppLocalizations.of(context)!.month,
               },
               headerStyle: HeaderStyle(
                 formatButtonVisible: false,
@@ -77,7 +90,16 @@ class _CalendarWidgetState extends State<CalendarWidget> {
               ),
               daysOfWeekStyle: DaysOfWeekStyle(
                 dowTextFormatter: (date, locale) {
-                  const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+                  final l10n = AppLocalizations.of(context)!;
+                  final days = [
+                    l10n.shortSunday,
+                    l10n.shortMonday,
+                    l10n.shortTuesday,
+                    l10n.shortWednesday,
+                    l10n.shortThursday,
+                    l10n.shortFriday,
+                    l10n.shortSaturday,
+                  ];
                   return days[date.weekday % 7];
                 },
                 weekdayStyle: AppFonts.caption.copyWith(

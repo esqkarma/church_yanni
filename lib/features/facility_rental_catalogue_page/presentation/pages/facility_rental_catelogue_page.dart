@@ -1,3 +1,6 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/shared/widgets/responsive_card_grid.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -29,11 +32,16 @@ class _FacilityRentalCataloguePageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.facilityRental,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.history,
+              onAction: () => context.push(AppRoutesConstants.bookingDetailsPage),
+              actionTooltip: AppLocalizations.of(context)!.bookingDetails,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -58,66 +66,10 @@ class _FacilityRentalCataloguePageState
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Facility Rental Catalog',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              context.push(AppRoutesConstants.bookingDetailsPage);
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.history,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
   Widget _buildHeader() {
     return Text(
-      'Halls & rental items',
+      AppLocalizations.of(context)!.hallsRentalItems,
       style: AppFonts.heading3,
     );
   }
@@ -128,7 +80,7 @@ class _FacilityRentalCataloguePageState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Search facilities',
+          AppLocalizations.of(context)!.searchFacilities,
           style: AppFonts.body.copyWith(
             fontWeight: FontWeight.w500,
           ),
@@ -144,7 +96,7 @@ class _FacilityRentalCataloguePageState
             controller: _searchController,
             style: AppFonts.body,
             decoration: InputDecoration(
-              hintText: 'Search hall or item',
+              hintText: AppLocalizations.of(context)!.searchHallOrItem,
               hintStyle: AppFonts.bodySecondary.copyWith(
                 color: AppColors.textLight,
               ),
@@ -162,29 +114,23 @@ class _FacilityRentalCataloguePageState
 
   // Catalog Grid
   Widget _buildCatalogGrid() {
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: AppSizes.marginMD,
-      crossAxisSpacing: AppSizes.marginMD,
-      childAspectRatio: 0.72,
+    return ResponsiveCardGrid(
       children: [
         _buildFacilityCard(
-          title: 'Parish Auditorium',
-          subtitle: 'Capacity 400 · Hourly / daily tariff',
+          title: AppLocalizations.of(context)!.parishAuditorium,
+          subtitle: AppLocalizations.of(context)!.capacity400HourlyDailyTariff,
         ),
         _buildFacilityCard(
-          title: 'Mini Hall',
-          subtitle: 'Capacity 100 · Hourly / daily tariff',
+          title: AppLocalizations.of(context)!.miniHall,
+          subtitle: AppLocalizations.of(context)!.capacity100HourlyDailyTariff,
         ),
         _buildFacilityCard(
-          title: 'Parish Auditorium',
-          subtitle: 'Capacity 400 · Hourly / daily tariff',
+          title: AppLocalizations.of(context)!.parishAuditorium,
+          subtitle: AppLocalizations.of(context)!.capacity400HourlyDailyTariff,
         ),
         _buildFacilityCard(
-          title: 'Mini Hall',
-          subtitle: 'Capacity 100 · Hourly / daily tariff',
+          title: AppLocalizations.of(context)!.miniHall,
+          subtitle: AppLocalizations.of(context)!.capacity100HourlyDailyTariff,
         ),
       ],
     );
@@ -206,7 +152,8 @@ class _FacilityRentalCataloguePageState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Image Placeholder
-          Expanded(
+          AspectRatio(
+            aspectRatio: 16 / 9,
             child: Container(
               width: double.infinity,
               decoration: BoxDecoration(
@@ -229,8 +176,6 @@ class _FacilityRentalCataloguePageState
             style: AppFonts.body.copyWith(
               fontWeight: FontWeight.w600,
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
           SizedBox(height: AppSizes.marginXS),
 
@@ -238,15 +183,15 @@ class _FacilityRentalCataloguePageState
           Text(
             subtitle,
             style: AppFonts.caption,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
           ),
           SizedBox(height: AppSizes.marginSM),
 
           // Book Button
-          SizedBox(
-            width: double.infinity,
-            height: AppSizes.buttonHeight * 0.7,
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              minWidth: double.infinity,
+              minHeight: AppSizes.buttonHeight * 0.7,
+            ),
             child: ElevatedButton(
               onPressed: () {
                 context.push(AppRoutesConstants.facilityBookingPage);
@@ -260,7 +205,7 @@ class _FacilityRentalCataloguePageState
                 ),
               ),
               child: Text(
-                'Book',
+                AppLocalizations.of(context)!.book,
                 style: AppFonts.button.copyWith(
                   color: AppColors.primary,
                   fontSize: AppSizes.fontMD,

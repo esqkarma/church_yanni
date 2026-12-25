@@ -53,7 +53,6 @@ class _FullScreenPlayerPageState extends State<FullScreenPlayerPage> {
         });
       },
       child: const Scaffold(
-        backgroundColor: Colors.black,
         body: Center(child: MediaPlayerWidget(isFullScreenMode: true)),
       ),
     );

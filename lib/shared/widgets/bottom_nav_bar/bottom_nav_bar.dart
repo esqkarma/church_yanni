@@ -22,7 +22,7 @@ class BottomNavBar extends StatelessWidget {
   static double overlap(BuildContext context) {
     if (hidden.value) return 0;
 
-    return 76 + MediaQuery.of(context).viewPadding.bottom;
+    return AppSizes.bottomNavHeight + MediaQuery.of(context).viewPadding.bottom;
   }
 
   @override
@@ -63,7 +63,7 @@ class BottomNavBar extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: AppSizes.paddingXS,
-            vertical: 6,
+            vertical: AppSizes.paddingXS,
           ),
           child: Row(
             children: List.generate(items.length, (index) {
@@ -85,26 +85,25 @@ class BottomNavBar extends StatelessWidget {
                     );
                   },
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 6,
+                    padding: EdgeInsets.symmetric(
+                      vertical: AppSizes.paddingXS,
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
                           item.$1,
-                          size: 24,
+                          size: AppSizes.iconMD,
                           color: isSelected
                               ? AppColors.primary
                               : AppColors.textSecondary,
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: AppSizes.marginXS),
                         Text(
                           item.$2,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppFonts.caption.copyWith(
-                            fontSize: 12,
                             color: isSelected
                                 ? AppColors.primary
                                 : AppColors.textSecondary,

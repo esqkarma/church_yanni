@@ -1,3 +1,6 @@
+import 'package:church_user/shared/widgets/app_textfields/app_dropdown.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,7 +34,6 @@ class _ChooseOfferingCategoryPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
@@ -62,7 +64,7 @@ class _ChooseOfferingCategoryPageState
   // Header
   Widget _buildHeader() {
     return Text(
-      'Choose offering category',
+      AppLocalizations.of(context)!.chooseOfferingCategory,
       style: AppFonts.heading3,
     );
   }
@@ -72,8 +74,9 @@ class _ChooseOfferingCategoryPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Offering type'),
-        _buildDropdown(
+        AppFieldLabel(AppLocalizations.of(context)!.offeringType),
+        AppDropdown(
+          optionLabel: _optionLabel,
           value: _selectedOfferingType,
           items: [
             'Monthly / Annual Family Contributions',
@@ -96,7 +99,7 @@ class _ChooseOfferingCategoryPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Amount'),
+        AppFieldLabel(AppLocalizations.of(context)!.amount),
         Container(
           decoration: BoxDecoration(
             color: AppColors.white,
@@ -108,7 +111,7 @@ class _ChooseOfferingCategoryPageState
             keyboardType: TextInputType.number,
             style: AppFonts.body,
             decoration: InputDecoration(
-              hintText: 'Enter amount in INR',
+              hintText: AppLocalizations.of(context)!.enterAmountInInr,
               hintStyle: AppFonts.bodySecondary.copyWith(
                 color: AppColors.textLight,
               ),
@@ -129,8 +132,9 @@ class _ChooseOfferingCategoryPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Currency'),
-        _buildDropdown(
+        AppFieldLabel(AppLocalizations.of(context)!.currency),
+        AppDropdown(
+          optionLabel: _optionLabel,
           value: _selectedCurrency,
           items: [
             'INR ₹',
@@ -147,61 +151,6 @@ class _ChooseOfferingCategoryPageState
     );
   }
 
-  // Reusable Label
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.paddingSM),
-      child: Text(
-        text,
-        style: AppFonts.body.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-    );
-  }
-
-  // Reusable Dropdown
-  Widget _buildDropdown({
-    required String? value,
-    required List<String> items,
-    required ValueChanged<String?> onChanged,
-  }) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: value,
-          isExpanded: true,
-          icon: Icon(
-            Icons.keyboard_arrow_down_rounded,
-            color: AppColors.textPrimary,
-            size: AppSizes.iconMD,
-          ),
-          style: AppFonts.body,
-          dropdownColor: AppColors.white,
-          borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-          items: items.map((String item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(
-                item,
-                style: AppFonts.body,
-              ),
-            );
-          }).toList(),
-          onChanged: onChanged,
-        ),
-      ),
-    );
-  }
-
   // Info Banner
   Widget _buildInfoBanner() {
     return Container(
@@ -213,7 +162,7 @@ class _ChooseOfferingCategoryPageState
         border: Border.all(color: AppColors.border),
       ),
       child: Text(
-        'Payment options include UPI, QR scan-and-pay, cards and net banking.',
+        AppLocalizations.of(context)!.paymentOptionsIncludeUpiQrScanAndPayCardsAndNetBanking,
         style: AppFonts.caption,
       ),
     );
@@ -221,9 +170,11 @@ class _ChooseOfferingCategoryPageState
 
   // Continue Button
   Widget _buildContinueButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           context.push(AppRoutesConstants.paymentCheckoutPage);
@@ -237,10 +188,18 @@ class _ChooseOfferingCategoryPageState
           ),
         ),
         child: Text(
-          'Continue to Payment',
+          AppLocalizations.of(context)!.continueToPayment,
           style: AppFonts.button,
         ),
       ),
     );
   }
+
+  String _optionLabel(String value) => switch (value) {
+    "Monthly / Annual Family Contributions" => AppLocalizations.of(context)!.monthlyAnnualFamilyContributions,
+    "Parish Feast Fund" => AppLocalizations.of(context)!.parishFeastFund,
+    "Building Fund" => AppLocalizations.of(context)!.buildingFund,
+    "Charity & Outreach" => AppLocalizations.of(context)!.charityOutreach,
+    _ => value,
+  };
 }

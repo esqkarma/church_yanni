@@ -1,3 +1,4 @@
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:church_user/shared/widgets/calendar_widget/calendar_widget.dart';
 import 'package:go_router/go_router.dart';
@@ -18,7 +19,11 @@ class CalendarPage extends StatefulWidget {
 class _CalendarPageState extends State<CalendarPage> {
   int _selectedViewIndex = 0;
 
-  final List<String> _views = ['Month', 'Week', 'List'];
+  List<String> get _views => [
+    AppLocalizations.of(context)!.month,
+    AppLocalizations.of(context)!.week,
+    AppLocalizations.of(context)!.list,
+  ];
 void navTo(){
 context.push(AppRoutesConstants.eventDetailsRegistrationPage);
 }
@@ -26,7 +31,6 @@ context.push(AppRoutesConstants.eventDetailsRegistrationPage);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
@@ -56,7 +60,7 @@ context.push(AppRoutesConstants.eventDetailsRegistrationPage);
   // Header
   Widget _buildHeader() {
     return Text(
-      'Parish calendar',
+      AppLocalizations.of(context)!.parishCalendar,
       style: AppFonts.heading3,
     );
   }
@@ -114,22 +118,22 @@ context.push(AppRoutesConstants.eventDetailsRegistrationPage);
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Upcoming events',
+          AppLocalizations.of(context)!.upcomingEvents,
           style: AppFonts.title.copyWith(
             fontSize: AppSizes.fontMD,
           ),
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildEventTile(
-          title: 'Holy Qurbana',
-          subtitle: 'Daily · 6:30 AM',
-          badge: 'Mass',
+          title: AppLocalizations.of(context)!.holyQurbana,
+          subtitle: AppLocalizations.of(context)!.daily630Am,
+          badge: AppLocalizations.of(context)!.mass,
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildEventTile(
-          title: 'Ward prayer meeting',
-          subtitle: 'Ward 2 · 7:00 PM',
-          badge: 'Ward',
+          title: AppLocalizations.of(context)!.wardPrayerMeeting,
+          subtitle: AppLocalizations.of(context)!.ward2700Pm,
+          badge: AppLocalizations.of(context)!.ward,
         ),
       ],
     );
@@ -155,6 +159,7 @@ context.push(AppRoutesConstants.eventDetailsRegistrationPage);
         child: Row(
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -173,20 +178,22 @@ context.push(AppRoutesConstants.eventDetailsRegistrationPage);
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                badge,
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  badge,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),

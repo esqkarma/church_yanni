@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -11,11 +13,14 @@ class SubmittedPastoralEnquiriesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.allPastoralEnquiries,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -25,11 +30,11 @@ class SubmittedPastoralEnquiriesPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeader(),
+                    _buildHeader(context),
                     SizedBox(height: AppSizes.marginMD),
-                    _buildEnquiryList(),
+                    _buildEnquiryList(context),
                     SizedBox(height: AppSizes.marginLG),
-                    _buildOpenDetailsButton(),
+                    _buildOpenDetailsButton(context),
                     SizedBox(height: AppSizes.marginMD),
                   ],
                 ),
@@ -41,90 +46,34 @@ class SubmittedPastoralEnquiriesPage extends StatelessWidget {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'All  pastoral enquiries',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Text(
-      'Submitted pastoral requests',
+      AppLocalizations.of(context)!.submittedPastoralRequests,
       style: AppFonts.heading3,
     );
   }
 
   // Enquiry List
-  Widget _buildEnquiryList() {
+  Widget _buildEnquiryList(BuildContext context) {
     return Column(
       children: [
         _buildEnquiryTile(
-          title: 'House blessing',
-          subtitle: 'Submitted · 02 Dec 2026',
-          status: 'Submitted',
+          title: AppLocalizations.of(context)!.houseBlessing,
+          subtitle: AppLocalizations.of(context)!.submitted02Dec2026,
+          status: AppLocalizations.of(context)!.submitted,
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildEnquiryTile(
-          title: 'Pastoral visit',
-          subtitle: 'Confirmed · 05 Dec 2026',
-          status: 'Confirmed',
+          title: AppLocalizations.of(context)!.pastoralVisit,
+          subtitle: AppLocalizations.of(context)!.confirmed05Dec2026,
+          status: AppLocalizations.of(context)!.confirmed,
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildEnquiryTile(
-          title: 'Confession appointment',
-          subtitle: 'Pending verification',
-          status: 'Pending',
+          title: AppLocalizations.of(context)!.confessionAppointment,
+          subtitle: AppLocalizations.of(context)!.pendingVerification2,
+          status: AppLocalizations.of(context)!.pending,
         ),
       ],
     );
@@ -152,6 +101,7 @@ class SubmittedPastoralEnquiriesPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -170,20 +120,22 @@ class SubmittedPastoralEnquiriesPage extends StatelessWidget {
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                status,
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  status,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -194,10 +146,12 @@ class SubmittedPastoralEnquiriesPage extends StatelessWidget {
   }
 
   // Open Selected Button
-  Widget _buildOpenDetailsButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+  Widget _buildOpenDetailsButton(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Open selected enquiry details
@@ -211,7 +165,7 @@ class SubmittedPastoralEnquiriesPage extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Open selected enquiry',
+          AppLocalizations.of(context)!.openSelectedEnquiry,
           style: AppFonts.button,
         ),
       ),

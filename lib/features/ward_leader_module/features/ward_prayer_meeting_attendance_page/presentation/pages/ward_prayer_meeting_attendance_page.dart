@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
@@ -20,7 +22,11 @@ class _PrayerMeetingAttendancePageState
 
   int _selectedModeIndex = 0;
 
-  final List<String> _modes = ['Family', 'Member', 'QR Scan'];
+  List<String> get _modes => [
+    AppLocalizations.of(context)!.family,
+    AppLocalizations.of(context)!.member,
+    AppLocalizations.of(context)!.qrScan,
+  ];
 
   @override
   void dispose() {
@@ -31,11 +37,14 @@ class _PrayerMeetingAttendancePageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.prayerMeetingAttendance,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -65,74 +74,18 @@ class _PrayerMeetingAttendancePageState
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Prayer Meeting Attendance',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
   Widget _buildHeader() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Ward prayer meeting',
+          AppLocalizations.of(context)!.wardPrayerMeeting,
           style: AppFonts.heading3,
         ),
         SizedBox(height: AppSizes.marginXS),
         Text(
-          'Monthly Kudumba Koottayima · Mark family-wise or member-wise attendance.',
+          AppLocalizations.of(context)!.monthlyKudumbaKoottayimaMarkFamilyWiseOrMemberWiseAttendance,
           style: AppFonts.bodySecondary,
         ),
       ],
@@ -145,7 +98,7 @@ class _PrayerMeetingAttendancePageState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Meeting date',
+          AppLocalizations.of(context)!.meetingDate,
           style: AppFonts.body.copyWith(
             fontWeight: FontWeight.w500,
           ),
@@ -170,7 +123,7 @@ class _PrayerMeetingAttendancePageState
                 Expanded(
                   child: Text(
                     _dateController.text.isEmpty
-                        ? 'dd - mm - yyyy'
+                        ? AppLocalizations.of(context)!.ddMmYyyy
                         : _dateController.text,
                     style: AppFonts.body.copyWith(
                       color: _dateController.text.isEmpty
@@ -245,22 +198,22 @@ class _PrayerMeetingAttendancePageState
       children: [
         _buildFamilyAttendanceTile(
           houseName: 'Karma House',
-          memberCount: '4 members',
+          memberCount: AppLocalizations.of(context)!.label4Members,
         ),
-        _buildDivider(),
+        const Divider(),
         _buildFamilyAttendanceTile(
           houseName: 'Thomas Villa',
-          memberCount: '3 members',
+          memberCount: AppLocalizations.of(context)!.label3Members,
         ),
-        _buildDivider(),
+        const Divider(),
         _buildFamilyAttendanceTile(
           houseName: 'Grace Cottage',
-          memberCount: '5 members',
+          memberCount: AppLocalizations.of(context)!.label5Members,
         ),
-        _buildDivider(),
+        const Divider(),
         _buildFamilyAttendanceTile(
           houseName: 'Rose House',
-          memberCount: '2 members',
+          memberCount: AppLocalizations.of(context)!.label2Members,
         ),
       ],
     );
@@ -315,9 +268,11 @@ class _PrayerMeetingAttendancePageState
 
   // Save Attendance Button
   Widget _buildSaveButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Save attendance
@@ -331,19 +286,11 @@ class _PrayerMeetingAttendancePageState
           ),
         ),
         child: Text(
-          'Save Attendance',
+          AppLocalizations.of(context)!.saveAttendance,
           style: AppFonts.button,
         ),
       ),
     );
   }
 
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
-    );
-  }
 }

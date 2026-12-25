@@ -1,90 +1,74 @@
-
-
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MenuTileWidget extends StatelessWidget {
-  final  VoidCallback onTap;
-  final  String title;
-  final  String subtitle;
-  final  IconData icon;
-  const new({super.key, required this.onTap, required this.title, required this.subtitle, required this.icon});
+  const MenuTileWidget({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.onTap,
+    this.subtitle,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(
-        bottom: AppSizes.marginSM,
-      ),
-      child: Material(
-        color: AppColors.background,
-        borderRadius: BorderRadius.circular(
-          AppSizes.radiusMD,
+    final subtitle = this.subtitle;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSizes.paddingMD,
+          vertical: AppSizes.paddingSM,
         ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(
-            AppSizes.radiusMD,
-          ),
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.symmetric(
-              horizontal: AppSizes.paddingMD,
-              vertical: AppSizes.paddingMD,
-            ),
-            child: Row(
-              children: [
-                Container(
-                  padding: EdgeInsets.all(10.w),
-                  decoration: BoxDecoration(
-                    color: AppColors.white,
-                    borderRadius: BorderRadius.circular(
-                      AppSizes.radiusSM,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: AppSizes.iconTileSize),
+          child: Row(
+            children: [
+              Container(
+                width: AppSizes.iconTileSize,
+                height: AppSizes.iconTileSize,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusSM),
+                ),
+                child: Icon(icon, color: AppColors.primary, size: AppSizes.iconSM),
+              ),
+              SizedBox(width: AppSizes.marginSM),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: AppFonts.body.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  child: Icon(
-                    icon,
-                    color: AppColors.primary,
-                    size: AppSizes.iconMD,
-                  ),
-                ),
-
-                SizedBox(width: AppSizes.marginMD),
-
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: AppFonts.title,
-                      ),
-
-                      SizedBox(height: 3.h),
-
-                      Text(
-                        subtitle,
-                        style: AppFonts.caption,
-                      ),
+                    if (subtitle != null) ...[
+                      SizedBox(height: AppSizes.marginXS),
+                      Text(subtitle, style: AppFonts.caption),
                     ],
-                  ),
+                  ],
                 ),
-
-                Icon(
-                  Icons.chevron_right_rounded,
-                  color: AppColors.textLight,
-                  size: AppSizes.iconLG,
-                ),
-              ],
-            ),
+              ),
+              SizedBox(width: AppSizes.marginXS),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: AppSizes.iconSM,
+                color: AppColors.textSecondary,
+              ),
+            ],
           ),
         ),
       ),
     );
-  
   }
 }
-

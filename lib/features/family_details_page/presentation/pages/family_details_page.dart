@@ -1,3 +1,4 @@
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,23 +23,23 @@ class MyFamilyPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeader(),
+              _buildHeader(context),
 
               SizedBox(height: AppSizes.marginLG),
 
-              _buildFamilyCard(),
+              _buildFamilyCard(context),
 
               SizedBox(height: AppSizes.marginLG),
 
-              _buildFamilyMembers(),
+              _buildFamilyMembers(context),
 
               SizedBox(height: AppSizes.marginLG),
 
-              _buildHouseholdDetails(),
+              _buildHouseholdDetails(context),
 
               SizedBox(height: AppSizes.marginLG),
 
-              _buildRequestButton(),
+              _buildRequestButton(context),
             ],
           ),
         ),
@@ -47,9 +48,9 @@ class MyFamilyPage extends StatelessWidget {
   }
 
   // Page Header
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Text(
-      'My family',
+      AppLocalizations.of(context)!.myFamily,
       style: AppFonts.heading3.copyWith(
         fontWeight: FontWeight.w700,
       ),
@@ -57,7 +58,7 @@ class MyFamilyPage extends StatelessWidget {
   }
 
   // Family Information Card
-  Widget _buildFamilyCard() {
+  Widget _buildFamilyCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(AppSizes.paddingMD),
@@ -79,6 +80,7 @@ class MyFamilyPage extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
+                flex: 2,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -89,30 +91,32 @@ class MyFamilyPage extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(height: 4.h),
+                SizedBox(height: AppSizes.marginXS),
 
                 Text(
-                  'Family ID FAM-0182 · Ward 04',
+                  AppLocalizations.of(context)!.familyIdFam0182Ward04,
                   style: AppFonts.caption,
                 ),
               ],
             ),
           ),
 
-          Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: AppSizes.paddingSM,
-              vertical: AppSizes.paddingXS,
-            ),
-            decoration: BoxDecoration(
-              color: AppColors.primaryLight.withValues(alpha: 0.09),
-              borderRadius: BorderRadius.circular(20.r),
-            ),
-            child: Text(
-              'Active',
-              style: AppFonts.caption.copyWith(
-                color: AppColors.primary,
-                fontWeight: FontWeight.w600,
+          Flexible(
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: AppSizes.paddingSM,
+                vertical: AppSizes.paddingXS,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.primaryLight.withValues(alpha: 0.09),
+                borderRadius: BorderRadius.circular(20.r),
+              ),
+              child: Text(
+                AppLocalizations.of(context)!.active,
+                style: AppFonts.caption.copyWith(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ),
@@ -122,25 +126,25 @@ class MyFamilyPage extends StatelessWidget {
   }
 
   // Family Members
-  Widget _buildFamilyMembers() {
+  Widget _buildFamilyMembers(BuildContext context) {
     final members = [
       _FamilyMember(
         initials: 'VK',
         name: 'Vipin Karma',
-        relationship: 'Head',
-        dob: '26 Sep 2001',
+        relationship: AppLocalizations.of(context)!.head,
+        dob: AppLocalizations.of(context)!.label26Sep2001,
       ),
       _FamilyMember(
         initials: 'AK',
         name: 'Anitha Karma',
-        relationship: 'Parent',
-        dob: '14 Feb 1975',
+        relationship: AppLocalizations.of(context)!.parent,
+        dob: AppLocalizations.of(context)!.label14Feb1975,
       ),
       _FamilyMember(
         initials: 'SK',
         name: 'Sanjay Karma',
-        relationship: 'Sibling',
-        dob: '08 Jun 2004',
+        relationship: AppLocalizations.of(context)!.sibling,
+        dob: AppLocalizations.of(context)!.label08Jun2004,
       ),
     ];
 
@@ -171,8 +175,8 @@ class MyFamilyPage extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 42.w,
-              height: 42.w,
+              width: AppSizes.iconTileSize,
+              height: AppSizes.iconTileSize,
               decoration: BoxDecoration(
                 color: AppColors.background,
                 borderRadius: BorderRadius.circular(AppSizes.radiusMD),
@@ -201,7 +205,7 @@ class MyFamilyPage extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(height: 3.h),
+                  SizedBox(height: AppSizes.marginXS),
 
                   Text(
                     '${member.relationship} · ${member.dob}',
@@ -225,12 +229,12 @@ class MyFamilyPage extends StatelessWidget {
   }
 
   // Household Details
-  Widget _buildHouseholdDetails() {
+  Widget _buildHouseholdDetails(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Household details',
+          AppLocalizations.of(context)!.householdDetails,
           style: AppFonts.title.copyWith(
             fontSize: AppSizes.fontMD,
             fontWeight: FontWeight.w700,
@@ -254,16 +258,16 @@ class MyFamilyPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Address',
+                AppLocalizations.of(context)!.address,
                 style: AppFonts.title.copyWith(
                   fontSize: AppSizes.fontMD,
                 ),
               ),
 
-              SizedBox(height: 4.h),
+              SizedBox(height: AppSizes.marginXS),
 
               Text(
-                'Kollam, Kerala · Current residential address',
+                AppLocalizations.of(context)!.kollamKeralaCurrentResidentialAddress,
                 style: AppFonts.caption,
               ),
             ],
@@ -274,10 +278,12 @@ class MyFamilyPage extends StatelessWidget {
   }
 
   // Request Profile Changes Button
-  Widget _buildRequestButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+  Widget _buildRequestButton(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Navigate to profile change request page
@@ -291,7 +297,7 @@ class MyFamilyPage extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Request profile changes',
+          AppLocalizations.of(context)!.requestProfileChanges,
           style: AppFonts.button.copyWith(
             fontSize: AppSizes.fontMD,
           ),

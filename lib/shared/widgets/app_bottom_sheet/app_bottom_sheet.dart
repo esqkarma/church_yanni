@@ -76,11 +76,11 @@ class AppBottomSheet extends StatelessWidget {
                 bottom: AppSizes.paddingMD,
               ),
               child: Container(
-                width: 42,
-                height: 4,
+                width: AppSizes.iconTileSize,
+                height: AppSizes.marginXS,
                 decoration: BoxDecoration(
                   color: AppColors.border,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusSM),
                 ),
               ),
             ),
@@ -138,9 +138,11 @@ class AppBottomSheet extends StatelessWidget {
             if (buttonText != null && onButtonPressed != null)
               Padding(
                 padding: EdgeInsets.all(AppSizes.paddingMD),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: AppSizes.buttonHeight,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minWidth: double.infinity,
+                    minHeight: AppSizes.buttonHeight,
+                  ),
                   child: ElevatedButton(
                     onPressed: onButtonPressed,
                     style: ElevatedButton.styleFrom(

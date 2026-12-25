@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
@@ -26,11 +28,14 @@ class _WardFamilyDirectoryPageState extends State<WardFamilyDirectoryPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.wardFamilyDirectory,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -56,74 +61,18 @@ class _WardFamilyDirectoryPageState extends State<WardFamilyDirectoryPage> {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Ward Family Directory',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
   Widget _buildHeader() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Assigned ward families',
+          AppLocalizations.of(context)!.assignedWardFamilies,
           style: AppFonts.heading3,
         ),
         SizedBox(height: AppSizes.marginXS),
         Text(
-          'Directory limited to Ward 04.',
+          AppLocalizations.of(context)!.directoryLimitedToWard04,
           style: AppFonts.bodySecondary,
         ),
       ],
@@ -136,7 +85,7 @@ class _WardFamilyDirectoryPageState extends State<WardFamilyDirectoryPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Search families',
+          AppLocalizations.of(context)!.searchFamilies,
           style: AppFonts.body.copyWith(
             fontWeight: FontWeight.w500,
           ),
@@ -152,7 +101,7 @@ class _WardFamilyDirectoryPageState extends State<WardFamilyDirectoryPage> {
             controller: _searchController,
             style: AppFonts.body,
             decoration: InputDecoration(
-              hintText: 'House name or member name',
+              hintText: AppLocalizations.of(context)!.houseNameOrMemberName,
               hintStyle: AppFonts.bodySecondary.copyWith(
                 color: AppColors.textLight,
               ),
@@ -174,22 +123,22 @@ class _WardFamilyDirectoryPageState extends State<WardFamilyDirectoryPage> {
       children: [
         _buildFamilyTile(
           houseName: 'Karma House',
-          details: '4 members · Active',
+          details: AppLocalizations.of(context)!.label4MembersActive,
         ),
-        _buildDivider(),
+        const Divider(),
         _buildFamilyTile(
           houseName: 'Thomas Villa',
-          details: '3 members · Active',
+          details: AppLocalizations.of(context)!.label3MembersActive,
         ),
-        _buildDivider(),
+        const Divider(),
         _buildFamilyTile(
           houseName: 'Grace Cottage',
-          details: '5 members · Residing abroad',
+          details: AppLocalizations.of(context)!.label5MembersResidingAbroad,
         ),
-        _buildDivider(),
+        const Divider(),
         _buildFamilyTile(
           houseName: 'Rose House',
-          details: '2 members · Active',
+          details: AppLocalizations.of(context)!.label2MembersActive,
         ),
       ],
     );
@@ -257,12 +206,4 @@ class _WardFamilyDirectoryPageState extends State<WardFamilyDirectoryPage> {
     );
   }
 
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
-    );
-  }
 }

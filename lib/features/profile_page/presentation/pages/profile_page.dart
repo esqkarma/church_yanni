@@ -1,313 +1,226 @@
-
+import 'package:church_user/core/app_routers/app_routes_constants.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
+import 'package:church_user/core/theme/app_colors.dart';
+import 'package:church_user/core/theme/app_fonts.dart';
+import 'package:church_user/core/theme/app_sizes.dart';
 import 'package:church_user/features/profile_page/presentation/widgets/menu_widget.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_fonts.dart';
-import '../../../../core/theme/app_sizes.dart';
-
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
-  // Sample data - replace with backend response later.
+  // Sample membership details until this screen is connected to the backend.
   static const String sampleQrData = 'SM2024001';
+  static const String _memberName = 'Maria Thomas';
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
-      backgroundColor: AppColors.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizes.paddingMD,
-            vertical: AppSizes.paddingSM,
+          padding: EdgeInsets.fromLTRB(
+            AppSizes.paddingMD,
+            AppSizes.paddingMD,
+            AppSizes.paddingMD,
+            AppSizes.paddingLG,
           ),
-          child: Column(
-            children: [
-              _buildProfileHeader(context),
-              SizedBox(height: AppSizes.marginLG),
-              MenuWidget(),
-              SizedBox(height: AppSizes.marginMD),
-              _buildLogoutButton(),
-            ],
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: AppSizes.pageMaxWidth),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(l10n.profile, style: AppFonts.heading2),
+                  SizedBox(height: AppSizes.marginMD),
+                  _buildMembershipCard(context, l10n),
+                  SizedBox(height: AppSizes.marginMD),
+                  const MenuWidget(),
+                  SizedBox(height: AppSizes.marginMD),
+                  TextButton.icon(
+                    onPressed: () => context.go(AppRoutesConstants.login),
+                    icon: const Icon(Icons.logout_rounded),
+                    label: Text(l10n.logout),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.error,
+                      minimumSize: const Size(0, AppSizes.minTapTarget),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),
     );
   }
 
-  // Profile Header
-  Widget _buildProfileHeader(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingXL,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.background,
-        borderRadius: BorderRadius.circular(
-          AppSizes.radiusLG,
-        ),
-      ),
-      child: Column(
-        children: [
-          // Profile Picture
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              CircleAvatar(
-                radius: 58.r,
-                backgroundColor: AppColors.primaryLight,
-                child: Icon(
-                  Icons.person,
-                  size: 65.sp,
-                  color: AppColors.white,
-                ),
-              ),
+  Widget _buildMembershipCard(BuildContext context, AppLocalizations l10n) {
+    final radius = BorderRadius.circular(AppSizes.radiusLG);
+    const supportingColor = Color(0xFFD6EAED);
 
-              Positioned(
-                right: -2.w,
-                bottom: 0,
-                child: GestureDetector(
-                  onTap: () {
-                    // TODO: Change profile picture
-                  },
-                  child: Container(
-                    padding: EdgeInsets.all(9.w),
-                    decoration: BoxDecoration(
-                      color: AppColors.secondary,
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(
-                        color: AppColors.white,
-                        width: 2,
-                      ),
-                    ),
-                    child: Icon(
-                      Icons.camera_alt_outlined,
-                      color: AppColors.white,
-                      size: AppSizes.iconSM,
+    return Material(
+      color: AppColors.primaryDark,
+      borderRadius: radius,
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.primaryDark, AppColors.primary],
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: EdgeInsets.all(AppSizes.paddingMD),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: AppSizes.avatarSize / 2,
+                    backgroundColor: AppColors.white.withValues(alpha: 0.14),
+                    foregroundColor: AppColors.white,
+                    child: Icon(Icons.person_outline_rounded, size: AppSizes.iconLG),
+                  ),
+                  SizedBox(width: AppSizes.marginMD),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _memberName,
+                          style: AppFonts.heading3.copyWith(
+                            color: AppColors.white,
+                          ),
+                        ),
+                        SizedBox(height: AppSizes.marginXS),
+                        Text(
+                          l10n.appName,
+                          style: AppFonts.body.copyWith(color: supportingColor),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ),
-            ],
-          ),
-
-          SizedBox(height: AppSizes.marginLG),
-
-          // User Details + QR Code
-          Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(AppSizes.paddingMD),
-            decoration: BoxDecoration(
-              color: AppColors.white,
-              borderRadius: BorderRadius.circular(
-                AppSizes.radiusMD,
+                ],
               ),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Maria Thomas',
-                        style: AppFonts.heading3,
-                      ),
-
-                      SizedBox(height: 4.h),
-
-                      Text(
-                        'Member ID: SM2024001',
-                        style: AppFonts.caption,
-                      ),
-
-                      SizedBox(height: 4.h),
-
-                      Text(
-                        'St. Mary’s Parish',
-                        style: AppFonts.bodySecondary,
-                      ),
-                    ],
-                  ),
-                ),
-
-                SizedBox(width: AppSizes.marginSM),
-
-                // Small QR Code
-                GestureDetector(
-                  onTap: () => _showQrDialog(context),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        padding: EdgeInsets.all(4.w),
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: AppColors.border,
-                          ),
-                          borderRadius: BorderRadius.circular(
-                            AppSizes.radiusSM,
-                          ),
-                        ),
-                        child: QrImageView(
-                          data: sampleQrData,
-                          size: 65.w,
-                          padding: EdgeInsets.zero,
-                          backgroundColor: AppColors.white,
-                        ),
-                      ),
-
-                      SizedBox(height: 4.h),
-
-                      Text(
-                        'View QR',
+            Divider(height: 1, color: AppColors.white.withValues(alpha: 0.2)),
+            InkWell(
+              onTap: () => _showQrDialog(context),
+              child: Padding(
+                padding: EdgeInsets.all(AppSizes.paddingMD),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.qr_code_rounded,
+                      color: AppColors.white,
+                      size: AppSizes.iconMD,
+                    ),
+                    SizedBox(width: AppSizes.marginSM),
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        l10n.memberIdWithValue(sampleQrData),
                         style: AppFonts.caption.copyWith(
-                          color: AppColors.primary,
-                          fontSize: AppSizes.fontXS,
+                          color: supportingColor,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: AppSizes.marginSM),
+                    Flexible(
+                      child: Text(
+                        l10n.viewQr,
+                        textAlign: TextAlign.end,
+                        style: AppFonts.body.copyWith(
+                          color: AppColors.white,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      color: AppColors.white,
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
 
-  // Enlarged QR Dialog
-
-void _showQrDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    barrierDismissible: true,
-    builder: (dialogContext) {
-      final screenHeight = MediaQuery.sizeOf(dialogContext).height;
-      final qrSize = (screenHeight * 0.25).clamp(130.0, 220.0);
-
-      return Dialog(
-        backgroundColor: AppColors.white,
-        insetPadding: EdgeInsets.symmetric(
-          horizontal: AppSizes.paddingLG,
-          vertical: AppSizes.paddingMD,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppSizes.radiusLG),
-        ),
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.all(AppSizes.paddingLG),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Membership QR',
-                        style: AppFonts.heading3,
+  void _showQrDialog(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        final l10n = AppLocalizations.of(dialogContext)!;
+        return Dialog(
+          backgroundColor: AppColors.white,
+          insetPadding: EdgeInsets.symmetric(
+            horizontal: AppSizes.paddingLG,
+            vertical: AppSizes.paddingMD,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppSizes.radiusLG),
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: AppSizes.dialogMaxWidth),
+            child: SingleChildScrollView(
+              padding: EdgeInsets.all(AppSizes.paddingMD),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          l10n.membershipQr,
+                          style: AppFonts.heading3,
+                        ),
                       ),
-                    ),
-                    IconButton(
-                      onPressed: () => Navigator.pop(dialogContext),
-                      icon: const Icon(Icons.close),
-                    ),
-                  ],
-                ),
-
-                SizedBox(height: AppSizes.marginSM),
-
-                Text(
-                  'Maria Thomas',
-                  style: AppFonts.title,
-                ),
-
-                SizedBox(height: 4.h),
-
-                Text(
-                  'St. Mary’s Parish',
-                  style: AppFonts.bodySecondary,
-                ),
-
-                SizedBox(height: AppSizes.marginMD),
-
-                Container(
-                  padding: EdgeInsets.all(AppSizes.paddingSM),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.border),
-                    borderRadius: BorderRadius.circular(
-                      AppSizes.radiusMD,
-                    ),
+                      IconButton(
+                        tooltip: MaterialLocalizations.of(dialogContext)
+                            .closeButtonTooltip,
+                        onPressed: () => Navigator.pop(dialogContext),
+                        icon: const Icon(Icons.close),
+                      ),
+                    ],
                   ),
-                  child: QrImageView(
+                  SizedBox(height: AppSizes.marginSM),
+                  Text(_memberName, style: AppFonts.title),
+                  SizedBox(height: AppSizes.marginMD),
+                  QrImageView(
                     data: sampleQrData,
-                    size: qrSize,
-                    padding: EdgeInsets.all(4.w),
+                    size: AppSizes.membershipQrSize,
+                    padding: EdgeInsets.all(AppSizes.paddingSM),
                     backgroundColor: AppColors.white,
                   ),
-                ),
-
-                SizedBox(height: AppSizes.marginMD),
-
-                Text(
-                  'SM2024001',
-                  style: AppFonts.title.copyWith(
-                    color: AppColors.primary,
+                  SizedBox(height: AppSizes.marginSM),
+                  Text(
+                    l10n.memberIdWithValue(sampleQrData),
+                    textAlign: TextAlign.center,
+                    style: AppFonts.body,
                   ),
-                ),
-
-                SizedBox(height: AppSizes.marginXS),
-
-                Text(
-                  'Show this QR code for membership verification',
-                  textAlign: TextAlign.center,
-                  style: AppFonts.caption,
-                ),
-
-
-            
-              ],
+                  SizedBox(height: AppSizes.marginXS),
+                  Text(
+                    l10n.showThisQrCodeForMembershipVerification,
+                    textAlign: TextAlign.center,
+                    style: AppFonts.caption,
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      );
-    },
-  );
-}
-
-  // Profile Menu Items
-
-  // Individual Menu Tile
-
-  // Logout Button
-  Widget _buildLogoutButton() {
-    return SizedBox(
-      width: double.infinity,
-      child: TextButton.icon(
-        onPressed: () {
-          // TODO: Logout
-        },
-        icon: Icon(
-          Icons.logout_rounded,
-          color: AppColors.error,
-          size: AppSizes.iconMD,
-        ),
-        label: Text(
-          'Logout',
-          style: AppFonts.title.copyWith(
-            color: AppColors.error,
-          ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

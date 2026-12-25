@@ -52,6 +52,6 @@ class AppFonts {
   static TextStyle get button => GoogleFonts.poppins(
         fontSize: AppSizes.fontLG,
         fontWeight: FontWeight.w600,
-        color: AppColors.white,
+        color: const Color.fromARGB(255, 255, 255, 255),
       );
 }

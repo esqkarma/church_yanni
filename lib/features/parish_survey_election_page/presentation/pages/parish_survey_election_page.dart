@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -11,11 +13,14 @@ class ParishSurveyElectionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.parishSurveyElection,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -25,13 +30,13 @@ class ParishSurveyElectionPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeader(),
+                    _buildHeader(context),
                     SizedBox(height: AppSizes.marginMD),
-                    _buildInfoBanner(),
+                    _buildInfoBanner(context),
                     SizedBox(height: AppSizes.marginMD),
-                    _buildSurveyList(),
+                    _buildSurveyList(context),
                     SizedBox(height: AppSizes.marginLG),
-                    _buildContinueButton(),
+                    _buildContinueButton(context),
                     SizedBox(height: AppSizes.marginMD),
                   ],
                 ),
@@ -43,72 +48,16 @@ class ParishSurveyElectionPage extends StatelessWidget {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Parish Survey & Election',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Text(
-      'Parish surveys & elections',
+      AppLocalizations.of(context)!.parishSurveysElections,
       style: AppFonts.heading3,
     );
   }
 
   // Info Banner
-  Widget _buildInfoBanner() {
+  Widget _buildInfoBanner(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(AppSizes.paddingMD),
@@ -117,26 +66,26 @@ class ParishSurveyElectionPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppSizes.radiusMD),
       ),
       child: Text(
-        'Voting is available only to eligible members and requires OTP verification.',
+        AppLocalizations.of(context)!.votingIsAvailableOnlyToEligibleMembersAndRequiresOtpVerificati,
         style: AppFonts.caption,
       ),
     );
   }
 
   // Survey List
-  Widget _buildSurveyList() {
+  Widget _buildSurveyList(BuildContext context) {
     return Column(
       children: [
         _buildSurveyTile(
-          title: 'Parish Council Election 2026',
-          subtitle: 'Eligible voters only · Voting open',
-          status: 'Open',
+          title: AppLocalizations.of(context)!.parishCouncilElection2026,
+          subtitle: AppLocalizations.of(context)!.eligibleVotersOnlyVotingOpen,
+          status: AppLocalizations.of(context)!.open,
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildSurveyTile(
-          title: 'Parish feedback survey',
-          subtitle: 'Share your feedback about parish services',
-          status: 'Open',
+          title: AppLocalizations.of(context)!.parishFeedbackSurvey,
+          subtitle: AppLocalizations.of(context)!.shareYourFeedbackAboutParishServices,
+          status: AppLocalizations.of(context)!.open,
         ),
       ],
     );
@@ -164,6 +113,7 @@ class ParishSurveyElectionPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -182,20 +132,22 @@ class ParishSurveyElectionPage extends StatelessWidget {
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                status,
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  status,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -206,10 +158,12 @@ class ParishSurveyElectionPage extends StatelessWidget {
   }
 
   // Continue with OTP Button
-  Widget _buildContinueButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+  Widget _buildContinueButton(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Continue with OTP verification
@@ -223,7 +177,7 @@ class ParishSurveyElectionPage extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Continue with OTP verification',
+          AppLocalizations.of(context)!.continueWithOtpVerification,
           style: AppFonts.button,
         ),
       ),

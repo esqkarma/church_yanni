@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
@@ -12,11 +14,14 @@ class RecentCashCollectionsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.recentCashCollections,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -26,9 +31,9 @@ class RecentCashCollectionsPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeader(),
+                    _buildHeader(context),
                     SizedBox(height: AppSizes.marginMD),
-                    _buildCollectionsList(),
+                    _buildCollectionsList(context),
                     SizedBox(height: AppSizes.marginMD),
                   ],
                 ),
@@ -40,90 +45,34 @@ class RecentCashCollectionsPage extends StatelessWidget {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Recent Cash Collections',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Text(
-      'Recent cash collections',
+      AppLocalizations.of(context)!.recentCashCollections2,
       style: AppFonts.heading3,
     );
   }
 
   // Collections List
-  Widget _buildCollectionsList() {
+  Widget _buildCollectionsList(BuildContext context) {
     return Column(
       children: [
         _buildCollectionTile(
           title: 'Thomas Villa',
-          subtitle: 'Monthly subscription · ₹800 · 02 Dec 2026',
-          status: 'Logged',
+          subtitle: AppLocalizations.of(context)!.monthlySubscription80002Dec2026,
+          status: AppLocalizations.of(context)!.logged,
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildCollectionTile(
           title: 'Karma House',
-          subtitle: 'Monthly subscription · ₹800 · 28 Nov 2026',
-          status: 'Logged',
+          subtitle: AppLocalizations.of(context)!.monthlySubscription80028Nov2026,
+          status: AppLocalizations.of(context)!.logged,
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildCollectionTile(
           title: 'Grace Cottage',
-          subtitle: 'Special offering · ₹1,500 · 21 Nov 2026',
-          status: 'Logged',
+          subtitle: AppLocalizations.of(context)!.specialOffering150021Nov2026,
+          status: AppLocalizations.of(context)!.logged,
         ),
       ],
     );
@@ -150,6 +99,7 @@ class RecentCashCollectionsPage extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -168,20 +118,22 @@ class RecentCashCollectionsPage extends StatelessWidget {
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                status,
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  status,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),

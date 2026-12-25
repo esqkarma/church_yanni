@@ -35,35 +35,35 @@ class NotificationPage extends StatefulWidget {
 class _NotificationPageState extends State<NotificationPage> {
   final ValueNotifier<int> selectedTab = ValueNotifier<int>(0);
 
-  final List<NotificationItem> notifications = const [
+  List<NotificationItem> get notifications => [
     NotificationItem(
-      title: 'General Notices',
-      description: 'Parish meeting announcement',
-      time: '10:30 AM',
+      title: AppLocalizations.of(context)!.generalNotices,
+      description: AppLocalizations.of(context)!.parishMeetingAnnouncement,
+      time: MaterialLocalizations.of(context).formatTimeOfDay(const TimeOfDay(hour: 10, minute: 30)),
       type: NotificationType.notice,
     ),
     NotificationItem(
-      title: 'Emergency & Obituary',
-      description: 'Obituary notice from the parish',
-      time: 'Yesterday',
+      title: AppLocalizations.of(context)!.emergencyAndObituary,
+      description: AppLocalizations.of(context)!.obituaryNoticeFromParish,
+      time: AppLocalizations.of(context)!.yesterday,
       type: NotificationType.notice,
     ),
     NotificationItem(
-      title: 'Payment & Receipts',
-      description: 'Your contribution receipt is ready',
-      time: 'Yesterday',
+      title: AppLocalizations.of(context)!.paymentReceipts,
+      description: AppLocalizations.of(context)!.yourContributionReceiptIsReady,
+      time: AppLocalizations.of(context)!.yesterday,
       type: NotificationType.payment,
     ),
     NotificationItem(
-      title: 'Live Stream Alerts',
-      description: 'Holy Qurbana is live now',
-      time: 'Sun',
+      title: AppLocalizations.of(context)!.liveStreamAlerts,
+      description: AppLocalizations.of(context)!.holyQurbanaIsLiveNow,
+      time: AppLocalizations.of(context)!.sun,
       type: NotificationType.notice,
     ),
     NotificationItem(
-      title: 'Personal Wishes',
-      description: 'Birthday greetings from your parish',
-      time: 'Sat',
+      title: AppLocalizations.of(context)!.personalWishes,
+      description: AppLocalizations.of(context)!.birthdayGreetingsFromYourParish,
+      time: AppLocalizations.of(context)!.sat,
       type: NotificationType.notice,
     ),
   ];
@@ -172,7 +172,7 @@ class _NotificationPageState extends State<NotificationPage> {
 
   Widget _buildTabs(List<String> tabs) {
     return Container(
-      padding: const EdgeInsets.all(4),
+      padding: EdgeInsets.all(AppSizes.paddingXS),
       decoration: BoxDecoration(
         color: AppColors.primary.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(

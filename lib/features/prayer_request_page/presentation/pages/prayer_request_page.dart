@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -28,7 +30,6 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
@@ -61,7 +62,7 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
   // Subtitle
   Widget _buildSubtitle() {
     return Text(
-      'Share an intention with the parish prayer community or keep it confidential.',
+      AppLocalizations.of(context)!.shareAnIntentionWithTheParishPrayerCommunityOrKeepItConfidenti,
       style: AppFonts.bodySecondary,
     );
   }
@@ -71,10 +72,10 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Prayer request title'),
+        AppFieldLabel(AppLocalizations.of(context)!.prayerRequestTitle),
         _buildTextField(
           controller: _titleController,
-          hintText: 'Short title',
+          hintText: AppLocalizations.of(context)!.shortTitle,
         ),
       ],
     );
@@ -85,26 +86,13 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Describe your request'),
+        AppFieldLabel(AppLocalizations.of(context)!.describeYourRequest),
         _buildTextField(
           controller: _requestController,
-          hintText: 'Write your prayer intention...',
+          hintText: AppLocalizations.of(context)!.writeYourPrayerIntention,
           maxLines: 4,
         ),
       ],
-    );
-  }
-
-  // Reusable Label
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.paddingSM),
-      child: Text(
-        text,
-        style: AppFonts.body.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
     );
   }
 
@@ -151,7 +139,7 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
         children: [
           Expanded(
             child: _buildToggleOption(
-              title: 'Public',
+              title: AppLocalizations.of(context)!.public,
               isSelected: _isPublic,
               onTap: () {
                 setState(() {
@@ -162,7 +150,7 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
           ),
           Expanded(
             child: _buildToggleOption(
-              title: 'Private / Confidential',
+              title: AppLocalizations.of(context)!.privateConfidential,
               isSelected: !_isPublic,
               onTap: () {
                 setState(() {
@@ -218,7 +206,7 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
         border: Border.all(color: AppColors.border),
       ),
       child: Text(
-        'Private requests are visible strictly to the Vicar / Pastor.',
+        AppLocalizations.of(context)!.privateRequestsAreVisibleStrictlyToTheVicarPastor,
         style: AppFonts.caption,
       ),
     );
@@ -226,9 +214,11 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
 
   // Submit Button
   Widget _buildSubmitButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Submit prayer request
@@ -242,7 +232,7 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
           ),
         ),
         child: Text(
-          'Submit Prayer Request',
+          AppLocalizations.of(context)!.submitPrayerRequest,
           style: AppFonts.button,
         ),
       ),
@@ -255,15 +245,15 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Recent requests',
+          AppLocalizations.of(context)!.recentRequests,
           style: AppFonts.title.copyWith(
             fontSize: AppSizes.fontMD,
           ),
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildRecentRequestTile(
-          title: 'For family health',
-          subtitle: 'Submitted · 02 Dec 2026',
+          title: AppLocalizations.of(context)!.forFamilyHealth,
+          subtitle: AppLocalizations.of(context)!.submitted02Dec2026,
         ),
       ],
     );
@@ -288,6 +278,7 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
         child: Row(
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -306,20 +297,22 @@ class _PrayerRequestPageState extends State<PrayerRequestPage> {
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                'Submitted',
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.warning,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  AppLocalizations.of(context)!.submitted,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.warning,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),

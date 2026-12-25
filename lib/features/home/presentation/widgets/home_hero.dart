@@ -93,6 +93,7 @@ class HomeHero extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
+                flex: 2,
                     child: Text(
                       '● ${l10n.liveHolyQurbana}',
                       style: AppFonts.caption.copyWith(
@@ -101,10 +102,12 @@ class HomeHero extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Text(
-                    '10:00 AM',
-                    style: AppFonts.caption.copyWith(
-                      fontSize: AppSizes.fontXS,
+                  Flexible(
+                    child: Text(
+                      MaterialLocalizations.of(context).formatTimeOfDay(const TimeOfDay(hour: 10, minute: 0)),
+                      style: AppFonts.caption.copyWith(
+                        fontSize: AppSizes.fontXS,
+                      ),
                     ),
                   ),
                 ],
@@ -119,15 +122,15 @@ class HomeHero extends StatelessWidget {
 
               SizedBox(height: AppSizes.marginSM),
 
-              SizedBox(
-                height: AppSizes.buttonHeight * 0.7,
+              ConstrainedBox(
+                constraints: BoxConstraints(minHeight: AppSizes.buttonHeight * 0.7),
                 child: ElevatedButton.icon(
                   onPressed: () {
                     // TODO: Open live stream.
                   },
-                  icon: const Icon(
+                  icon: Icon(
                     Icons.play_arrow_rounded,
-                    size: 18,
+                    size: AppSizes.iconSM,
                   ),
                   label: Text(l10n.watchLive),
                   style: ElevatedButton.styleFrom(

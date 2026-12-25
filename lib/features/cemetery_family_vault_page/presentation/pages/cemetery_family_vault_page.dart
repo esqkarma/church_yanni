@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -11,11 +13,14 @@ class CemeteryFamilyVaultPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.cemeteryFamilyVault,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -25,13 +30,13 @@ class CemeteryFamilyVaultPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeader(),
+                    _buildHeader(context),
                     SizedBox(height: AppSizes.marginMD),
-                    _buildVaultSummaryCard(),
+                    _buildVaultSummaryCard(context),
                     SizedBox(height: AppSizes.marginMD),
-                    _buildVaultDetails(),
+                    _buildVaultDetails(context),
                     SizedBox(height: AppSizes.marginLG),
-                    _buildBurialRecordsSection(),
+                    _buildBurialRecordsSection(context),
                     SizedBox(height: AppSizes.marginMD),
                   ],
                 ),
@@ -43,72 +48,16 @@ class CemeteryFamilyVaultPage extends StatelessWidget {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Cemetery & Family Vault',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Text(
-      'Family cemetery records',
+      AppLocalizations.of(context)!.familyCemeteryRecords,
       style: AppFonts.heading3,
     );
   }
 
   // Vault Summary Card
-  Widget _buildVaultSummaryCard() {
+  Widget _buildVaultSummaryCard(BuildContext context) {
     return InkWell(
       onTap: () {
         // TODO: View vault details
@@ -125,6 +74,7 @@ class CemeteryFamilyVaultPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -136,27 +86,29 @@ class CemeteryFamilyVaultPage extends StatelessWidget {
                   ),
                   SizedBox(height: AppSizes.marginXS),
                   Text(
-                    'Allocated family grave / vault',
+                    AppLocalizations.of(context)!.allocatedFamilyGraveVault,
                     style: AppFonts.caption,
                   ),
                 ],
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                'Active',
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  AppLocalizations.of(context)!.active,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -167,26 +119,26 @@ class CemeteryFamilyVaultPage extends StatelessWidget {
   }
 
   // Vault Details
-  Widget _buildVaultDetails() {
+  Widget _buildVaultDetails(BuildContext context) {
     return Column(
       children: [
         _buildDetailRow(
-          label: 'Vault number',
-          value: 'Block B · 024',
+          label: AppLocalizations.of(context)!.vaultNumber,
+          value: AppLocalizations.of(context)!.blockB024,
         ),
         SizedBox(height: AppSizes.marginSM),
-        _buildDivider(),
+        const Divider(),
         SizedBox(height: AppSizes.marginSM),
         _buildDetailRow(
-          label: 'Block location',
-          value: 'North section',
+          label: AppLocalizations.of(context)!.blockLocation,
+          value: AppLocalizations.of(context)!.northSection,
         ),
         SizedBox(height: AppSizes.marginSM),
-        _buildDivider(),
+        const Divider(),
         SizedBox(height: AppSizes.marginSM),
         _buildDetailRow(
-          label: 'Renewal / maintenance',
-          value: 'Up to date',
+          label: AppLocalizations.of(context)!.renewalMaintenance,
+          value: AppLocalizations.of(context)!.upToDate,
         ),
       ],
     );
@@ -199,15 +151,20 @@ class CemeteryFamilyVaultPage extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: AppFonts.bodySecondary,
+        Expanded(
+          child: Text(
+            label,
+            style: AppFonts.bodySecondary,
+          ),
         ),
         SizedBox(width: AppSizes.marginSM),
-        Text(
-          value,
-          style: AppFonts.body.copyWith(
-            fontWeight: FontWeight.w600,
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            style: AppFonts.body.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],
@@ -215,30 +172,30 @@ class CemeteryFamilyVaultPage extends StatelessWidget {
   }
 
   // Burial Records Section
-  Widget _buildBurialRecordsSection() {
+  Widget _buildBurialRecordsSection(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Burial records',
+          AppLocalizations.of(context)!.burialRecords,
           style: AppFonts.title.copyWith(
             fontSize: AppSizes.fontMD,
           ),
         ),
         SizedBox(height: AppSizes.marginSM),
-        _buildBurialRecordTile(
-          subtitle: 'Burial date · 14 May 2018',
+        _buildBurialRecordTile(context,
+          subtitle: AppLocalizations.of(context)!.burialDate14May2018,
         ),
         SizedBox(height: AppSizes.marginSM),
-        _buildBurialRecordTile(
-          subtitle: 'Burial date · 03 Jan 2022',
+        _buildBurialRecordTile(context,
+          subtitle: AppLocalizations.of(context)!.burialDate03Jan2022,
         ),
       ],
     );
   }
 
   // Individual Burial Record Tile
-  Widget _buildBurialRecordTile({
+  Widget _buildBurialRecordTile(BuildContext context, {
     required String subtitle,
   }) {
     return InkWell(
@@ -257,7 +214,7 @@ class CemeteryFamilyVaultPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Family member record',
+              AppLocalizations.of(context)!.familyMemberRecord,
               style: AppFonts.body.copyWith(
                 fontWeight: FontWeight.w600,
               ),
@@ -273,12 +230,4 @@ class CemeteryFamilyVaultPage extends StatelessWidget {
     );
   }
 
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
-    );
-  }
 }

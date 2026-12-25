@@ -1,3 +1,4 @@
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -21,15 +22,15 @@ class FamilySubscriptionPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeader(),
+              _buildHeader(context),
               SizedBox(height: AppSizes.marginMD),
-              _buildSummaryCards(),
+              _buildSummaryCards(context),
               SizedBox(height: AppSizes.marginLG),
-              _buildSectionTitle('Monthly status'),
+              _buildSectionTitle(AppLocalizations.of(context)!.monthlyStatus),
               SizedBox(height: AppSizes.marginSM),
-              _buildMonthlyList(),
+              _buildMonthlyList(context),
               SizedBox(height: AppSizes.marginLG),
-              _buildPayButton(),
+              _buildPayButton(context),
               SizedBox(height: AppSizes.marginMD),
             ],
           ),
@@ -39,27 +40,27 @@ class FamilySubscriptionPage extends StatelessWidget {
   }
 
   // Header
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Text(
-      'Family subscription · Pori / Vari',
+      AppLocalizations.of(context)!.familySubscriptionPoriVari,
       style: AppFonts.heading3,
     );
   }
 
   // Summary Cards
-  Widget _buildSummaryCards() {
+  Widget _buildSummaryCards(BuildContext context) {
     return Row(
       children: [
         Expanded(
           child: _buildSummaryCard(
-            label: 'Annual amount',
+            label: AppLocalizations.of(context)!.annualAmount,
             amount: '₹9,600',
           ),
         ),
         SizedBox(width: AppSizes.marginMD),
         Expanded(
           child: _buildSummaryCard(
-            label: 'Pending arrears',
+            label: AppLocalizations.of(context)!.pendingArrears,
             amount: '₹2,400',
           ),
         ),
@@ -106,20 +107,20 @@ class FamilySubscriptionPage extends StatelessWidget {
   }
 
   // Monthly List
-  Widget _buildMonthlyList() {
+  Widget _buildMonthlyList(BuildContext context) {
     final months = [
-      {'month': 'January 2026', 'status': 'Paid'},
-      {'month': 'February 2026', 'status': 'Paid'},
-      {'month': 'March 2026', 'status': 'Paid'},
-      {'month': 'April 2026', 'status': 'Paid'},
-      {'month': 'May 2026', 'status': 'Paid'},
-      {'month': 'June 2026', 'status': 'Paid'},
-      {'month': 'July 2026', 'status': 'Paid'},
-      {'month': 'August 2026', 'status': 'Paid'},
-      {'month': 'September 2026', 'status': 'Paid'},
-      {'month': 'October 2026', 'status': 'Pending'},
-      {'month': 'November 2026', 'status': 'Pending'},
-      {'month': 'December 2026', 'status': 'Pending'},
+      {'month': AppLocalizations.of(context)!.january2026, 'status': 'Paid'},
+      {'month': AppLocalizations.of(context)!.february2026, 'status': 'Paid'},
+      {'month': AppLocalizations.of(context)!.march2026, 'status': 'Paid'},
+      {'month': AppLocalizations.of(context)!.april2026, 'status': 'Paid'},
+      {'month': AppLocalizations.of(context)!.may2026, 'status': 'Paid'},
+      {'month': AppLocalizations.of(context)!.june2026, 'status': 'Paid'},
+      {'month': AppLocalizations.of(context)!.july2026, 'status': 'Paid'},
+      {'month': AppLocalizations.of(context)!.august2026, 'status': 'Paid'},
+      {'month': AppLocalizations.of(context)!.september2026, 'status': 'Paid'},
+      {'month': AppLocalizations.of(context)!.october2026, 'status': 'Pending'},
+      {'month': AppLocalizations.of(context)!.november2026, 'status': 'Pending'},
+      {'month': AppLocalizations.of(context)!.december2026, 'status': 'Pending'},
     ];
 
     return Column(
@@ -129,11 +130,11 @@ class FamilySubscriptionPage extends StatelessWidget {
 
         return Column(
           children: [
-            _buildMonthTile(
+            _buildMonthTile(context,
               month: item['month']!,
               status: item['status']!,
             ),
-            if (!isLast) _buildDivider(),
+            if (!isLast) const Divider(),
           ],
         );
       }),
@@ -141,7 +142,7 @@ class FamilySubscriptionPage extends StatelessWidget {
   }
 
   // Individual Month Tile
-  Widget _buildMonthTile({
+  Widget _buildMonthTile(BuildContext context, {
     required String month,
     required String status,
   }) {
@@ -156,25 +157,28 @@ class FamilySubscriptionPage extends StatelessWidget {
         child: Row(
           children: [
             Expanded(
+                flex: 2,
               child: Text(
                 month,
                 style: AppFonts.body,
               ),
             ),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: isPaid ? AppColors.background : AppColors.warning.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                status,
-                style: AppFonts.caption.copyWith(
-                  color: isPaid ? AppColors.success : AppColors.warning,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: isPaid ? AppColors.background : AppColors.warning.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  isPaid ? AppLocalizations.of(context)!.paid : AppLocalizations.of(context)!.pending,
+                  style: AppFonts.caption.copyWith(
+                    color: isPaid ? AppColors.success : AppColors.warning,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -184,20 +188,13 @@ class FamilySubscriptionPage extends StatelessWidget {
     );
   }
 
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
-    );
-  }
-
   // Pay Pending Dues Button
-  Widget _buildPayButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+  Widget _buildPayButton(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Navigate to payment gateway
@@ -211,7 +208,7 @@ class FamilySubscriptionPage extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Pay pending dues',
+          AppLocalizations.of(context)!.payPendingDues,
           style: AppFonts.button,
         ),
       ),

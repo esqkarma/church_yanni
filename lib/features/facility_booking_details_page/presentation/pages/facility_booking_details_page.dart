@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -11,11 +13,14 @@ class BookingDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.bookingDetails,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -25,13 +30,13 @@ class BookingDetailsPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeader(),
+                    _buildHeader(context),
                     SizedBox(height: AppSizes.marginMD),
-                    _buildBookingSummaryCard(),
+                    _buildBookingSummaryCard(context),
                     SizedBox(height: AppSizes.marginMD),
-                    _buildFinancialBreakdown(),
+                    _buildFinancialBreakdown(context),
                     SizedBox(height: AppSizes.marginLG),
-                    _buildStatusSection(),
+                    _buildStatusSection(context),
                     SizedBox(height: AppSizes.marginMD),
                   ],
                 ),
@@ -43,72 +48,16 @@ class BookingDetailsPage extends StatelessWidget {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Booking Details',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Text(
-      'My facility booking',
+      AppLocalizations.of(context)!.myFacilityBooking,
       style: AppFonts.heading3,
     );
   }
 
   // Booking Summary Card
-  Widget _buildBookingSummaryCard() {
+  Widget _buildBookingSummaryCard(BuildContext context) {
     return InkWell(
       onTap: () {
         // TODO: View booking summary details
@@ -125,38 +74,41 @@ class BookingDetailsPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Parish Auditorium',
+                    AppLocalizations.of(context)!.parishAuditorium,
                     style: AppFonts.title.copyWith(
                       fontSize: AppSizes.fontMD,
                     ),
                   ),
                   SizedBox(height: AppSizes.marginXS),
                   Text(
-                    'Wedding Reception · 18 Dec 2026',
+                    AppLocalizations.of(context)!.weddingReception18Dec2026,
                     style: AppFonts.caption,
                   ),
                 ],
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.warning.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                'Pending Approval',
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.warning,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.warning.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  AppLocalizations.of(context)!.pendingApproval,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.warning,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -167,7 +119,7 @@ class BookingDetailsPage extends StatelessWidget {
   }
 
   // Financial Breakdown
-  Widget _buildFinancialBreakdown() {
+  Widget _buildFinancialBreakdown(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(AppSizes.paddingMD),
@@ -179,17 +131,17 @@ class BookingDetailsPage extends StatelessWidget {
       child: Column(
         children: [
           _buildAmountRow(
-            label: 'Rent',
+            label: AppLocalizations.of(context)!.rent,
             amount: '₹5,000',
           ),
-          _buildDivider(),
+          const Divider(),
           _buildAmountRow(
-            label: 'Security deposit',
+            label: AppLocalizations.of(context)!.securityDeposit,
             amount: '₹2,000',
           ),
-          _buildDivider(),
+          const Divider(),
           _buildAmountRow(
-            label: 'Advance paid',
+            label: AppLocalizations.of(context)!.advancePaid,
             amount: '₹2,000',
           ),
         ],
@@ -206,15 +158,20 @@ class BookingDetailsPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            label,
-            style: AppFonts.bodySecondary,
+          Expanded(
+            child: Text(
+              label,
+              style: AppFonts.bodySecondary,
+            ),
           ),
           SizedBox(width: AppSizes.marginSM),
-          Text(
-            amount,
-            style: AppFonts.body.copyWith(
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              amount,
+              textAlign: TextAlign.end,
+              style: AppFonts.body.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -223,39 +180,39 @@ class BookingDetailsPage extends StatelessWidget {
   }
 
   // Booking Status Section
-  Widget _buildStatusSection() {
+  Widget _buildStatusSection(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Booking status',
+          AppLocalizations.of(context)!.bookingStatus,
           style: AppFonts.title.copyWith(
             fontSize: AppSizes.fontMD,
           ),
         ),
         SizedBox(height: AppSizes.marginSM),
-        _buildStatusStep(
+        _buildStatusStep(context,
           stepNumber: '1',
-          title: 'Pending Approval',
-          subtitle: 'Current status',
+          title: AppLocalizations.of(context)!.pendingApproval,
+          subtitle: AppLocalizations.of(context)!.currentStatus,
           isCurrent: true,
         ),
-        _buildStatusStep(
+        _buildStatusStep(context,
           stepNumber: '2',
-          title: 'Confirmed',
-          subtitle: 'Next status when updated',
+          title: AppLocalizations.of(context)!.confirmed,
+          subtitle: AppLocalizations.of(context)!.nextStatusWhenUpdated,
           isCurrent: false,
         ),
-        _buildStatusStep(
+        _buildStatusStep(context,
           stepNumber: '3',
-          title: 'Completed',
-          subtitle: 'Next status when updated',
+          title: AppLocalizations.of(context)!.completed,
+          subtitle: AppLocalizations.of(context)!.nextStatusWhenUpdated,
           isCurrent: false,
         ),
-        _buildStatusStep(
+        _buildStatusStep(context,
           stepNumber: '4',
-          title: 'Deposit Refunded',
-          subtitle: 'Next status when updated',
+          title: AppLocalizations.of(context)!.depositRefunded,
+          subtitle: AppLocalizations.of(context)!.nextStatusWhenUpdated,
           isCurrent: false,
         ),
       ],
@@ -263,7 +220,7 @@ class BookingDetailsPage extends StatelessWidget {
   }
 
   // Individual Status Step
-  Widget _buildStatusStep({
+  Widget _buildStatusStep(BuildContext context, {
     required String stepNumber,
     required String title,
     required String subtitle,
@@ -320,7 +277,7 @@ class BookingDetailsPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppSizes.radiusXL),
               ),
               child: Text(
-                'Current',
+                AppLocalizations.of(context)!.current,
                 style: AppFonts.caption.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.w600,
@@ -332,12 +289,4 @@ class BookingDetailsPage extends StatelessWidget {
     );
   }
 
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
-    );
-  }
 }

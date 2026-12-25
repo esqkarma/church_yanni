@@ -1,3 +1,6 @@
+import 'package:church_user/shared/widgets/app_textfields/app_dropdown.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -66,12 +69,12 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Update profile details',
+          AppLocalizations.of(context)!.updateProfileDetails,
           style: AppFonts.heading2,
         ),
         SizedBox(height: AppSizes.marginSM),
         Text(
-          'Critical changes such as name, date of birth and sacramental dates require office approval.',
+          AppLocalizations.of(context)!.criticalChangesSuchAsNameDateOfBirthAndSacramentalDatesRequire,
           style: AppFonts.bodySecondary,
         ),
       ],
@@ -83,26 +86,26 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Mobile number'),
+        AppFieldLabel(AppLocalizations.of(context)!.mobileNumber),
         _buildTextField(
           controller: _mobileController,
-          hintText: 'New mobile number',
+          hintText: AppLocalizations.of(context)!.newMobileNumber,
           keyboardType: TextInputType.phone,
         ),
         SizedBox(height: AppSizes.marginMD),
         
-        _buildLabel('Email address'),
+        AppFieldLabel(AppLocalizations.of(context)!.emailAddress),
         _buildTextField(
           controller: _emailController,
-          hintText: 'New email',
+          hintText: AppLocalizations.of(context)!.newEmail,
           keyboardType: TextInputType.emailAddress,
         ),
         SizedBox(height: AppSizes.marginMD),
         
-        _buildLabel('Current residential address'),
+        AppFieldLabel(AppLocalizations.of(context)!.currentAddress),
         _buildTextField(
           controller: _addressController,
-          hintText: 'Enter address',
+          hintText: AppLocalizations.of(context)!.enterAddress,
           maxLines: 2,
         ),
       ],
@@ -143,18 +146,6 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
   }
 
   // Reusable Label Widget
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.paddingSM),
-      child: Text(
-        text,
-        style: AppFonts.title.copyWith(
-          fontSize: AppSizes.fontMD,
-        ),
-      ),
-    );
-  }
-
   // Profile Photo Section
   Widget _buildProfilePhotoSection() {
     return Container(
@@ -167,43 +158,46 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
       child: Row(
         children: [
           Expanded(
+                flex: 2,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Profile photo',
+                  AppLocalizations.of(context)!.profilePhoto,
                   style: AppFonts.title.copyWith(
                     fontSize: AppSizes.fontMD,
                   ),
                 ),
                 SizedBox(height: AppSizes.marginXS),
                 Text(
-                  'Upload a new profile photo',
+                  AppLocalizations.of(context)!.uploadANewProfilePhoto,
                   style: AppFonts.caption,
                 ),
               ],
             ),
           ),
           SizedBox(width: AppSizes.marginSM),
-          TextButton(
-            onPressed: () {
-              // TODO: Handle profile photo upload
-            },
-            style: TextButton.styleFrom(
-              backgroundColor: AppColors.background,
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingMD,
-                vertical: AppSizes.paddingSM,
+          Flexible(
+            child: TextButton(
+              onPressed: () {
+                // TODO: Handle profile photo upload
+              },
+              style: TextButton.styleFrom(
+                backgroundColor: AppColors.background,
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingMD,
+                  vertical: AppSizes.paddingSM,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppSizes.radiusMD),
+                ),
               ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-              ),
-            ),
-            child: Text(
-              'Upload',
-              style: AppFonts.title.copyWith(
-                color: AppColors.primary,
-                fontSize: AppSizes.fontMD,
+              child: Text(
+                AppLocalizations.of(context)!.upload,
+                style: AppFonts.title.copyWith(
+                  color: AppColors.primary,
+                  fontSize: AppSizes.fontMD,
+                ),
               ),
             ),
           ),
@@ -217,49 +211,21 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Change type'),
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizes.paddingMD,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: _selectedChangeType,
-              isExpanded: true,
-              icon: Icon(
-                Icons.keyboard_arrow_down_rounded,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-              style: AppFonts.body,
-              dropdownColor: AppColors.white,
-              borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-              items: [
-                'Contact / address update',
-                'Name change',
-                'Date of birth update',
-                'Sacramental date update',
-              ].map((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(
-                    value,
-                    style: AppFonts.body,
-                  ),
-                );
-              }).toList(),
-              onChanged: (newValue) {
-                setState(() {
-                  _selectedChangeType = newValue;
-                });
-              },
-            ),
-          ),
+        AppFieldLabel(AppLocalizations.of(context)!.changeType),
+        AppDropdown(
+          value: _selectedChangeType,
+          optionLabel: _optionLabel,
+          items: [
+            'Contact / address update',
+            'Name change',
+            'Date of birth update',
+            'Sacramental date update',
+          ],
+          onChanged: (newValue) {
+            setState(() {
+              _selectedChangeType = newValue;
+            });
+          },
         ),
       ],
     );
@@ -267,9 +233,11 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
 
   // Submit Button
   Widget _buildSubmitButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Handle form submission
@@ -283,10 +251,18 @@ class _UpdateProfilePageState extends State<UpdateProfilePage> {
           ),
         ),
         child: Text(
-          'Submit Update Request',
+          AppLocalizations.of(context)!.submitUpdateRequest,
           style: AppFonts.button,
         ),
       ),
     );
   }
+
+  String _optionLabel(String value) => switch (value) {
+    "Contact / address update" => AppLocalizations.of(context)!.contactAddressUpdate,
+    "Name change" => AppLocalizations.of(context)!.nameChange,
+    "Date of birth update" => AppLocalizations.of(context)!.dateOfBirthUpdate,
+    "Sacramental date update" => AppLocalizations.of(context)!.sacramentalDateUpdate,
+    _ => value,
+  };
 }

@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -12,19 +14,7 @@ class SacramentalRecordsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.white,
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        elevation: 0,
-        surfaceTintColor: AppColors.white,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new,
-            color: AppColors.textPrimary,
-            size: AppSizes.iconMD,
-          ),
-          onPressed: () {},
-        ),
-      ),
+      appBar: const AppAppBar(title: ''),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
@@ -34,35 +24,35 @@ class SacramentalRecordsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeader(),
+              _buildHeader(context),
               SizedBox(height: AppSizes.marginLG),
-              _buildRecordTile(
-                title: 'Baptism',
-                date: '12 Mar 2002',
-                parish: 'St. Mary’s Parish',
-                register: 'Register 102',
+              _buildRecordTile(context,
+                title: AppLocalizations.of(context)!.baptism,
+                date: AppLocalizations.of(context)!.label12Mar2002,
+                parish: AppLocalizations.of(context)!.stMarySParish,
+                register: AppLocalizations.of(context)!.register102,
                 isVerified: true,
               ),
-              _buildDivider(),
-              _buildRecordTile(
-                title: 'First Holy Communion',
-                date: '18 Apr 2010',
-                parish: 'St. Mary’s Parish',
-                register: 'Register 48',
+              const Divider(),
+              _buildRecordTile(context,
+                title: AppLocalizations.of(context)!.firstHolyCommunion,
+                date: AppLocalizations.of(context)!.label18Apr2010,
+                parish: AppLocalizations.of(context)!.stMarySParish,
+                register: AppLocalizations.of(context)!.register48,
                 isVerified: true,
               ),
-              _buildDivider(),
-              _buildRecordTile(
-                title: 'Confirmation',
-                date: '22 Nov 2015',
-                parish: 'St. Mary’s Parish',
-                register: 'Register 77',
+              const Divider(),
+              _buildRecordTile(context,
+                title: AppLocalizations.of(context)!.confirmation,
+                date: AppLocalizations.of(context)!.label22Nov2015,
+                parish: AppLocalizations.of(context)!.stMarySParish,
+                register: AppLocalizations.of(context)!.register77,
                 isVerified: true,
               ),
-              _buildDivider(),
-              _buildRecordTile(
-                title: 'Marriage',
-                subtitle: 'Not available · No record linked',
+              const Divider(),
+              _buildRecordTile(context,
+                title: AppLocalizations.of(context)!.marriage,
+                subtitle: AppLocalizations.of(context)!.notAvailableNoRecordLinked,
                 isVerified: false,
               ),
             ],
@@ -73,17 +63,17 @@ class SacramentalRecordsPage extends StatelessWidget {
   }
 
   // Header
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Sacramental records',
+          AppLocalizations.of(context)!.sacramentalRecords2,
           style: AppFonts.heading2,
         ),
         SizedBox(height: AppSizes.marginSM),
         Text(
-          'Verified records are read-only in the mobile app.',
+          AppLocalizations.of(context)!.verifiedRecordsAreReadOnlyInTheMobileApp,
           style: AppFonts.bodySecondary,
         ),
       ],
@@ -91,7 +81,7 @@ class SacramentalRecordsPage extends StatelessWidget {
   }
 
   // Reusable Tile
-  Widget _buildRecordTile({
+  Widget _buildRecordTile(BuildContext context, {
     required String title,
     String? date,
     String? parish,
@@ -126,6 +116,7 @@ class SacramentalRecordsPage extends StatelessWidget {
 
             // Text Details
             Expanded(
+              flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -157,38 +148,42 @@ class SacramentalRecordsPage extends StatelessWidget {
 
             // Status Badge
             if (isVerified)
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppSizes.paddingMD,
-                  vertical: AppSizes.paddingXS,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.background,
-                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-                ),
-                child: Text(
-                  'Verified',
-                  style: AppFonts.caption.copyWith(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.w600,
+              Flexible(
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSizes.paddingMD,
+                    vertical: AppSizes.paddingXS,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.background,
+                    borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                  ),
+                  child: Text(
+                    AppLocalizations.of(context)!.verified,
+                    style: AppFonts.caption.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               )
             else
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: AppSizes.paddingMD,
-                  vertical: AppSizes.paddingXS,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.background,
-                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-                ),
-                child: Text(
-                  '—',
-                  style: AppFonts.caption.copyWith(
-                    color: AppColors.textLight,
-                    fontWeight: FontWeight.w600,
+              Flexible(
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSizes.paddingMD,
+                    vertical: AppSizes.paddingXS,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.background,
+                    borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                  ),
+                  child: Text(
+                    '—',
+                    style: AppFonts.caption.copyWith(
+                      color: AppColors.textLight,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
@@ -198,12 +193,4 @@ class SacramentalRecordsPage extends StatelessWidget {
     );
   }
 
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
-    );
-  }
 }

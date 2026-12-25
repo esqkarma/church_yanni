@@ -30,7 +30,7 @@ class MediaUpcomingStream extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(height: 3),
+                SizedBox(height: AppSizes.marginXS),
 
                 Text(
                   subtitle,
@@ -44,7 +44,7 @@ class MediaUpcomingStream extends StatelessWidget {
 
           SizedBox(width: AppSizes.paddingSM),
 
-          MediaActionButton(onPressed: (){}, label: l10n.remindMe,)
+          Flexible(child: MediaActionButton(onPressed: () {}, label: l10n.remindMe))
         
         ],
       ),

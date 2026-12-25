@@ -1,3 +1,7 @@
+import 'package:church_user/shared/widgets/app_textfields/app_dropdown.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -30,11 +34,14 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.facilityBooking,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -70,66 +77,10 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Facility Booking',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
   Widget _buildHeader() {
     return Text(
-      'Booking request',
+      AppLocalizations.of(context)!.bookingRequest,
       style: AppFonts.heading3,
     );
   }
@@ -139,7 +90,7 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Booking date'),
+        AppFieldLabel(AppLocalizations.of(context)!.bookingDate),
         GestureDetector(
           onTap: () {
             // TODO: Show date picker
@@ -159,7 +110,7 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
                 Expanded(
                   child: Text(
                     _dateController.text.isEmpty
-                        ? 'dd - mm - yyyy'
+                        ? AppLocalizations.of(context)!.ddMmYyyy
                         : _dateController.text,
                     style: AppFonts.body.copyWith(
                       color: _dateController.text.isEmpty
@@ -186,8 +137,9 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Facility / item'),
-        _buildDropdown(
+        AppFieldLabel(AppLocalizations.of(context)!.facilityItem),
+        AppDropdown(
+          optionLabel: _optionLabel,
           value: _selectedFacility,
           items: [
             'Parish Auditorium',
@@ -209,8 +161,9 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Time slot'),
-        _buildDropdown(
+        AppFieldLabel(AppLocalizations.of(context)!.timeSlot),
+        AppDropdown(
+          optionLabel: _optionLabel,
           value: _selectedTimeSlot,
           items: [
             'Morning',
@@ -233,8 +186,9 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Event purpose'),
-        _buildDropdown(
+        AppFieldLabel(AppLocalizations.of(context)!.eventPurpose),
+        AppDropdown(
+          optionLabel: _optionLabel,
           value: _selectedEventPurpose,
           items: [
             'Wedding Reception',
@@ -257,7 +211,7 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Expected attendance'),
+        AppFieldLabel(AppLocalizations.of(context)!.expectedAttendance),
         Container(
           decoration: BoxDecoration(
             color: AppColors.white,
@@ -269,7 +223,7 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
             keyboardType: TextInputType.number,
             style: AppFonts.body,
             decoration: InputDecoration(
-              hintText: 'Number of guests',
+              hintText: AppLocalizations.of(context)!.numberOfGuests,
               hintStyle: AppFonts.bodySecondary.copyWith(
                 color: AppColors.textLight,
               ),
@@ -300,32 +254,44 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Calculated rent',
-                style: AppFonts.bodySecondary,
+              Expanded(
+                child: Text(
+                  AppLocalizations.of(context)!.calculatedRent,
+                  style: AppFonts.bodySecondary,
+                ),
               ),
-              Text(
-                '₹5,000',
-                style: AppFonts.body.copyWith(
-                  fontWeight: FontWeight.w600,
+              SizedBox(width: AppSizes.marginSM),
+              Flexible(
+                child: Text(
+                  '₹5,000',
+                  textAlign: TextAlign.end,
+                  style: AppFonts.body.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
           ),
           SizedBox(height: AppSizes.marginSM),
-          _buildDivider(),
+          const Divider(),
           SizedBox(height: AppSizes.marginSM),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Refundable security deposit',
-                style: AppFonts.bodySecondary,
+              Expanded(
+                child: Text(
+                  AppLocalizations.of(context)!.refundableSecurityDeposit,
+                  style: AppFonts.bodySecondary,
+                ),
               ),
-              Text(
-                '₹2,000',
-                style: AppFonts.body.copyWith(
-                  fontWeight: FontWeight.w600,
+              SizedBox(width: AppSizes.marginSM),
+              Flexible(
+                child: Text(
+                  '₹2,000',
+                  textAlign: TextAlign.end,
+                  style: AppFonts.body.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
@@ -335,75 +301,13 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
     );
   }
 
-  // Reusable Label
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.paddingSM),
-      child: Text(
-        text,
-        style: AppFonts.body.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-    );
-  }
-
-  // Reusable Dropdown
-  Widget _buildDropdown({
-    required String? value,
-    required List<String> items,
-    required ValueChanged<String?> onChanged,
-  }) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: value,
-          isExpanded: true,
-          icon: Icon(
-            Icons.keyboard_arrow_down_rounded,
-            color: AppColors.textPrimary,
-            size: AppSizes.iconMD,
-          ),
-          style: AppFonts.body,
-          dropdownColor: AppColors.white,
-          borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-          items: items.map((String item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(
-                item,
-                style: AppFonts.body,
-              ),
-            );
-          }).toList(),
-          onChanged: onChanged,
-        ),
-      ),
-    );
-  }
-
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
-    );
-  }
-
   // Continue Button
   Widget _buildContinueButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Check availability & continue
@@ -417,10 +321,25 @@ class _FacilityBookingPageState extends State<FacilityBookingPage> {
           ),
         ),
         child: Text(
-          'continue',
+          AppLocalizations.of(context)!.continueAction,
           style: AppFonts.button,
         ),
       ),
     );
   }
+
+  String _optionLabel(String value) => switch (value) {
+    "Parish Auditorium" => AppLocalizations.of(context)!.parishAuditorium,
+    "Morning" => AppLocalizations.of(context)!.morning,
+    "Wedding Reception" => AppLocalizations.of(context)!.weddingReception,
+    "Mini Hall" => AppLocalizations.of(context)!.miniHall,
+    "Parish Ground" => AppLocalizations.of(context)!.parishGround,
+    "Afternoon" => AppLocalizations.of(context)!.afternoon,
+    "Evening" => AppLocalizations.of(context)!.evening,
+    "Full Day" => AppLocalizations.of(context)!.fullDay,
+    "Family Gathering" => AppLocalizations.of(context)!.familyGathering,
+    "Parish Event" => AppLocalizations.of(context)!.parishEvent2,
+    "Seminar / Meeting" => AppLocalizations.of(context)!.seminarMeeting,
+    _ => value,
+  };
 }

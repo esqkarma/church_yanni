@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/shared/widgets/responsive_card_grid.dart';
 
 import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/theme/app_colors.dart';
@@ -5,10 +7,12 @@ import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
 import 'package:material_ui/material_ui.dart';
 
+enum SermonCategory { all, sundayService, spiritualFormation }
+
 class SermonItem {
   final String title;
   final String subtitle;
-  final String category;
+  final SermonCategory category;
 
   const SermonItem({
     required this.title,
@@ -21,41 +25,37 @@ class RecordedVideoPage extends StatefulWidget {
   const RecordedVideoPage({super.key});
 
   @override
-  State<RecordedVideoPage> createState() =>
-      _RecordedVideoPageState();
+  State<RecordedVideoPage> createState() => _RecordedVideoPageState();
 }
 
 class _RecordedVideoPageState extends State<RecordedVideoPage> {
-  final TextEditingController searchController =
-      TextEditingController();
+  final TextEditingController searchController = TextEditingController();
 
-  final ValueNotifier<String> selectedCategory =
-      ValueNotifier<String>('');
+  final selectedCategory = ValueNotifier(SermonCategory.all);
 
-  final ValueNotifier<String> searchQuery =
-      ValueNotifier<String>('');
+  final ValueNotifier<String> searchQuery = ValueNotifier<String>('');
 
   // Sample content. Replace this list with your API response.
-  final List<SermonItem> sermons = const [
+  List<SermonItem> get sermons => [
     SermonItem(
-      title: 'Sunday Qurbana',
-      subtitle: 'Sunday Service · Video',
-      category: 'Sunday Service',
+      title: AppLocalizations.of(context)!.sundayQurbana,
+      subtitle: AppLocalizations.of(context)!.sundayServiceVideo,
+      category: SermonCategory.sundayService,
     ),
     SermonItem(
-      title: 'Retreat Talk',
-      subtitle: 'Spiritual Formation · Video',
-      category: 'Spiritual Formation',
+      title: AppLocalizations.of(context)!.retreatTalk,
+      subtitle: AppLocalizations.of(context)!.spiritualFormationVideo,
+      category: SermonCategory.spiritualFormation,
     ),
     SermonItem(
-      title: 'Parish Sermon',
-      subtitle: 'Sunday Service · Video',
-      category: 'Sunday Service',
+      title: AppLocalizations.of(context)!.parishSermon,
+      subtitle: AppLocalizations.of(context)!.sundayServiceVideo,
+      category: SermonCategory.sundayService,
     ),
     SermonItem(
-      title: 'Faith Formation',
-      subtitle: 'Spiritual Formation · Video',
-      category: 'Spiritual Formation',
+      title: AppLocalizations.of(context)!.faithFormation,
+      subtitle: AppLocalizations.of(context)!.spiritualFormationVideo,
+      category: SermonCategory.spiritualFormation,
     ),
   ];
 
@@ -81,7 +81,11 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(l10n),
+            AppAppBar.inline(
+              title: l10n.recordedSermons,
+              subtitle: l10n.memberServices,
+              actionIcon: Icons.notifications_none_rounded,
+            ),
             Expanded(
               child: CustomScrollView(
                 slivers: [
@@ -101,10 +105,7 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
                           SizedBox(height: AppSizes.paddingMD),
                           _buildSearchField(l10n),
                           SizedBox(height: AppSizes.paddingMD),
-                          _buildCategoryDropdown(
-                            l10n,
-                            categories,
-                          ),
+                          _buildCategoryDropdown(l10n, categories),
                           SizedBox(height: AppSizes.paddingMD),
                         ],
                       ),
@@ -113,25 +114,25 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
                   ValueListenableBuilder<String>(
                     valueListenable: searchQuery,
                     builder: (context, query, _) {
-                      return ValueListenableBuilder<String>(
+                      return ValueListenableBuilder<SermonCategory>(
                         valueListenable: selectedCategory,
                         builder: (context, category, _) {
-                          final filteredSermons =
-                              sermons.where((sermon) {
+                          final filteredSermons = sermons.where((sermon) {
                             final matchesSearch =
-                                sermon.title
-                                        .toLowerCase()
-                                        .contains(query.toLowerCase()) ||
-                                    sermon.subtitle
-                                        .toLowerCase()
-                                        .contains(query.toLowerCase()) ||
-                                    sermon.category
-                                        .toLowerCase()
-                                        .contains(query.toLowerCase());
+                                sermon.title.toLowerCase().contains(
+                                  query.toLowerCase(),
+                                ) ||
+                                sermon.subtitle.toLowerCase().contains(
+                                  query.toLowerCase(),
+                                ) ||
+                                _categoryLabel(
+                                  l10n,
+                                  sermon.category,
+                                ).toLowerCase().contains(query.toLowerCase());
 
                             final matchesCategory =
-                                category.isEmpty ||
-                                    sermon.category == category;
+                                category == SermonCategory.all ||
+                                sermon.category == category;
 
                             return matchesSearch && matchesCategory;
                           }).toList();
@@ -157,21 +158,12 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
                               AppSizes.paddingMD,
                               AppSizes.paddingMD,
                             ),
-                            sliver: SliverGrid(
-                              delegate: SliverChildBuilderDelegate(
-                                (context, index) {
-                                  return _buildSermonCard(
-                                    filteredSermons[index],
-                                  );
-                                },
-                                childCount: filteredSermons.length,
-                              ),
-                              gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                crossAxisSpacing: 12,
-                                mainAxisSpacing: 12,
-                                childAspectRatio: 0.76,
+                            sliver: SliverToBoxAdapter(
+                              child: ResponsiveCardGrid(
+                                children: [
+                                  for (final sermon in filteredSermons)
+                                    _buildSermonCard(sermon),
+                                ],
                               ),
                             ),
                           );
@@ -184,61 +176,6 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildHeader(AppLocalizations l10n) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.textSecondary.withValues(alpha: 0.12),
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.recordedSermons,
-                  style: AppFonts.title.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: 3),
-                Text(
-                  "St. Mary's Parish · Member services",
-                  style: AppFonts.caption.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            width: 42,
-            height: 42,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.05),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              Icons.notifications_none_rounded,
-              color: AppColors.primary,
-              size: 21,
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -258,9 +195,7 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
         TextField(
           controller: searchController,
           onChanged: (value) => searchQuery.value = value,
-          style: AppFonts.body.copyWith(
-            color: AppColors.textPrimary,
-          ),
+          style: AppFonts.body.copyWith(color: AppColors.textPrimary),
           decoration: InputDecoration(
             hintText: l10n.searchSermonsHint,
             hintStyle: AppFonts.caption.copyWith(
@@ -286,9 +221,7 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-              borderSide: BorderSide(
-                color: AppColors.primary,
-              ),
+              borderSide: BorderSide(color: AppColors.primary),
             ),
           ),
         ),
@@ -296,9 +229,16 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
     );
   }
 
+  String _categoryLabel(AppLocalizations l10n, SermonCategory category) =>
+      switch (category) {
+        SermonCategory.all => l10n.allCategories,
+        SermonCategory.sundayService => l10n.sundayService,
+        SermonCategory.spiritualFormation => l10n.spiritualFormation,
+      };
+
   Widget _buildCategoryDropdown(
     AppLocalizations l10n,
-    List<String> categories,
+    List<SermonCategory> categories,
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -311,19 +251,18 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
           ),
         ),
         SizedBox(height: AppSizes.paddingSM),
-        ValueListenableBuilder<String>(
+        ValueListenableBuilder<SermonCategory>(
           valueListenable: selectedCategory,
           builder: (context, selected, _) {
-            return DropdownButtonFormField<String>(
+            return DropdownButtonFormField<SermonCategory>(
               initialValue: selected,
               isExpanded: true,
+              itemHeight: null,
               icon: Icon(
                 Icons.keyboard_arrow_down_rounded,
                 color: AppColors.textPrimary,
               ),
-              style: AppFonts.body.copyWith(
-                color: AppColors.textPrimary,
-              ),
+              style: AppFonts.body.copyWith(color: AppColors.textPrimary),
               decoration: InputDecoration(
                 filled: true,
                 fillColor: AppColors.white,
@@ -332,36 +271,28 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
                   vertical: AppSizes.paddingMD,
                 ),
                 border: OutlineInputBorder(
-                  borderRadius:
-                      BorderRadius.circular(AppSizes.radiusMD),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusMD),
                   borderSide: BorderSide(
-                    color: AppColors.textSecondary
-                        .withValues(alpha: 0.2),
+                    color: AppColors.textSecondary.withValues(alpha: 0.2),
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
-                  borderRadius:
-                      BorderRadius.circular(AppSizes.radiusMD),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusMD),
                   borderSide: BorderSide(
-                    color: AppColors.textSecondary
-                        .withValues(alpha: 0.2),
+                    color: AppColors.textSecondary.withValues(alpha: 0.2),
                   ),
                 ),
               ),
               items: [
-                DropdownMenuItem<String>(
-                  value: '',
-                  child: Text(l10n.allCategories),
-                ),
-                ...categories.map(
-                  (category) => DropdownMenuItem<String>(
+                ...[SermonCategory.all, ...categories].map(
+                  (category) => DropdownMenuItem<SermonCategory>(
                     value: category,
-                    child: Text(category),
+                    child: Text(_categoryLabel(l10n, category)),
                   ),
                 ),
               ],
               onChanged: (value) {
-                selectedCategory.value = value ?? '';
+                selectedCategory.value = value ?? SermonCategory.all;
               },
             );
           },
@@ -390,7 +321,8 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
+              AspectRatio(
+                aspectRatio: 16 / 9,
                 child: Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
@@ -402,15 +334,13 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
                         AppColors.primary.withValues(alpha: 0.55),
                       ],
                     ),
-                    borderRadius: BorderRadius.circular(
-                      AppSizes.radiusMD,
-                    ),
+                    borderRadius: BorderRadius.circular(AppSizes.radiusMD),
                   ),
                   child: Center(
                     child: Icon(
                       Icons.play_arrow_rounded,
                       color: AppColors.white,
-                      size: 42,
+                      size: AppSizes.iconXL,
                     ),
                   ),
                 ),
@@ -418,18 +348,14 @@ class _RecordedVideoPageState extends State<RecordedVideoPage> {
               SizedBox(height: AppSizes.paddingSM),
               Text(
                 sermon.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: AppFonts.body.copyWith(
                   color: AppColors.textPrimary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              SizedBox(height: 4),
+              SizedBox(height: AppSizes.marginXS),
               Text(
                 sermon.subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
                 style: AppFonts.caption.copyWith(
                   color: AppColors.textSecondary,
                 ),

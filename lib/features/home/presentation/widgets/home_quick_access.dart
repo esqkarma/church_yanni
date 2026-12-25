@@ -1,3 +1,4 @@
+import 'package:church_user/shared/widgets/responsive_card_grid.dart';
 
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
@@ -59,8 +60,13 @@ class HomeQuickAccessSection extends StatelessWidget {
       ),
     ];
 
-    final navigations = [
-
+    const destinations = [
+      AppRoutesConstants.profilePage,
+      AppRoutesConstants.paymentPage,
+      AppRoutesConstants.holyMassIntentionPage,
+      AppRoutesConstants.facilityRentalCataloguePage,
+      AppRoutesConstants.prayerRequestPage,
+      AppRoutesConstants.certificateRequestPage,
     ];
 
     return Padding(
@@ -68,87 +74,65 @@ class HomeQuickAccessSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.quickAccess,
-            style: AppFonts.heading3,
-          ),
+          Text(l10n.quickAccess, style: AppFonts.heading3),
 
           SizedBox(height: AppSizes.marginSM),
 
-GridView.builder(
-  shrinkWrap: true,
-  physics: const NeverScrollableScrollPhysics(),
-  itemCount: items.length,
-  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-    crossAxisCount: 2,
-    crossAxisSpacing: AppSizes.marginSM,
-    mainAxisSpacing: AppSizes.marginSM,
-    childAspectRatio: 1.25,
-  ),
-  itemBuilder: (context, index) {
-    final item = items[index];
+          ResponsiveCardGrid(
+            compact: true,
+            children: [
+              for (final (index, item) in items.indexed)
+                InkWell(
+                  borderRadius: BorderRadius.circular(AppSizes.radiusLG),
+                  onTap: () => context.push(destinations[index]),
+                  child: Container(
+                    padding: EdgeInsets.all(AppSizes.paddingSM),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(AppSizes.radiusLG),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: EdgeInsets.all(AppSizes.paddingSM),
+                          decoration: BoxDecoration(
+                            color: item.$4,
+                            borderRadius: BorderRadius.circular(
+                              AppSizes.radiusMD,
+                            ),
+                          ),
+                          child: Icon(
+                            item.$3,
+                            color: item.$5,
+                            size: AppSizes.iconMD,
+                          ),
+                        ),
 
-    return InkWell(
-      borderRadius: BorderRadius.circular(AppSizes.radiusLG),
-      onTap: () {
-        navigations[index];
-      },
-      child: Container(
-        padding: EdgeInsets.all(AppSizes.paddingSM),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(AppSizes.radiusLG),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: item.$4,
-                borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-              ),
-              child: Icon(
-                item.$3,
-                color: item.$5,
-                size: AppSizes.iconMD,
-              ),
-            ),
+                        SizedBox(height: AppSizes.marginXS),
 
-            SizedBox(height: AppSizes.marginXS),
+                        Text(
+                          item.$1,
+                          style: AppFonts.body.copyWith(
+                            fontWeight: FontWeight.w600,
+                            fontSize: AppSizes.fontSM,
+                          ),
+                        ),
 
-            Flexible(
-              child: Text(
-                item.$1,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppFonts.body.copyWith(
-                  fontWeight: FontWeight.w600,
-                  fontSize: AppSizes.fontSM,
+                        Text(
+                          item.$2,
+                          style: AppFonts.caption.copyWith(
+                            fontSize: AppSizes.fontXS,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ),
-
-            Flexible(
-              child: Text(
-                item.$2,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppFonts.caption.copyWith(
-                  fontSize: AppSizes.fontXS,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  },
-),
-
-      
+            ],
+          ),
         ],
       ),
     );

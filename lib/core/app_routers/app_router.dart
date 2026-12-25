@@ -230,6 +230,14 @@ StatefulShellRoute.indexedStack(
 
         routes: [
           GoRoute(
+            path: AppRoutesConstants.updateProfilePage,
+            builder: (context, state) => const UpdateProfilePage(),
+          ),
+          GoRoute(
+            path: AppRoutesConstants.notificationPage,
+            builder: (context, state) => NotificationPage(),
+          ),
+          GoRoute(
             path: AppRoutesConstants.familyDetailsPage,
             builder: (context,state){
               return MyFamilyPage();

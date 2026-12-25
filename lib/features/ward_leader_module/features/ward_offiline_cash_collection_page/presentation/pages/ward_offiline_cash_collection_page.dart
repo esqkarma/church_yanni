@@ -1,3 +1,7 @@
+import 'package:church_user/shared/widgets/app_textfields/app_dropdown.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
@@ -37,11 +41,16 @@ class _OfflineCollectionLogPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.offlineCollectionLog,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.history,
+              onAction: () => context.push(AppRoutesConstants.recentCashCollectionsPage),
+              actionTooltip: AppLocalizations.of(context)!.recentCashCollections,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -77,74 +86,18 @@ class _OfflineCollectionLogPageState
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Offline Collection Log',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              context.push(AppRoutesConstants.recentCashCollectionsPage);
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.history,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
   Widget _buildHeader() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Cash collection log',
+          AppLocalizations.of(context)!.cashCollectionLog,
           style: AppFonts.heading3,
         ),
         SizedBox(height: AppSizes.marginXS),
         Text(
-          'Record offline cash subscriptions received during unit meetings for office reconciliation.',
+          AppLocalizations.of(context)!.recordOfflineCashSubscriptionsReceivedDuringUnitMeetingsForOff,
           style: AppFonts.bodySecondary,
         ),
       ],
@@ -156,10 +109,10 @@ class _OfflineCollectionLogPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Collected from'),
+        AppFieldLabel(AppLocalizations.of(context)!.collectedFrom),
         _buildTextField(
           controller: _collectedFromController,
-          hintText: 'Family / member name',
+          hintText: AppLocalizations.of(context)!.familyMemberName,
         ),
       ],
     );
@@ -170,49 +123,21 @@ class _OfflineCollectionLogPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Collection type'),
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizes.paddingMD,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: _selectedCollectionType,
-              isExpanded: true,
-              icon: Icon(
-                Icons.keyboard_arrow_down_rounded,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-              style: AppFonts.body,
-              dropdownColor: AppColors.white,
-              borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-              items: [
-                'Monthly family subscription',
-                'Annual family subscription',
-                'Special offering',
-                'Parish feast fund',
-              ].map((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(
-                    value,
-                    style: AppFonts.body,
-                  ),
-                );
-              }).toList(),
-              onChanged: (newValue) {
-                setState(() {
-                  _selectedCollectionType = newValue;
-                });
-              },
-            ),
-          ),
+        AppFieldLabel(AppLocalizations.of(context)!.collectionType),
+        AppDropdown(
+          value: _selectedCollectionType,
+          optionLabel: _optionLabel,
+          items: [
+            'Monthly family subscription',
+            'Annual family subscription',
+            'Special offering',
+            AppLocalizations.of(context)!.parishFeastFund2,
+          ],
+          onChanged: (newValue) {
+            setState(() {
+              _selectedCollectionType = newValue;
+            });
+          },
         ),
       ],
     );
@@ -223,10 +148,10 @@ class _OfflineCollectionLogPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Amount received'),
+        AppFieldLabel(AppLocalizations.of(context)!.amountReceived),
         _buildTextField(
           controller: _amountController,
-          hintText: 'Amount in INR',
+          hintText: AppLocalizations.of(context)!.amountInInr,
           keyboardType: TextInputType.number,
         ),
       ],
@@ -238,7 +163,7 @@ class _OfflineCollectionLogPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Collection date'),
+        AppFieldLabel(AppLocalizations.of(context)!.collectionDate),
         GestureDetector(
           onTap: () {
             // TODO: Show date picker
@@ -258,7 +183,7 @@ class _OfflineCollectionLogPageState
                 Expanded(
                   child: Text(
                     _dateController.text.isEmpty
-                        ? 'dd - mm - yyyy'
+                        ? AppLocalizations.of(context)!.ddMmYyyy
                         : _dateController.text,
                     style: AppFonts.body.copyWith(
                       color: _dateController.text.isEmpty
@@ -285,25 +210,12 @@ class _OfflineCollectionLogPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Reference / notes'),
+        AppFieldLabel(AppLocalizations.of(context)!.referenceNotes),
         _buildTextField(
           controller: _referenceController,
-          hintText: 'Optional reference',
+          hintText: AppLocalizations.of(context)!.optionalReference,
         ),
       ],
-    );
-  }
-
-  // Reusable Label
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.paddingSM),
-      child: Text(
-        text,
-        style: AppFonts.body.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
     );
   }
 
@@ -340,9 +252,11 @@ class _OfflineCollectionLogPageState
 
   // Save Collection Entry Button
   Widget _buildSaveButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Save collection entry
@@ -356,7 +270,7 @@ class _OfflineCollectionLogPageState
           ),
         ),
         child: Text(
-          'Save Collection Entry',
+          AppLocalizations.of(context)!.saveCollectionEntry,
           style: AppFonts.button,
         ),
       ),
@@ -369,7 +283,7 @@ class _OfflineCollectionLogPageState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Recent entries',
+          AppLocalizations.of(context)!.recentEntries,
           style: AppFonts.title.copyWith(
             fontSize: AppSizes.fontMD,
           ),
@@ -377,8 +291,8 @@ class _OfflineCollectionLogPageState
         SizedBox(height: AppSizes.marginSM),
         _buildRecentEntryTile(
           title: 'Thomas Villa',
-          subtitle: 'Monthly subscription · ₹800 · 02 Dec 2026',
-          status: 'Logged',
+          subtitle: AppLocalizations.of(context)!.monthlySubscription80002Dec2026,
+          status: AppLocalizations.of(context)!.logged,
         ),
       ],
     );
@@ -405,6 +319,7 @@ class _OfflineCollectionLogPageState
         child: Row(
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -423,20 +338,22 @@ class _OfflineCollectionLogPageState
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                status,
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  status,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -445,4 +362,11 @@ class _OfflineCollectionLogPageState
       ),
     );
   }
+
+  String _optionLabel(String value) => switch (value) {
+    "Monthly family subscription" => AppLocalizations.of(context)!.monthlyFamilySubscription,
+    "Annual family subscription" => AppLocalizations.of(context)!.annualFamilySubscription,
+    "Special offering" => AppLocalizations.of(context)!.specialOffering,
+    _ => value,
+  };
 }

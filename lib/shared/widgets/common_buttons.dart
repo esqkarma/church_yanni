@@ -56,10 +56,13 @@ class CommonButtons extends StatelessWidget {
                   icon!,
                   SizedBox(width: AppSizes.paddingSM),
                 ],
-                Text(
-                  title,
-                  style: AppFonts.button.copyWith(
-                    color: AppColors.surface,
+                Flexible(
+                  child: Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: AppFonts.button.copyWith(
+                      color: AppColors.surface,
+                    ),
                   ),
                 ),
               ],

@@ -28,6 +28,7 @@ class NotificationCardWidget extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
+                flex: 2,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -40,7 +41,7 @@ class NotificationCardWidget extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(height: 3),
+                SizedBox(height: AppSizes.marginXS),
                 Text(
                   notification.description,
                   maxLines: 1,
@@ -53,10 +54,12 @@ class NotificationCardWidget extends StatelessWidget {
             ),
           ),
           SizedBox(width: AppSizes.paddingSM),
-          Text(
-            notification.time,
-            style: AppFonts.caption.copyWith(
-              color: AppColors.textSecondary,
+          Flexible(
+            child: Text(
+              notification.time,
+              style: AppFonts.caption.copyWith(
+                color: AppColors.textSecondary,
+              ),
             ),
           ),
         ],

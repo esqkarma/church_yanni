@@ -1,3 +1,7 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_dropdown.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -20,11 +24,15 @@ class _EventDetailsRegistrationPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.eventDetailsRegistration,
+              subtitle: AppLocalizations.of(context)!
+                  .stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -38,7 +46,7 @@ class _EventDetailsRegistrationPageState
                     SizedBox(height: AppSizes.marginMD),
                     _buildEventInfoSection(),
                     SizedBox(height: AppSizes.marginMD),
-                    _buildDivider(),
+                    const Divider(),
                     SizedBox(height: AppSizes.marginMD),
                     _buildRegistrationNotice(),
                     SizedBox(height: AppSizes.marginSM),
@@ -54,62 +62,6 @@ class _EventDetailsRegistrationPageState
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Event Details & Registration',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
@@ -148,7 +100,7 @@ class _EventDetailsRegistrationPageState
                   borderRadius: BorderRadius.circular(AppSizes.radiusXL),
                 ),
                 child: Text(
-                  'PARISH EVENT',
+                  AppLocalizations.of(context)!.parishEvent,
                   style: AppFonts.caption.copyWith(
                     color: AppColors.white,
                     fontWeight: FontWeight.w600,
@@ -157,14 +109,13 @@ class _EventDetailsRegistrationPageState
               ),
               SizedBox(height: AppSizes.marginMD),
               Text(
-                'Annual Parish Retreat',
-                style: AppFonts.heading3.copyWith(
-                  color: AppColors.white,
-                ),
+                AppLocalizations.of(context)!.annualParishRetreat,
+                style: AppFonts.heading3.copyWith(color: AppColors.white),
               ),
               SizedBox(height: AppSizes.marginXS),
               Text(
-                'Faith, fellowship and reflection · Parish Hall',
+                AppLocalizations.of(context)!
+                    .faithFellowshipAndReflectionParishHall,
                 style: AppFonts.caption.copyWith(
                   color: AppColors.white.withOpacity(0.9),
                 ),
@@ -181,43 +132,38 @@ class _EventDetailsRegistrationPageState
     return Column(
       children: [
         _buildInfoRow(
-          label: 'Date',
-          value: '20 Dec 2026',
+          label: AppLocalizations.of(context)!.date,
+          value: AppLocalizations.of(context)!.label20Dec2026,
         ),
         SizedBox(height: AppSizes.marginSM),
-        _buildDivider(),
+        const Divider(),
         SizedBox(height: AppSizes.marginSM),
         _buildInfoRow(
-          label: 'Time',
-          value: '9:00 AM – 4:00 PM',
+          label: AppLocalizations.of(context)!.time,
+          value: AppLocalizations.of(context)!.label900Am400Pm,
         ),
         SizedBox(height: AppSizes.marginSM),
-        _buildDivider(),
+        const Divider(),
         SizedBox(height: AppSizes.marginSM),
         _buildInfoRow(
-          label: 'Venue',
-          value: 'Parish Auditorium',
+          label: AppLocalizations.of(context)!.venue,
+          value: AppLocalizations.of(context)!.parishAuditorium,
         ),
       ],
     );
   }
 
-  Widget _buildInfoRow({
-    required String label,
-    required String value,
-  }) {
+  Widget _buildInfoRow({required String label, required String value}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: AppFonts.bodySecondary,
-        ),
+        Expanded(child: Text(label, style: AppFonts.bodySecondary)),
         SizedBox(width: AppSizes.marginSM),
-        Text(
-          value,
-          style: AppFonts.body.copyWith(
-            fontWeight: FontWeight.w600,
+        Flexible(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            style: AppFonts.body.copyWith(fontWeight: FontWeight.w600),
           ),
         ),
       ],
@@ -227,7 +173,8 @@ class _EventDetailsRegistrationPageState
   // Registration Notice
   Widget _buildRegistrationNotice() {
     return Text(
-      'Register family members to generate an entry pass QR code.',
+      AppLocalizations.of(context)!
+          .registerFamilyMembersToGenerateAnEntryPassQrCode,
       style: AppFonts.caption,
     );
   }
@@ -237,54 +184,15 @@ class _EventDetailsRegistrationPageState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Family member',
-          style: AppFonts.body.copyWith(
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        SizedBox(height: AppSizes.marginSM),
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizes.paddingMD,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: _selectedFamilyMember,
-              isExpanded: true,
-              icon: Icon(
-                Icons.keyboard_arrow_down_rounded,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-              style: AppFonts.body,
-              dropdownColor: AppColors.white,
-              borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-              items: [
-                'Vipin Karma',
-                'Maria Thomas',
-                'Joseph Mathew',
-              ].map((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(
-                    value,
-                    style: AppFonts.body,
-                  ),
-                );
-              }).toList(),
-              onChanged: (newValue) {
-                setState(() {
-                  _selectedFamilyMember = newValue;
-                });
-              },
-            ),
-          ),
+        AppFieldLabel(AppLocalizations.of(context)!.familyMember),
+        AppDropdown(
+          value: _selectedFamilyMember,
+          items: const ['Vipin Karma', 'Maria Thomas', 'Joseph Mathew'],
+          onChanged: (newValue) {
+            setState(() {
+              _selectedFamilyMember = newValue;
+            });
+          },
         ),
       ],
     );
@@ -292,9 +200,11 @@ class _EventDetailsRegistrationPageState
 
   // Register Button
   Widget _buildRegisterButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Register for event
@@ -308,7 +218,7 @@ class _EventDetailsRegistrationPageState
           ),
         ),
         child: Text(
-          'Register for Event',
+          AppLocalizations.of(context)!.registerForEvent,
           style: AppFonts.button,
         ),
       ),
@@ -336,14 +246,13 @@ class _EventDetailsRegistrationPageState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Your entry pass',
-                    style: AppFonts.body.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    AppLocalizations.of(context)!.yourEntryPass,
+                    style: AppFonts.body.copyWith(fontWeight: FontWeight.w600),
                   ),
                   SizedBox(height: AppSizes.marginXS),
                   Text(
-                    'QR pass appears after registration',
+                    AppLocalizations.of(context)!
+                        .qrPassAppearsAfterRegistration,
                     style: AppFonts.caption,
                   ),
                 ],
@@ -358,15 +267,6 @@ class _EventDetailsRegistrationPageState
           ],
         ),
       ),
-    );
-  }
-
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
     );
   }
 }

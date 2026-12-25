@@ -1,3 +1,4 @@
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
@@ -16,7 +17,7 @@ class HomeStats extends StatelessWidget {
           child: _StatCard(
             icon: '🗓️',
             count: '3',
-            label: 'Upcoming events',
+            label: AppLocalizations.of(context)!.upcomingEvents,
           ),
         ),
         SizedBox(width: AppSizes.marginSM),
@@ -24,7 +25,7 @@ class HomeStats extends StatelessWidget {
           child: _StatCard(
             icon: '🙏',
             count: '2',
-            label: 'Prayer requests',
+            label: AppLocalizations.of(context)!.prayerRequests2,
           ),
         ),
       ],

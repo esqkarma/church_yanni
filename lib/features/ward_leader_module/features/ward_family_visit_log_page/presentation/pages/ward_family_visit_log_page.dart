@@ -1,3 +1,6 @@
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
@@ -31,11 +34,16 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.familyVisitLog,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.history,
+              onAction: () => context.push(AppRoutesConstants.recentVisitsPage),
+              actionTooltip: AppLocalizations.of(context)!.recentVisits2,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -71,66 +79,10 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Family Visit Log',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              context.push(AppRoutesConstants.recentVisitsPage);
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.history,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
   Widget _buildHeader() {
     return Text(
-      'Pastoral / unit visit log',
+      AppLocalizations.of(context)!.pastoralUnitVisitLog,
       style: AppFonts.heading3,
     );
   }
@@ -140,7 +92,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Family / house name'),
+        AppFieldLabel(AppLocalizations.of(context)!.familyHouseName),
         GestureDetector(
           onTap: () {
             // TODO: Open family search / selector
@@ -160,7 +112,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
                 Expanded(
                   child: Text(
                     _familyController.text.isEmpty
-                        ? 'Select or search family'
+                        ? AppLocalizations.of(context)!.selectOrSearchFamily
                         : _familyController.text,
                     style: AppFonts.body.copyWith(
                       color: _familyController.text.isEmpty
@@ -182,7 +134,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Visit date'),
+        AppFieldLabel(AppLocalizations.of(context)!.visitDate),
         GestureDetector(
           onTap: () {
             // TODO: Show date picker
@@ -202,7 +154,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
                 Expanded(
                   child: Text(
                     _dateController.text.isEmpty
-                        ? 'dd - mm - yyyy'
+                        ? AppLocalizations.of(context)!.ddMmYyyy
                         : _dateController.text,
                     style: AppFonts.body.copyWith(
                       color: _dateController.text.isEmpty
@@ -229,7 +181,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Visit notes'),
+        AppFieldLabel(AppLocalizations.of(context)!.visitNotes),
         Container(
           decoration: BoxDecoration(
             color: AppColors.white,
@@ -241,7 +193,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
             maxLines: 4,
             style: AppFonts.body,
             decoration: InputDecoration(
-              hintText: 'Record visit details',
+              hintText: AppLocalizations.of(context)!.recordVisitDetails,
               hintStyle: AppFonts.bodySecondary.copyWith(
                 color: AppColors.textLight,
               ),
@@ -263,7 +215,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
       children: [
         Expanded(
           child: Text(
-            'Flag for special support',
+            AppLocalizations.of(context)!.flagForSpecialSupport,
             style: AppFonts.body.copyWith(
               fontWeight: FontWeight.w500,
             ),
@@ -304,7 +256,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
         borderRadius: BorderRadius.circular(AppSizes.radiusMD),
       ),
       child: Text(
-        'Flagged families can be brought to the attention of the parish office.',
+        AppLocalizations.of(context)!.flaggedFamiliesCanBeBroughtToTheAttentionOfTheParishOffice,
         style: AppFonts.caption,
       ),
     );
@@ -312,9 +264,11 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
 
   // Save Visit Record Button
   Widget _buildSaveButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Save visit record
@@ -328,7 +282,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
           ),
         ),
         child: Text(
-          'Save Visit Record',
+          AppLocalizations.of(context)!.saveVisitRecord,
           style: AppFonts.button,
         ),
       ),
@@ -341,7 +295,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Recent visits',
+          AppLocalizations.of(context)!.recentVisits,
           style: AppFonts.title.copyWith(
             fontSize: AppSizes.fontMD,
           ),
@@ -349,8 +303,8 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
         SizedBox(height: AppSizes.marginSM),
         _buildRecentVisitTile(
           houseName: 'Thomas Villa',
-          subtitle: 'Visited · 02 Dec 2026',
-          status: 'Logged',
+          subtitle: AppLocalizations.of(context)!.visited02Dec2026,
+          status: AppLocalizations.of(context)!.logged,
         ),
       ],
     );
@@ -377,6 +331,7 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
         child: Row(
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -395,20 +350,22 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                status,
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  status,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -418,16 +375,4 @@ class _FamilyVisitLogPageState extends State<FamilyVisitLogPage> {
     );
   }
 
-  // Reusable Label
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.paddingSM),
-      child: Text(
-        text,
-        style: AppFonts.body.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-    );
-  }
 }

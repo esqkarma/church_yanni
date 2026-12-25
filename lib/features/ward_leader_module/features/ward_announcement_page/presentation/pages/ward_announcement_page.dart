@@ -1,3 +1,7 @@
+import 'package:church_user/shared/widgets/app_textfields/app_dropdown.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
@@ -30,11 +34,14 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.wardAnnouncements,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -66,74 +73,18 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Ward Announcements',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
   Widget _buildHeader() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Ward announcements',
+          AppLocalizations.of(context)!.wardAnnouncements2,
           style: AppFonts.heading3,
         ),
         SizedBox(height: AppSizes.marginXS),
         Text(
-          'Notices are targeted to members of your assigned ward.',
+          AppLocalizations.of(context)!.noticesAreTargetedToMembersOfYourAssignedWard,
           style: AppFonts.bodySecondary,
         ),
       ],
@@ -145,7 +96,7 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Announcement title'),
+        AppFieldLabel(AppLocalizations.of(context)!.announcementTitle),
         Container(
           decoration: BoxDecoration(
             color: AppColors.white,
@@ -156,7 +107,7 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
             controller: _titleController,
             style: AppFonts.body,
             decoration: InputDecoration(
-              hintText: 'Enter title',
+              hintText: AppLocalizations.of(context)!.enterTitle,
               hintStyle: AppFonts.bodySecondary.copyWith(
                 color: AppColors.textLight,
               ),
@@ -177,7 +128,7 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Message'),
+        AppFieldLabel(AppLocalizations.of(context)!.message),
         Container(
           decoration: BoxDecoration(
             color: AppColors.white,
@@ -189,7 +140,7 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
             maxLines: 4,
             style: AppFonts.body,
             decoration: InputDecoration(
-              hintText: 'Write your notice...',
+              hintText: AppLocalizations.of(context)!.writeYourNotice,
               hintStyle: AppFonts.bodySecondary.copyWith(
                 color: AppColors.textLight,
               ),
@@ -210,48 +161,20 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Audience'),
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizes.paddingMD,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: _selectedAudience,
-              isExpanded: true,
-              icon: Icon(
-                Icons.keyboard_arrow_down_rounded,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-              style: AppFonts.body,
-              dropdownColor: AppColors.white,
-              borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-              items: [
-                'All members in Ward 04',
-                'Ward committee members',
-                'Kudumba unit leaders',
-              ].map((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(
-                    value,
-                    style: AppFonts.body,
-                  ),
-                );
-              }).toList(),
-              onChanged: (newValue) {
-                setState(() {
-                  _selectedAudience = newValue;
-                });
-              },
-            ),
-          ),
+        AppFieldLabel(AppLocalizations.of(context)!.audience),
+        AppDropdown(
+          value: _selectedAudience,
+          optionLabel: _optionLabel,
+          items: [
+            'All members in Ward 04',
+            'Ward committee members',
+            'Kudumba unit leaders',
+          ],
+          onChanged: (newValue) {
+            setState(() {
+              _selectedAudience = newValue;
+            });
+          },
         ),
       ],
     );
@@ -259,9 +182,11 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
 
   // Send Button
   Widget _buildSendButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Send ward notice
@@ -275,7 +200,7 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
           ),
         ),
         child: Text(
-          'Send Ward Notice',
+          AppLocalizations.of(context)!.sendWardNotice,
           style: AppFonts.button,
         ),
       ),
@@ -288,15 +213,15 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Recent notices',
+          AppLocalizations.of(context)!.recentNotices,
           style: AppFonts.title.copyWith(
             fontSize: AppSizes.fontMD,
           ),
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildNoticeTile(
-          title: 'Monthly prayer meeting',
-          subtitle: 'Sent to Ward 04 · 01 Dec 2026',
+          title: AppLocalizations.of(context)!.monthlyPrayerMeeting,
+          subtitle: AppLocalizations.of(context)!.sentToWard0401Dec2026,
         ),
       ],
     );
@@ -339,16 +264,10 @@ class _WardAnnouncementsPageState extends State<WardAnnouncementsPage> {
     );
   }
 
-  // Reusable Label
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.paddingSM),
-      child: Text(
-        text,
-        style: AppFonts.body.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-    );
-  }
+  String _optionLabel(String value) => switch (value) {
+    "All members in Ward 04" => AppLocalizations.of(context)!.allMembersInWard04,
+    "Ward committee members" => AppLocalizations.of(context)!.wardCommitteeMembers,
+    "Kudumba unit leaders" => AppLocalizations.of(context)!.kudumbaUnitLeaders,
+    _ => value,
+  };
 }

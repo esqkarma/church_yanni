@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_snackbar/app_snack_bar.dart';
+import 'package:church_user/features/authentication/presentation/pages/widgets/auth_illustration.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
 import 'package:church_user/core/theme/app_sizes.dart';
@@ -7,69 +9,51 @@ import 'package:church_user/shared/widgets/app_textfields/app_textfields.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FamilyRegistrationPage extends StatefulWidget {
+  static const _defaultWardOptions = ['ward 1'];
+
   final List<String> wardOptions;
   final ValueChanged<Map<String, dynamic>>? onSubmit;
 
   const FamilyRegistrationPage({
     super.key,
-    this.wardOptions = const [
-      "ward 1",
-      "ward 1",
-      "ward 1",
-      "ward 1",
-      "ward 1",
-    ],
+    this.wardOptions = _defaultWardOptions,
     this.onSubmit,
   });
 
   @override
-  State<FamilyRegistrationPage> createState() =>
-      _FamilyRegistrationPageState();
+  State<FamilyRegistrationPage> createState() => _FamilyRegistrationPageState();
 }
 
-class _FamilyRegistrationPageState
-    extends State<FamilyRegistrationPage> {
-
+class _FamilyRegistrationPageState extends State<FamilyRegistrationPage> {
   // PAGE CONTROLLER
   final PageController _pageController = PageController();
 
   final ValueNotifier<int> _currentStep = ValueNotifier(0);
 
   // PERSONAL DETAILS
-  final TextEditingController _fullNameController =
-      TextEditingController();
+  final TextEditingController _fullNameController = TextEditingController();
 
-  final TextEditingController _mobileController =
-      TextEditingController();
+  final TextEditingController _mobileController = TextEditingController();
 
   // ADDRESS DETAILS
-  final TextEditingController _houseNameController =
-      TextEditingController();
+  final TextEditingController _houseNameController = TextEditingController();
 
-  final TextEditingController _addressController =
-      TextEditingController();
+  final TextEditingController _addressController = TextEditingController();
 
-  final ValueNotifier<String?> _selectedWard =
-      ValueNotifier(null);
+  final ValueNotifier<String?> _selectedWard = ValueNotifier(null);
 
   // FAMILY DETAILS
-  final TextEditingController _memberNameController =
-      TextEditingController();
+  final TextEditingController _memberNameController = TextEditingController();
 
-  final ValueNotifier<String?> _selectedGender =
-      ValueNotifier(null);
+  final ValueNotifier<String?> _selectedGender = ValueNotifier(null);
 
-  final ValueNotifier<String?> _selectedRelation =
-      ValueNotifier(null);
+  final ValueNotifier<String?> _selectedRelation = ValueNotifier(null);
 
-  final ValueNotifier<List<Map<String, String>>> _familyMembers =
-      ValueNotifier([]);
+  final ValueNotifier<List<Map<String, String>>> _familyMembers = ValueNotifier(
+    [],
+  );
 
-  final List<String> _genderOptions = [
-    'Male',
-    'Female',
-    'Other',
-  ];
+  final List<String> _genderOptions = ['Male', 'Female', 'Other'];
 
   final List<String> _relationOptions = [
     'Father',
@@ -138,7 +122,7 @@ class _FamilyRegistrationPageState
       case 0:
         if (_fullNameController.text.trim().isEmpty ||
             _mobileController.text.trim().isEmpty) {
-          _showMessage(l10n.requiredFields);
+          AppSnackBar.error(context, l10n.requiredFields);
           return false;
         }
 
@@ -148,7 +132,7 @@ class _FamilyRegistrationPageState
         if (_houseNameController.text.trim().isEmpty ||
             _addressController.text.trim().isEmpty ||
             _selectedWard.value == null) {
-          _showMessage(l10n.requiredFields);
+          AppSnackBar.error(context, l10n.requiredFields);
           return false;
         }
 
@@ -180,7 +164,7 @@ class _FamilyRegistrationPageState
     final relation = _selectedRelation.value;
 
     if (name.isEmpty || gender == null || relation == null) {
-      _showMessage(l10n.requiredFields);
+      AppSnackBar.error(context, l10n.requiredFields);
       return false;
     }
 
@@ -190,10 +174,7 @@ class _FamilyRegistrationPageState
       'relation': relation,
     };
 
-    _familyMembers.value = [
-      ..._familyMembers.value,
-      member,
-    ];
+    _familyMembers.value = [..._familyMembers.value, member];
 
     _memberNameController.clear();
     _selectedGender.value = null;
@@ -227,18 +208,6 @@ class _FamilyRegistrationPageState
     };
 
     widget.onSubmit?.call(registrationData);
-  }
-
-  // SNACKBAR
-  void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
   }
 
   @override
@@ -279,9 +248,6 @@ class _FamilyRegistrationPageState
                 ],
               ),
             ),
-
-            // NEXT AND PREVIOUS BUTTONS
-            _buildNavigationButtons(),
           ],
         ),
       ),
@@ -293,8 +259,9 @@ class _FamilyRegistrationPageState
     final l10n = AppLocalizations.of(context)!;
 
     return _buildPageLayout(
-      title: 'Personal details',
-      description: 'Enter your personal information.',
+      title: AppLocalizations.of(context)!.personalDetails,
+      description: AppLocalizations.of(context)!.enterYourPersonalInformation,
+      topContent: const AuthIllustration(AuthIllustration.family),
       children: [
         AppTextField(
           label: l10n.fullName,
@@ -320,8 +287,10 @@ class _FamilyRegistrationPageState
     final l10n = AppLocalizations.of(context)!;
 
     return _buildPageLayout(
-      title: 'Add address details',
-      description: 'Provide your residential information.',
+      title: AppLocalizations.of(context)!.addAddressDetails,
+      description: AppLocalizations.of(context)!
+          .provideYourResidentialInformation,
+      topContent: const AuthIllustration(AuthIllustration.house),
       children: [
         AppTextField(
           label: l10n.houseName,
@@ -336,6 +305,13 @@ class _FamilyRegistrationPageState
           hint: l10n.selectWard,
           notifier: _selectedWard,
           options: widget.wardOptions,
+          optionLabel:
+              identical(
+                widget.wardOptions,
+                FamilyRegistrationPage._defaultWardOptions,
+              )
+              ? (_) => AppLocalizations.of(context)!.ward1
+              : null,
         ),
 
         SizedBox(height: AppSizes.paddingMD),
@@ -353,16 +329,16 @@ class _FamilyRegistrationPageState
   // STEP 3: FAMILY MEMBERS
   Widget _buildFamilyMembersPage() {
     return _buildPageLayout(
-      title: 'Add family members',
-      description: 'Register the members of your family.',
+      title: AppLocalizations.of(context)!.addFamilyMembers,
+      description: AppLocalizations.of(context)!.registerTheMembersOfYourFamily,
 
       // FAMILY PREVIEW BELOW THE HEADING
       topContent: _buildFamilyPreview(),
 
       children: [
         AppTextField(
-          label: 'Family member',
-          hint: 'Enter member name',
+          label: AppLocalizations.of(context)!.familyMember,
+          hint: AppLocalizations.of(context)!.enterMemberName,
           controller: _memberNameController,
           keyboardType: TextInputType.name,
         ),
@@ -370,19 +346,21 @@ class _FamilyRegistrationPageState
         SizedBox(height: AppSizes.paddingMD),
 
         _buildDropdown(
-          label: 'Gender',
-          hint: 'Select gender',
+          label: AppLocalizations.of(context)!.gender,
+          hint: AppLocalizations.of(context)!.selectGender,
           notifier: _selectedGender,
           options: _genderOptions,
+          optionLabel: _optionLabel,
         ),
 
         SizedBox(height: AppSizes.paddingMD),
 
         _buildDropdown(
-          label: 'Relationship',
-          hint: 'Select relationship',
+          label: AppLocalizations.of(context)!.relationship,
+          hint: AppLocalizations.of(context)!.selectRelationship,
           notifier: _selectedRelation,
           options: _relationOptions,
+          optionLabel: _optionLabel,
         ),
 
         SizedBox(height: AppSizes.paddingMD),
@@ -397,10 +375,8 @@ class _FamilyRegistrationPageState
               size: AppSizes.iconSM,
             ),
             label: Text(
-              'Add member',
-              style: AppFonts.button.copyWith(
-                color: AppColors.primary,
-              ),
+              AppLocalizations.of(context)!.addMember,
+              style: AppFonts.button.copyWith(color: AppColors.primary),
             ),
           ),
         ),
@@ -418,17 +394,12 @@ class _FamilyRegistrationPageState
     return LayoutBuilder(
       builder: (context, constraints) {
         return SingleChildScrollView(
-          keyboardDismissBehavior:
-              ScrollViewKeyboardDismissBehavior.onDrag,
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
 
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizes.paddingMD,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: AppSizes.paddingMD),
 
           child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: constraints.maxHeight,
-            ),
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
 
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -469,13 +440,14 @@ class _FamilyRegistrationPageState
 
                 // INPUT FIELDS AT THE BOTTOM
                 Padding(
-                  padding: EdgeInsets.only(
-                    bottom: AppSizes.paddingLG,
-                  ),
+                  padding: EdgeInsets.only(bottom: AppSizes.paddingLG),
                   child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.stretch,
-                    children: children,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ...children,
+                      SizedBox(height: AppSizes.marginMD),
+                      _buildNavigationButtons(),
+                    ],
                   ),
                 ),
               ],
@@ -500,7 +472,7 @@ class _FamilyRegistrationPageState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Step ${currentStep + 1} of 3',
+                AppLocalizations.of(context)!.registrationStep(currentStep + 1),
                 style: AppFonts.caption.copyWith(
                   color: AppColors.textSecondary,
                 ),
@@ -514,12 +486,10 @@ class _FamilyRegistrationPageState
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 250),
 
-                      height: 4,
+                      height: AppSizes.marginXS,
 
                       margin: EdgeInsets.only(
-                        right: index == 2
-                            ? 0
-                            : AppSizes.paddingXS,
+                        right: index == 2 ? 0 : AppSizes.paddingXS,
                       ),
 
                       decoration: BoxDecoration(
@@ -527,9 +497,7 @@ class _FamilyRegistrationPageState
                             ? AppColors.primary
                             : AppColors.border,
 
-                        borderRadius: BorderRadius.circular(
-                          AppSizes.radiusSM,
-                        ),
+                        borderRadius: BorderRadius.circular(AppSizes.radiusSM),
                       ),
                     ),
                   );
@@ -555,13 +523,9 @@ class _FamilyRegistrationPageState
           decoration: BoxDecoration(
             color: AppColors.primary.withValues(alpha: 0.04),
 
-            borderRadius: BorderRadius.circular(
-              AppSizes.radiusLG,
-            ),
+            borderRadius: BorderRadius.circular(AppSizes.radiusLG),
 
-            border: Border.all(
-              color: AppColors.border,
-            ),
+            border: Border.all(color: AppColors.border),
           ),
 
           child: Column(
@@ -572,9 +536,9 @@ class _FamilyRegistrationPageState
                 builder: (context, value, child) {
                   return _buildMemberAvatar(
                     name: value.text.trim().isEmpty
-                        ? 'You'
+                        ? AppLocalizations.of(context)!.you
                         : value.text.trim(),
-                    relation: 'Primary member',
+                    relation: AppLocalizations.of(context)!.primaryMember,
                   );
                 },
               ),
@@ -582,36 +546,32 @@ class _FamilyRegistrationPageState
               if (members.isNotEmpty) ...[
                 Container(
                   width: 1,
-                  height: 24,
-                  color: AppColors.primary.withValues(
-                    alpha: 0.4,
-                  ),
+                  height: AppSizes.marginLG,
+                  color: AppColors.primary.withValues(alpha: 0.4),
                 ),
 
                 Wrap(
                   alignment: WrapAlignment.center,
                   spacing: AppSizes.paddingMD,
                   runSpacing: AppSizes.paddingMD,
-                  children: List.generate(
-                    members.length,
-                    (index) {
-                      final member = members[index];
+                  children: List.generate(members.length, (index) {
+                    final member = members[index];
 
-                      return _buildMemberAvatar(
-                        name: member['name']!,
-                        relation: member['relation']!,
-                        onRemove: () =>
-                            _removeFamilyMember(index),
-                      );
-                    },
-                  ),
+                    return _buildMemberAvatar(
+                      name: member['name']!,
+                      relation: _optionLabel(member['relation']!),
+                      portrait: _memberPortrait(member),
+                      onRemove: () => _removeFamilyMember(index),
+                    );
+                  }),
                 ),
               ],
 
               SizedBox(height: AppSizes.paddingMD),
 
               Text(
-                '${members.length + 1} family members',
+                AppLocalizations.of(context)!
+                    .familyMemberCount(members.length + 1),
                 style: AppFonts.caption.copyWith(
                   color: AppColors.textSecondary,
                 ),
@@ -627,10 +587,11 @@ class _FamilyRegistrationPageState
   Widget _buildMemberAvatar({
     required String name,
     required String relation,
+    String portrait = AuthIllustration.family,
     VoidCallback? onRemove,
   }) {
     return SizedBox(
-      width: 90,
+      width: AppSizes.memberTileWidth,
 
       child: Column(
         children: [
@@ -638,29 +599,29 @@ class _FamilyRegistrationPageState
             clipBehavior: Clip.none,
             children: [
               CircleAvatar(
-                radius: 27,
-                backgroundColor:
-                    AppColors.primary.withValues(alpha: 0.1),
+                radius: AppSizes.avatarSize / 2,
+                foregroundImage: AssetImage(portrait),
+                backgroundColor: AppColors.primary.withValues(alpha: 0.1),
 
                 child: Icon(
                   Icons.person_rounded,
                   color: AppColors.primary,
-                  size: 30,
+                  size: AppSizes.iconLG,
                 ),
               ),
 
               if (onRemove != null)
                 Positioned(
-                  top: -3,
-                  right: -3,
+                  top: -AppSizes.marginXS,
+                  right: -AppSizes.marginXS,
                   child: GestureDetector(
                     onTap: onRemove,
-                    child: const CircleAvatar(
-                      radius: 10,
+                    child: CircleAvatar(
+                      radius: AppSizes.iconMD / 2,
                       backgroundColor: AppColors.secondary,
                       child: Icon(
                         Icons.close,
-                        size: 12,
+                        size: AppSizes.iconSM,
                         color: Colors.white,
                       ),
                     ),
@@ -679,9 +640,7 @@ class _FamilyRegistrationPageState
 
             decoration: BoxDecoration(
               color: AppColors.primary,
-              borderRadius: BorderRadius.circular(
-                AppSizes.radiusSM,
-              ),
+              borderRadius: BorderRadius.circular(AppSizes.radiusSM),
             ),
 
             child: Text(
@@ -701,9 +660,7 @@ class _FamilyRegistrationPageState
             relation,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: AppFonts.caption.copyWith(
-              color: AppColors.textSecondary,
-            ),
+            style: AppFonts.caption.copyWith(color: AppColors.textSecondary),
           ),
         ],
       ),
@@ -712,6 +669,7 @@ class _FamilyRegistrationPageState
 
   // COMMON DROPDOWN
   Widget _buildDropdown({
+    String Function(String)? optionLabel,
     required String label,
     required String hint,
     required ValueNotifier<String?> notifier,
@@ -738,6 +696,7 @@ class _FamilyRegistrationPageState
 
               initialValue: selectedValue,
               isExpanded: true,
+              itemHeight: null,
 
               icon: Icon(
                 Icons.keyboard_arrow_down_rounded,
@@ -746,14 +705,10 @@ class _FamilyRegistrationPageState
 
               hint: Text(
                 hint,
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.textLight,
-                ),
+                style: AppFonts.caption.copyWith(color: AppColors.textLight),
               ),
 
-              style: AppFonts.body.copyWith(
-                color: AppColors.textPrimary,
-              ),
+              style: AppFonts.body.copyWith(color: AppColors.textPrimary),
 
               decoration: InputDecoration(
                 contentPadding: EdgeInsets.symmetric(
@@ -765,18 +720,12 @@ class _FamilyRegistrationPageState
                 fillColor: AppColors.white,
 
                 enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(
-                    AppSizes.radiusMD,
-                  ),
-                  borderSide: const BorderSide(
-                    color: AppColors.border,
-                  ),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusMD),
+                  borderSide: const BorderSide(color: AppColors.border),
                 ),
 
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(
-                    AppSizes.radiusMD,
-                  ),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusMD),
                   borderSide: const BorderSide(
                     color: AppColors.primary,
                     width: 1.5,
@@ -784,19 +733,15 @@ class _FamilyRegistrationPageState
                 ),
 
                 disabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(
-                    AppSizes.radiusMD,
-                  ),
-                  borderSide: const BorderSide(
-                    color: AppColors.border,
-                  ),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusMD),
+                  borderSide: const BorderSide(color: AppColors.border),
                 ),
               ),
 
               items: options.map((option) {
                 return DropdownMenuItem<String>(
                   value: option,
-                  child: Text(option),
+                  child: Text(optionLabel?.call(option) ?? option),
                 );
               }).toList(),
 
@@ -821,58 +766,62 @@ class _FamilyRegistrationPageState
           padding: EdgeInsets.all(AppSizes.paddingMD),
 
           child: Row(
+            mainAxisAlignment: currentStep == 0
+                ? MainAxisAlignment.end
+                : MainAxisAlignment.spaceBetween,
             children: [
               if (currentStep > 0)
-                SizedBox(
-                  height: AppSizes.buttonHeight * 0.9,
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: AppSizes.buttonHeight,
+                    ),
+                    child: OutlinedButton(
+                      onPressed: _previousPage,
 
-                  child: OutlinedButton(
-                    onPressed: _previousPage,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.primary,
 
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.primary,
+                        side: const BorderSide(color: AppColors.primary),
 
-                      side: const BorderSide(
-                        color: AppColors.primary,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            AppSizes.radiusMD,
+                          ),
+                        ),
                       ),
 
+                      child: Text(
+                        AppLocalizations.of(context)!.previous,
+
+                        style: AppFonts.button.copyWith(color: AppColors.primary),
+                      ),
+                    ),
+                  ),
+                ),
+              if (currentStep > 0) SizedBox(width: AppSizes.marginSM),
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: AppSizes.buttonHeight),
+                  child: ElevatedButton(
+                    onPressed: _nextPage,
+
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: AppColors.white,
+                      elevation: 0,
+
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(
-                          AppSizes.radiusMD,
-                        ),
+                        borderRadius: BorderRadius.circular(AppSizes.radiusMD),
                       ),
                     ),
 
                     child: Text(
-                      'Previous',
+                      currentStep == 2
+                          ? AppLocalizations.of(context)!.complete
+                          : AppLocalizations.of(context)!.next,
                       style: AppFonts.button,
                     ),
-                  ),
-                ),
-
-              const Spacer(),
-
-              SizedBox(
-                height: AppSizes.buttonHeight * 0.9,
-
-                child: ElevatedButton(
-                  onPressed: _nextPage,
-
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: AppColors.white,
-                    elevation: 0,
-
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        AppSizes.radiusMD,
-                      ),
-                    ),
-                  ),
-
-                  child: Text(
-                    currentStep == 2 ? 'Complete' : 'Next',
-                    style: AppFonts.button,
                   ),
                 ),
               ),
@@ -882,4 +831,34 @@ class _FamilyRegistrationPageState
       },
     );
   }
+
+  String _memberPortrait(Map<String, String> member) {
+    const folder = 'assets/avatars';
+    return switch (member['relation']) {
+      'Father' => '$folder/father_avatar.png',
+      'Mother' => '$folder/mother_avatar.png',
+      'Son' => '$folder/boy_avatar.png',
+      'Daughter' => '$folder/girl_avatar.png',
+      _ => switch (member['gender']) {
+        'Male' => '$folder/young_male_avatar.png',
+        'Female' => '$folder/young_female_avatar.png',
+        _ => AuthIllustration.family,
+      },
+    };
+  }
+
+  String _optionLabel(String value) => switch (value) {
+    "Male" => AppLocalizations.of(context)!.male,
+    "Female" => AppLocalizations.of(context)!.female,
+    "Other" => AppLocalizations.of(context)!.other,
+    "Father" => AppLocalizations.of(context)!.father,
+    "Mother" => AppLocalizations.of(context)!.mother,
+    "Husband" => AppLocalizations.of(context)!.husband,
+    "Wife" => AppLocalizations.of(context)!.wife,
+    "Son" => AppLocalizations.of(context)!.son,
+    "Daughter" => AppLocalizations.of(context)!.daughter,
+    "Brother" => AppLocalizations.of(context)!.brother,
+    "Sister" => AppLocalizations.of(context)!.sister,
+    _ => value,
+  };
 }

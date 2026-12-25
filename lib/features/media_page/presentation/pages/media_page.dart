@@ -73,10 +73,28 @@ class _MediaPageState extends State<MediaPage> {
                   _buildSectionTitle(l10n.upcomingStreams),
                   SizedBox(height: AppSizes.paddingSM),
 
-                  MediaUpcomingStream(title:l10n.parishNovena , subtitle: "${l10n.friday} · 6:00 PM", l10n: l10n),
+                  MediaUpcomingStream(
+                    title: l10n.parishNovena,
+                    subtitle: l10n.dayAtTime(
+                      l10n.friday,
+                      MaterialLocalizations.of(context).formatTimeOfDay(
+                        const TimeOfDay(hour: 18, minute: 0),
+                      ),
+                    ),
+                    l10n: l10n,
+                  ),
                   SizedBox(height: AppSizes.paddingSM),
 
-                    MediaUpcomingStream(title:l10n.annualParishFeast, subtitle: "${l10n.nextSunday} · 9:00 AM", l10n: l10n),
+                  MediaUpcomingStream(
+                    title: l10n.annualParishFeast,
+                    subtitle: l10n.dayAtTime(
+                      l10n.nextSunday,
+                      MaterialLocalizations.of(context).formatTimeOfDay(
+                        const TimeOfDay(hour: 9, minute: 0),
+                      ),
+                    ),
+                    l10n: l10n,
+                  ),
             
 
                   SizedBox(height: AppSizes.paddingLG),
@@ -136,8 +154,8 @@ class _MediaPageState extends State<MediaPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: 38,
-              height: 38,
+              width: AppSizes.iconTileSize,
+              height: AppSizes.iconTileSize,
               decoration: BoxDecoration(
                 color: AppColors.primary.withValues(alpha: 0.07),
                 borderRadius: BorderRadius.circular(AppSizes.radiusMD),
@@ -159,7 +177,7 @@ class _MediaPageState extends State<MediaPage> {
               ),
             ),
 
-            SizedBox(height: 3),
+            SizedBox(height: AppSizes.marginXS),
 
             Text(
               subtitle,

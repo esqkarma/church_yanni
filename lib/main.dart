@@ -43,6 +43,7 @@ class MyApp extends StatelessWidget {
           builder: (context, state) {
             return MaterialApp.router(
               debugShowCheckedModeBanner: false,
+              onGenerateTitle: (context) => AppLocalizations.of(context)!.appName,
 
               // Localization
               locale: state.locale,
@@ -68,7 +69,8 @@ class MyApp extends StatelessWidget {
                 fontFamily: AppFonts.body.fontFamily,
 
                 appBarTheme: AppBarTheme(
-                  backgroundColor: AppColors.background,
+                  backgroundColor: AppColors.white,
+                  surfaceTintColor: Colors.transparent,
                   foregroundColor: AppColors.primary,
                   elevation: 0,
                   centerTitle: false,
@@ -135,6 +137,8 @@ class MyApp extends StatelessWidget {
 
                 dividerTheme: const DividerThemeData(
                   color: AppColors.divider,
+                  space: 1,
+                  thickness: 1,
                 ),
               ),
 

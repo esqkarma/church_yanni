@@ -1,3 +1,7 @@
+import 'package:church_user/shared/widgets/app_textfields/app_dropdown.dart';
+import 'package:church_user/shared/widgets/app_textfields/app_field_label.dart';
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,11 +39,16 @@ class _CertificateRequestPageState extends State<CertificateRequestPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.certificateRequest,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.history,
+              onAction: () => context.push(AppRoutesConstants.myCertificatesPage),
+              actionTooltip: AppLocalizations.of(context)!.myCertificates,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -75,66 +84,10 @@ class _CertificateRequestPageState extends State<CertificateRequestPage> {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Certificate Request',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              context.push(AppRoutesConstants.myCertificatesPage);
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.history,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
   Widget _buildHeader() {
     return Text(
-      'Apply for a certificate',
+      AppLocalizations.of(context)!.applyForACertificate,
       style: AppFonts.heading3,
     );
   }
@@ -144,8 +97,9 @@ class _CertificateRequestPageState extends State<CertificateRequestPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Certificate type'),
-        _buildDropdown(
+        AppFieldLabel(AppLocalizations.of(context)!.certificateType),
+        AppDropdown(
+          optionLabel: _optionLabel,
           value: _selectedCertificateType,
           items: [
             'Baptism Certificate',
@@ -168,10 +122,10 @@ class _CertificateRequestPageState extends State<CertificateRequestPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Person name'),
+        AppFieldLabel(AppLocalizations.of(context)!.personName),
         _buildTextField(
           controller: _nameController,
-          hintText: 'Full name',
+          hintText: AppLocalizations.of(context)!.fullName,
         ),
       ],
     );
@@ -182,10 +136,10 @@ class _CertificateRequestPageState extends State<CertificateRequestPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Purpose'),
+        AppFieldLabel(AppLocalizations.of(context)!.purpose),
         _buildTextField(
           controller: _purposeController,
-          hintText: 'Marriage preparation, Passport / Visa, School admission',
+          hintText: AppLocalizations.of(context)!.marriagePreparationPassportVisaSchoolAdmission,
         ),
       ],
     );
@@ -196,8 +150,9 @@ class _CertificateRequestPageState extends State<CertificateRequestPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Delivery preference'),
-        _buildDropdown(
+        AppFieldLabel(AppLocalizations.of(context)!.deliveryPreference),
+        AppDropdown(
+          optionLabel: _optionLabel,
           value: _selectedDeliveryPreference,
           items: [
             'Digital PDF download',
@@ -218,25 +173,12 @@ class _CertificateRequestPageState extends State<CertificateRequestPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Additional details'),
+        AppFieldLabel(AppLocalizations.of(context)!.additionalDetails),
         _buildTextField(
           controller: _additionalDetailsController,
-          hintText: 'Optional information',
+          hintText: AppLocalizations.of(context)!.optionalInformation,
         ),
       ],
-    );
-  }
-
-  // Reusable Label
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: AppSizes.paddingSM),
-      child: Text(
-        text,
-        style: AppFonts.body.copyWith(
-          fontWeight: FontWeight.w500,
-        ),
-      ),
     );
   }
 
@@ -269,53 +211,13 @@ class _CertificateRequestPageState extends State<CertificateRequestPage> {
     );
   }
 
-  // Reusable Dropdown
-  Widget _buildDropdown({
-    required String? value,
-    required List<String> items,
-    required ValueChanged<String?> onChanged,
-  }) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: value,
-          isExpanded: true,
-          icon: Icon(
-            Icons.keyboard_arrow_down_rounded,
-            color: AppColors.textPrimary,
-            size: AppSizes.iconMD,
-          ),
-          style: AppFonts.body,
-          dropdownColor: AppColors.white,
-          borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-          items: items.map((String item) {
-            return DropdownMenuItem<String>(
-              value: item,
-              child: Text(
-                item,
-                style: AppFonts.body,
-              ),
-            );
-          }).toList(),
-          onChanged: onChanged,
-        ),
-      ),
-    );
-  }
-
   // Submit Button
   Widget _buildSubmitButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Submit certificate application
@@ -329,7 +231,7 @@ class _CertificateRequestPageState extends State<CertificateRequestPage> {
           ),
         ),
         child: Text(
-          'Submit Certificate Application',
+          AppLocalizations.of(context)!.submitCertificateApplication,
           style: AppFonts.button,
         ),
       ),
@@ -347,9 +249,19 @@ class _CertificateRequestPageState extends State<CertificateRequestPage> {
         border: Border.all(color: AppColors.border),
       ),
       child: Text(
-        'Approved and digitally signed certificates will be notified and available for download.',
+        AppLocalizations.of(context)!.approvedAndDigitallySignedCertificatesWillBeNotifiedAndAvailab,
         style: AppFonts.caption,
       ),
     );
   }
+
+  String _optionLabel(String value) => switch (value) {
+    "Baptism Certificate" => AppLocalizations.of(context)!.baptismCertificate,
+    "Digital PDF download" => AppLocalizations.of(context)!.digitalPdfDownload,
+    "First Holy Communion Certificate" => AppLocalizations.of(context)!.firstHolyCommunionCertificate,
+    "Confirmation Certificate" => AppLocalizations.of(context)!.confirmationCertificate,
+    "Marriage Certificate" => AppLocalizations.of(context)!.marriageCertificate,
+    "Physical copy from parish office" => AppLocalizations.of(context)!.physicalCopyFromParishOffice,
+    _ => value,
+  };
 }

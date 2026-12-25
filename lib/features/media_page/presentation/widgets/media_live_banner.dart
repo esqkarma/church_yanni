@@ -31,7 +31,7 @@ class MediaLiveBanner extends StatelessWidget {
             top: -12,
             child: Icon(
               Icons.add,
-              size: 90,
+              size: AppSizes.avatarSize + AppSizes.iconLG,
               color: Colors.white.withValues(alpha: 0.07),
             ),
           ),

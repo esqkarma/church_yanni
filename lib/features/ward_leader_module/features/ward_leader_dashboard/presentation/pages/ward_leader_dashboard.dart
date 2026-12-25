@@ -1,3 +1,6 @@
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/shared/widgets/responsive_card_grid.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:church_user/core/theme/app_colors.dart';
 import 'package:church_user/core/theme/app_fonts.dart';
@@ -12,11 +15,14 @@ class WardDashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.wardDashboard,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.upload_outlined,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -26,11 +32,11 @@ class WardDashboardPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeaderBanner(),
+                    _buildHeaderBanner(context),
                     SizedBox(height: AppSizes.marginMD),
-                    _buildStatsGrid(),
+                    _buildStatsGrid(context),
                     SizedBox(height: AppSizes.marginLG),
-                    _buildSectionTitle('Ward tools'),
+                    _buildSectionTitle(AppLocalizations.of(context)!.wardTools),
                     SizedBox(height: AppSizes.marginSM),
                     _buildToolsGrid(context),
                     SizedBox(height: AppSizes.marginMD),
@@ -44,64 +50,8 @@ class WardDashboardPage extends StatelessWidget {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Ward Dashboard',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: AppSizes.marginXS),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-              // TODO: Handle action
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.upload_outlined,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header Banner
-  Widget _buildHeaderBanner() {
+  Widget _buildHeaderBanner(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(AppSizes.paddingMD),
@@ -133,7 +83,7 @@ class WardDashboardPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppSizes.radiusXL),
                 ),
                 child: Text(
-                  'WARD LEADER',
+                  AppLocalizations.of(context)!.wardLeader,
                   style: AppFonts.caption.copyWith(
                     color: AppColors.white,
                     fontWeight: FontWeight.w600,
@@ -142,14 +92,14 @@ class WardDashboardPage extends StatelessWidget {
               ),
               SizedBox(height: AppSizes.marginMD),
               Text(
-                'Ward 04 · Kudumba Unit',
+                AppLocalizations.of(context)!.ward04KudumbaUnit,
                 style: AppFonts.heading3.copyWith(
                   color: AppColors.white,
                 ),
               ),
               SizedBox(height: AppSizes.marginXS),
               Text(
-                'Coordinate your assigned families and prayer unit activities.',
+                AppLocalizations.of(context)!.coordinateYourAssignedFamiliesAndPrayerUnitActivities,
                 style: AppFonts.caption.copyWith(
                   color: AppColors.white.withOpacity(0.9),
                 ),
@@ -162,21 +112,21 @@ class WardDashboardPage extends StatelessWidget {
   }
 
   // Stats Grid
-  Widget _buildStatsGrid() {
+  Widget _buildStatsGrid(BuildContext context) {
     return Column(
       children: [
         Row(
           children: [
             Expanded(
               child: _buildStatCard(
-                label: 'Assigned families',
+                label: AppLocalizations.of(context)!.assignedFamilies,
                 value: '42',
               ),
             ),
             SizedBox(width: AppSizes.marginMD),
             Expanded(
               child: _buildStatCard(
-                label: 'Meeting attendance',
+                label: AppLocalizations.of(context)!.meetingAttendance,
                 value: '86%',
               ),
             ),
@@ -187,14 +137,14 @@ class WardDashboardPage extends StatelessWidget {
           children: [
             Expanded(
               child: _buildStatCard(
-                label: 'Visits logged',
+                label: AppLocalizations.of(context)!.visitsLogged,
                 value: '12',
               ),
             ),
             SizedBox(width: AppSizes.marginMD),
             Expanded(
               child: _buildStatCard(
-                label: 'Collections logged',
+                label: AppLocalizations.of(context)!.collectionsLogged,
                 value: '₹8,400',
               ),
             ),
@@ -245,26 +195,20 @@ class WardDashboardPage extends StatelessWidget {
 
   // Tools Grid
   Widget _buildToolsGrid(BuildContext context) {
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: AppSizes.marginMD,
-      crossAxisSpacing: AppSizes.marginMD,
-      childAspectRatio: 0.9,
+    return ResponsiveCardGrid(
       children: [
         _buildToolCard(
           icon: Icons.person_outline_rounded,
-          title: 'Ward Family Directory',
-          subtitle: 'Assigned households',
+          title: AppLocalizations.of(context)!.wardFamilyDirectory,
+          subtitle: AppLocalizations.of(context)!.assignedHouseholds,
           onTap: (){
             context.push(AppRoutesConstants.wardFamilyDirectoryPage);
           }
         ),
         _buildToolCard(
           icon: Icons.check_box_outlined,
-          title: 'Prayer Meeting Attendance',
-          subtitle: 'Mark attendance',
+          title: AppLocalizations.of(context)!.prayerMeetingAttendance,
+          subtitle: AppLocalizations.of(context)!.markAttendance,
           onTap: (){
             
             context.push(AppRoutesConstants.prayerMeetingAttendancePage);
@@ -274,8 +218,8 @@ class WardDashboardPage extends StatelessWidget {
         ),
         _buildToolCard(
           icon: Icons.home_outlined,
-          title: 'Family Visit Log',
-          subtitle: 'Record house visits',
+          title: AppLocalizations.of(context)!.familyVisitLog,
+          subtitle: AppLocalizations.of(context)!.recordHouseVisits,
           onTap: (){
            
             context.push(AppRoutesConstants.familyVisitLogPage);
@@ -285,8 +229,8 @@ class WardDashboardPage extends StatelessWidget {
         ),
         _buildToolCard(
           icon: Icons.campaign_outlined,
-          title: 'Ward Announcements',
-          subtitle: 'Send ward notices',
+          title: AppLocalizations.of(context)!.wardAnnouncements,
+          subtitle: AppLocalizations.of(context)!.sendWardNotices,
           onTap: (){
             
             context.push(AppRoutesConstants.wardAnnouncementsPage);
@@ -296,8 +240,8 @@ class WardDashboardPage extends StatelessWidget {
         ),
         _buildToolCard(
           icon: Icons.currency_rupee_rounded,
-          title: 'Offline Collection Log',
-          subtitle: 'Cash received at meetings',
+          title: AppLocalizations.of(context)!.offlineCollectionLog,
+          subtitle: AppLocalizations.of(context)!.cashReceivedAtMeetings,
           onTap: (){
             
             context.push(AppRoutesConstants.offlineCollectionLogPage);

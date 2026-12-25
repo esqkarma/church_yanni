@@ -1,3 +1,6 @@
+import 'package:church_user/shared/widgets/app_textfields/app_dropdown.dart';
+import 'package:church_user/shared/widgets/app_bar/app_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +28,11 @@ class _RecordedAudioPageState extends State<RecordedAudioPage> {
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            AppAppBar.inline(
+              title: AppLocalizations.of(context)!.audioPrayerLibrary,
+              subtitle: AppLocalizations.of(context)!.stMarySParishMemberServices,
+              actionIcon: Icons.headphones_rounded,
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
@@ -51,66 +58,10 @@ class _RecordedAudioPageState extends State<RecordedAudioPage> {
     );
   }
 
-  // App Bar
-  Widget _buildAppBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSizes.paddingMD,
-        vertical: AppSizes.paddingSM,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-          ),
-        ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Audio Prayer Library',
-                  style: AppFonts.title,
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  'St. Mary’s Parish · Member services',
-                  style: AppFonts.caption,
-                ),
-              ],
-            ),
-          ),
-          SizedBox(width: AppSizes.marginSM),
-          GestureDetector(
-            onTap: () {
-          
-            },
-            child: Container(
-              padding: EdgeInsets.all(AppSizes.paddingSM),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.headphones_rounded,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // Header
   Widget _buildHeader() {
     return Text(
-      'Audio prayers & sermons',
+      AppLocalizations.of(context)!.audioPrayersSermons,
       style: AppFonts.heading3,
     );
   }
@@ -121,54 +72,26 @@ class _RecordedAudioPageState extends State<RecordedAudioPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Collection',
+          AppLocalizations.of(context)!.collection,
           style: AppFonts.body.copyWith(
             fontWeight: FontWeight.w500,
           ),
         ),
         SizedBox(height: AppSizes.marginSM),
-        Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppSizes.paddingMD,
-          ),
-          decoration: BoxDecoration(
-            color: AppColors.white,
-            borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-            border: Border.all(color: AppColors.border),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: _selectedCollection,
-              isExpanded: true,
-              icon: Icon(
-                Icons.keyboard_arrow_down_rounded,
-                color: AppColors.textPrimary,
-                size: AppSizes.iconMD,
-              ),
-              style: AppFonts.body,
-              dropdownColor: AppColors.white,
-              borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-              items: [
-                'Daily Prayers',
-                'Rosary',
-                'Novena',
-                'Sermons',
-              ].map((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(
-                    value,
-                    style: AppFonts.body,
-                  ),
-                );
-              }).toList(),
-              onChanged: (newValue) {
-                setState(() {
-                  _selectedCollection = newValue;
-                });
-              },
-            ),
-          ),
+        AppDropdown(
+          value: _selectedCollection,
+          optionLabel: _optionLabel,
+          items: [
+            'Daily Prayers',
+            'Rosary',
+            'Novena',
+            'Sermons',
+          ],
+          onChanged: (newValue) {
+            setState(() {
+              _selectedCollection = newValue;
+            });
+          },
         ),
       ],
     );
@@ -183,22 +106,22 @@ class _RecordedAudioPageState extends State<RecordedAudioPage> {
       child: Column(
         children: [
           _buildAudioTile(
-            title: 'Morning Prayer',
+            title: AppLocalizations.of(context)!.morningPrayer,
             duration: '08:42',
           ),
-          _buildDivider(),
+          const Divider(),
           _buildAudioTile(
-            title: 'Holy Rosary',
+            title: AppLocalizations.of(context)!.holyRosary,
             duration: '21:15',
           ),
-          _buildDivider(),
+          const Divider(),
           _buildAudioTile(
-            title: 'St. Mary’s Novena',
+            title: AppLocalizations.of(context)!.stMarySNovena,
             duration: '14:30',
           ),
-          _buildDivider(),
+          const Divider(),
           _buildAudioTile(
-            title: 'Sunday Sermon',
+            title: AppLocalizations.of(context)!.sundaySermon,
             duration: '32:08',
           ),
         ],
@@ -248,7 +171,7 @@ class _RecordedAudioPageState extends State<RecordedAudioPage> {
                   ),
                   SizedBox(height: AppSizes.marginXS),
                   Text(
-                    '$duration · Audio',
+                    AppLocalizations.of(context)!.audioDuration(duration),
                     style: AppFonts.caption,
                   ),
                 ],
@@ -281,12 +204,11 @@ class _RecordedAudioPageState extends State<RecordedAudioPage> {
     );
   }
 
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
-    );
-  }
+  String _optionLabel(String value) => switch (value) {
+    "Daily Prayers" => AppLocalizations.of(context)!.dailyPrayers,
+    "Rosary" => AppLocalizations.of(context)!.rosary,
+    "Novena" => AppLocalizations.of(context)!.novena,
+    "Sermons" => AppLocalizations.of(context)!.sermons,
+    _ => value,
+  };
 }

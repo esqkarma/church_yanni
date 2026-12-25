@@ -1,3 +1,4 @@
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -11,7 +12,6 @@ class MyCertificatesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
@@ -21,11 +21,11 @@ class MyCertificatesPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildHeader(),
+              _buildHeader(context),
               SizedBox(height: AppSizes.marginMD),
-              _buildCertificateList(),
+              _buildCertificateList(context),
               SizedBox(height: AppSizes.marginLG),
-              _buildOpenPdfButton(),
+              _buildOpenPdfButton(context),
               SizedBox(height: AppSizes.marginMD),
             ],
           ),
@@ -35,33 +35,33 @@ class MyCertificatesPage extends StatelessWidget {
   }
 
   // Header
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
     return Text(
-      'My certificates',
+      AppLocalizations.of(context)!.myCertificates,
       style: AppFonts.heading3,
     );
   }
 
   // Certificate List
-  Widget _buildCertificateList() {
+  Widget _buildCertificateList(BuildContext context) {
     return Column(
       children: [
         _buildCertificateTile(
-          title: 'Baptism Certificate',
-          subtitle: 'Approved · PDF ready',
-          status: 'Download',
+          title: AppLocalizations.of(context)!.baptismCertificate,
+          subtitle: AppLocalizations.of(context)!.approvedPdfReady,
+          status: AppLocalizations.of(context)!.download,
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildCertificateTile(
-          title: 'Parish Membership / NOC',
-          subtitle: 'Pending verification',
-          status: 'Pending',
+          title: AppLocalizations.of(context)!.parishMembershipNoc,
+          subtitle: AppLocalizations.of(context)!.pendingVerification2,
+          status: AppLocalizations.of(context)!.pending,
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildCertificateTile(
-          title: 'Confirmation Certificate',
-          subtitle: 'Approved · PDF ready',
-          status: 'Download',
+          title: AppLocalizations.of(context)!.confirmationCertificate,
+          subtitle: AppLocalizations.of(context)!.approvedPdfReady,
+          status: AppLocalizations.of(context)!.download,
         ),
       ],
     );
@@ -89,6 +89,7 @@ class MyCertificatesPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -107,20 +108,22 @@ class MyCertificatesPage extends StatelessWidget {
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                status,
-                style: AppFonts.caption.copyWith(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w600,
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  status,
+                  style: AppFonts.caption.copyWith(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -131,10 +134,12 @@ class MyCertificatesPage extends StatelessWidget {
   }
 
   // Open Selected PDF Button
-  Widget _buildOpenPdfButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+  Widget _buildOpenPdfButton(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Open selected PDF
@@ -148,7 +153,7 @@ class MyCertificatesPage extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Open selected PDF',
+          AppLocalizations.of(context)!.openSelectedPdf,
           style: AppFonts.button,
         ),
       ),

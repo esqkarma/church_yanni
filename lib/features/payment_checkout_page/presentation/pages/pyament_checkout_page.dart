@@ -1,3 +1,4 @@
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,17 +18,16 @@ class PaymentCheckoutPage extends StatefulWidget {
 class _PaymentCheckoutPageState extends State<PaymentCheckoutPage> {
   int _selectedMethodIndex = 0;
 
-  final List<String> _paymentMethods = [
-    'UPI · Google Pay / PhonePe / Paytm / BHIM',
-    'Scan QR code',
-    'Debit / Credit Card',
-    'Net Banking',
+  List<String> get _paymentMethods => [
+    AppLocalizations.of(context)!.upiApps,
+    AppLocalizations.of(context)!.scanQrCode,
+    AppLocalizations.of(context)!.debitCreditCard,
+    AppLocalizations.of(context)!.netBanking,
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
@@ -59,7 +59,7 @@ class _PaymentCheckoutPageState extends State<PaymentCheckoutPage> {
   // Header
   Widget _buildHeader() {
     return Text(
-      'Payment checkout',
+      AppLocalizations.of(context)!.paymentCheckout,
       style: AppFonts.heading3,
     );
   }
@@ -78,27 +78,30 @@ class _PaymentCheckoutPageState extends State<PaymentCheckoutPage> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
+                flex: 2,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Parish offering',
+                  AppLocalizations.of(context)!.parishOffering,
                   style: AppFonts.title.copyWith(
                     fontSize: AppSizes.fontMD,
                   ),
                 ),
                 SizedBox(height: AppSizes.marginXS),
                 Text(
-                  'General contribution',
+                  AppLocalizations.of(context)!.generalContribution,
                   style: AppFonts.caption,
                 ),
               ],
             ),
           ),
           SizedBox(width: AppSizes.marginSM),
-          Text(
-            '₹1,000',
-            style: AppFonts.heading3,
+          Flexible(
+            child: Text(
+              '₹1,000',
+              style: AppFonts.heading3,
+            ),
           ),
         ],
       ),
@@ -111,7 +114,7 @@ class _PaymentCheckoutPageState extends State<PaymentCheckoutPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Choose payment method',
+          AppLocalizations.of(context)!.choosePaymentMethod,
           style: AppFonts.title.copyWith(
             fontSize: AppSizes.fontMD,
           ),
@@ -125,7 +128,7 @@ class _PaymentCheckoutPageState extends State<PaymentCheckoutPage> {
                   index: index,
                   label: _paymentMethods[index],
                 ),
-                if (index != _paymentMethods.length - 1) _buildDivider(),
+                if (index != _paymentMethods.length - 1) const Divider(),
               ],
             );
           }),
@@ -178,27 +181,24 @@ class _PaymentCheckoutPageState extends State<PaymentCheckoutPage> {
     );
   }
 
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
-    );
-  }
-
   // Total Payable Row
   Widget _buildTotalPayableRow() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          'Total payable',
-          style: AppFonts.heading3,
+        Expanded(
+          child: Text(
+            AppLocalizations.of(context)!.totalPayable,
+            style: AppFonts.heading3,
+          ),
         ),
-        Text(
-          '₹1,000',
-          style: AppFonts.heading3,
+        SizedBox(width: AppSizes.marginSM),
+        Flexible(
+          child: Text(
+            '₹1,000',
+            textAlign: TextAlign.end,
+            style: AppFonts.heading3,
+          ),
         ),
       ],
     );
@@ -206,9 +206,11 @@ class _PaymentCheckoutPageState extends State<PaymentCheckoutPage> {
 
   // Pay Button
   Widget _buildPayButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           context.push(AppRoutesConstants.paymentReceiptPage);
@@ -222,7 +224,7 @@ class _PaymentCheckoutPageState extends State<PaymentCheckoutPage> {
           ),
         ),
         child: Text(
-          'Pay ₹1,000',
+          AppLocalizations.of(context)!.pay1000,
           style: AppFonts.button,
         ),
       ),
@@ -233,7 +235,7 @@ class _PaymentCheckoutPageState extends State<PaymentCheckoutPage> {
   Widget _buildFooterNote() {
     return Center(
       child: Text(
-        'Secure payment flow · Demo only',
+        AppLocalizations.of(context)!.securePaymentFlowDemoOnly,
         style: AppFonts.caption.copyWith(
           color: AppColors.textLight,
         ),

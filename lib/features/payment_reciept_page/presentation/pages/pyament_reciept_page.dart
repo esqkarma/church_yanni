@@ -1,3 +1,4 @@
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,7 +14,6 @@ class PaymentReceiptPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
@@ -22,15 +22,15 @@ class PaymentReceiptPage extends StatelessWidget {
           ),
           child: Column(
             children: [
-              _buildReceiptCard(),
+              _buildReceiptCard(context),
               SizedBox(height: AppSizes.marginLG),
-              _buildDownloadButton(),
+              _buildDownloadButton(context),
               SizedBox(height: AppSizes.marginSM),
-              _buildShareButton(),
+              _buildShareButton(context),
               SizedBox(height: AppSizes.marginMD),
               TextButton(onPressed: (){
                 context.go(AppRoutesConstants.paymentPage);
-              }, child: Text('close'))
+              }, child: Text(AppLocalizations.of(context)!.close))
             ],
           ),
         ),
@@ -39,7 +39,7 @@ class PaymentReceiptPage extends StatelessWidget {
   }
 
   // Main Receipt Card
-  Widget _buildReceiptCard() {
+  Widget _buildReceiptCard(BuildContext context) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(AppSizes.paddingLG),
@@ -69,7 +69,7 @@ class PaymentReceiptPage extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppSizes.radiusXL),
             ),
             child: Text(
-              'PAYMENT SUCCESSFUL',
+              AppLocalizations.of(context)!.paymentSuccessful,
               style: AppFonts.caption.copyWith(
                 color: AppColors.primary,
                 fontWeight: FontWeight.w600,
@@ -87,7 +87,7 @@ class PaymentReceiptPage extends StatelessWidget {
 
           // Receipt Reference
           Text(
-            'Official parish receipt · Receipt #SM-2026-00981',
+            AppLocalizations.of(context)!.officialParishReceipt('SM-2026-00981'),
             textAlign: TextAlign.center,
             style: AppFonts.caption.copyWith(
               color: AppColors.textLight,
@@ -97,7 +97,7 @@ class PaymentReceiptPage extends StatelessWidget {
 
           // Details Title
           Text(
-            'Payment details',
+            AppLocalizations.of(context)!.paymentDetails,
             style: AppFonts.title.copyWith(
               fontSize: AppSizes.fontMD,
             ),
@@ -106,23 +106,23 @@ class PaymentReceiptPage extends StatelessWidget {
 
           // Details Rows
           _buildDetailRow(
-            label: 'Category',
-            value: 'General Offering',
+            label: AppLocalizations.of(context)!.category,
+            value: AppLocalizations.of(context)!.generalOffering,
           ),
-          _buildDivider(),
+          const Divider(),
           _buildDetailRow(
-            label: 'Date',
-            value: '05 Dec 2026',
+            label: AppLocalizations.of(context)!.date,
+            value: AppLocalizations.of(context)!.label05Dec2026,
           ),
-          _buildDivider(),
+          const Divider(),
           _buildDetailRow(
-            label: 'Payment mode',
+            label: AppLocalizations.of(context)!.paymentMode,
             value: 'UPI',
           ),
-          _buildDivider(),
+          const Divider(),
           _buildDetailRow(
-            label: 'Parish',
-            value: 'St. Mary’s Parish',
+            label: AppLocalizations.of(context)!.parish,
+            value: AppLocalizations.of(context)!.stMarySParish,
           ),
         ],
       ),
@@ -139,15 +139,20 @@ class PaymentReceiptPage extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            label,
-            style: AppFonts.bodySecondary,
+          Expanded(
+            child: Text(
+              label,
+              style: AppFonts.bodySecondary,
+            ),
           ),
           SizedBox(width: AppSizes.marginSM),
-          Text(
-            value,
-            style: AppFonts.body.copyWith(
-              fontWeight: FontWeight.w600,
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: AppFonts.body.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -155,20 +160,13 @@ class PaymentReceiptPage extends StatelessWidget {
     );
   }
 
-  // Divider
-  Widget _buildDivider() {
-    return Divider(
-      color: AppColors.divider,
-      thickness: 1,
-      height: 1,
-    );
-  }
-
   // Download PDF Button
-  Widget _buildDownloadButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+  Widget _buildDownloadButton(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Download PDF receipt
@@ -182,7 +180,7 @@ class PaymentReceiptPage extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Download PDF Receipt',
+          AppLocalizations.of(context)!.downloadPdfReceipt,
           style: AppFonts.button,
         ),
       ),
@@ -190,10 +188,12 @@ class PaymentReceiptPage extends StatelessWidget {
   }
 
   // Share via WhatsApp Button
-  Widget _buildShareButton() {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSizes.buttonHeight,
+  Widget _buildShareButton(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        minWidth: double.infinity,
+        minHeight: AppSizes.buttonHeight,
+      ),
       child: ElevatedButton(
         onPressed: () {
           // TODO: Share receipt via WhatsApp
@@ -207,7 +207,7 @@ class PaymentReceiptPage extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Share via WhatsApp',
+          AppLocalizations.of(context)!.shareViaWhatsapp,
           style: AppFonts.button.copyWith(
             color: AppColors.primary,
           ),

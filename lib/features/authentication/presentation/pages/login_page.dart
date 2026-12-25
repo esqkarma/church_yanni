@@ -1,3 +1,4 @@
+import 'package:church_user/features/authentication/presentation/pages/widgets/auth_illustration.dart';
 import 'package:church_user/core/app_routers/app_routes_constants.dart';
 import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:church_user/core/theme/app_colors.dart';
@@ -54,14 +55,19 @@ class _LoginPageState extends State<LoginPage>
     super.dispose();
   }
 
-  void changeLanguage(String languageCode){
-    context.read<LanguageBloc>().add(ChangeLanguageEvent(languageCode: languageCode));
+  void changeLanguage(String languageCode) {
+    context.read<LanguageBloc>().add(
+      ChangeLanguageEvent(languageCode: languageCode),
+    );
     context.pop();
   }
 
   @override
   Widget build(BuildContext context) {
-          final l10n = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
+    final tabHeight =
+        MediaQuery.textScalerOf(context).scale(AppSizes.fontSM) * 2.5 +
+        AppSizes.paddingSM;
     return Scaffold(
       backgroundColor: AppColors.white,
       appBar: AppAppBar(
@@ -71,18 +77,26 @@ class _LoginPageState extends State<LoginPage>
           IconButton(
             onPressed: () {
               //showing language bottom sheet
-              AppBottomSheet.show(context: context, title: l10n!.chooseLanguage, child: Column(children: [
-                ListTile(title: Text(l10n.english),onTap:(){
-                  changeLanguage('en');
-                } ),
-                ListTile(title: Text(l10n.malayalam),
-                onTap: (){
-                  changeLanguage('ml');
-                },
+              AppBottomSheet.show(
+                context: context,
+                title: l10n!.chooseLanguage,
+                child: Column(
+                  children: [
+                    ListTile(
+                      title: Text(l10n.english),
+                      onTap: () {
+                        changeLanguage('en');
+                      },
+                    ),
+                    ListTile(
+                      title: Text(l10n.malayalam),
+                      onTap: () {
+                        changeLanguage('ml');
+                      },
+                    ),
+                  ],
                 ),
-              ],));
-
-           
+              );
             },
             icon: Icon(Icons.translate_outlined),
           ),
@@ -101,17 +115,14 @@ class _LoginPageState extends State<LoginPage>
                       vertical: AppSizes.paddingLG,
                     ),
                     child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 440),
+                      constraints: const BoxConstraints(
+                        maxWidth: AppSizes.formMaxWidth,
+                      ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          // Church icon
-                          Icon(
-                            Icons.add,
-                            size: AppSizes.iconLG,
-                            color: AppColors.primary,
-                          ),
+                          const AuthIllustration(AuthIllustration.login),
 
                           SizedBox(height: AppSizes.paddingSM),
 
@@ -128,7 +139,6 @@ class _LoginPageState extends State<LoginPage>
 
                           // Login tabs
                           Container(
-                            height: AppSizes.buttonHeight * 0.9,
                             padding: EdgeInsets.all(AppSizes.paddingXS),
                             decoration: BoxDecoration(
                               color: AppColors.background,
@@ -138,6 +148,9 @@ class _LoginPageState extends State<LoginPage>
                             ),
                             child: TabBar(
                               controller: _tabController,
+                              labelPadding: EdgeInsets.symmetric(
+                                horizontal: AppSizes.paddingXS,
+                              ),
 
                               onTap: (index) {
                                 _isMobileLogin.value = index == 0;
@@ -157,9 +170,23 @@ class _LoginPageState extends State<LoginPage>
                                 fontWeight: FontWeight.w700,
                               ),
                               unselectedLabelStyle: AppFonts.caption,
-                              tabs:  [
-                                Tab(text: l10n!.mobile),
-                                Tab(text: '${l10n!.memberId} / ${l10n!.email}'),
+                              tabs: [
+                                Tab(
+                                  height: tabHeight,
+                                  child: Text(
+                                    l10n.mobile,
+                                    textAlign: TextAlign.center,
+                                    maxLines: 2,
+                                  ),
+                                ),
+                                Tab(
+                                  height: tabHeight,
+                                  child: Text(
+                                    l10n.memberIdOrEmail,
+                                    textAlign: TextAlign.center,
+                                    maxLines: 2,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -182,8 +209,7 @@ class _LoginPageState extends State<LoginPage>
                                       children: [
                                         if (isMobile) ...[
                                           AppTextField(
-                                            label: l10n!
-                                                .mobileNumberHint,
+                                            label: l10n!.mobileNumberHint,
                                             controller: mobileController,
                                             hint: '+91 98765 43210',
                                             keyboardType: TextInputType.phone,
@@ -195,11 +221,13 @@ class _LoginPageState extends State<LoginPage>
                                           >(
                                             builder: (context, state) {
                                               return AppTextField(
-                                                label:
-                                                    '${l10n!.memberId}/ ${l10n!.email}',
+                                                label: AppLocalizations.of(
+                                                  context,
+                                                )!.memberIdOrEmail,
                                                 controller: memberController,
-                                                hint:
-                                                    state.locale == Locale('en')?"Enter your Member ID or Email":"${"${l10n!.your} "}${l10n!.memberId}/${"${l10n!.email} "}${l10n!.enter}",
+                                                hint: AppLocalizations.of(
+                                                  context,
+                                                )!.enterYourMemberIdOrEmail,
                                                 keyboardType:
                                                     TextInputType.emailAddress,
                                               );
@@ -207,23 +235,20 @@ class _LoginPageState extends State<LoginPage>
                                           ),
 
                                           SizedBox(height: AppSizes.paddingMD),
-                                             BlocBuilder<
+                                          BlocBuilder<
                                             LanguageBloc,
                                             LanguageState
                                           >(
                                             builder: (context, state) {
                                               return AppPasswordField(
-                                                label:
-                                                    l10n!.password,
+                                                label: l10n!.password,
                                                 controller: passwordController,
-                                                hint:
-                                                    state.locale == Locale('en')?"Enter your password":"${"${l10n!.your} "}${"${l10n!.password} "}${l10n!.enter}",
-                                            
+                                                hint: AppLocalizations.of(
+                                                  context,
+                                                )!.enterYourPassword,
                                               );
                                             },
                                           ),
-
-                                    
                                         ],
                                       ],
                                     ),
@@ -232,18 +257,20 @@ class _LoginPageState extends State<LoginPage>
                                   SizedBox(height: AppSizes.paddingMD),
 
                                   // Dynamic login button
-                                  SizedBox(
-                                    height: AppSizes.buttonHeight * 0.9,
+                                  ConstrainedBox(
+                                    constraints: BoxConstraints(
+                                      minHeight: AppSizes.buttonHeight * 0.9,
+                                    ),
                                     child: ElevatedButton(
                                       onPressed: () {
-                                         context.push(
-                                              AppRoutesConstants.wardLeaderDashboardPage,
-                                            );
+                                        context.push(
+                                          AppRoutesConstants.homePage,
+                                        );
                                         // if (isMobile) {
                                         //   if (mobileController.text
                                         //       .trim()
                                         //       .isEmpty) {
-                                        //     _showMessage(
+                                        //     AppSnackBar.error(context,
                                         //       'Please enter your mobile number',
                                         //     );
                                         //     return;
@@ -260,14 +287,14 @@ class _LoginPageState extends State<LoginPage>
                                         //   if (memberController.text
                                         //       .trim()
                                         //       .isEmpty) {
-                                        //     _showMessage(
+                                        //     AppSnackBar.error(context,
                                         //       'Please enter your Member ID or Email',
                                         //     );
                                         //     return;
                                         //   }
 
                                         //   if (passwordController.text.isEmpty) {
-                                        //     _showMessage(
+                                        //     AppSnackBar.error(context,
                                         //       'Please enter your password',
                                         //     );
                                         //     return;
@@ -287,11 +314,7 @@ class _LoginPageState extends State<LoginPage>
                                         ),
                                       ),
                                       child: Text(
-                                        isMobile
-                                            ? l10n!
-                                                  .sendOtp
-                                            : l10n!
-                                                  .signIn,
+                                        isMobile ? l10n!.sendOtp : l10n!.signIn,
                                         style: AppFonts.button,
                                       ),
                                     ),
@@ -309,8 +332,7 @@ class _LoginPageState extends State<LoginPage>
                               alignment: WrapAlignment.center,
                               children: [
                                 Text(
-                                  l10n!
-                                      .dontYouHaveAnAccount,
+                                  l10n!.dontYouHaveAnAccount,
                                   style: AppFonts.caption,
                                 ),
                                 GestureDetector(
@@ -320,8 +342,7 @@ class _LoginPageState extends State<LoginPage>
                                     );
                                   },
                                   child: Text(
-                                    l10n!
-                                        .familyRegistration,
+                                    l10n!.familyRegistration,
 
                                     style: AppFonts.caption.copyWith(
                                       color: AppColors.primary,
@@ -346,9 +367,4 @@ class _LoginPageState extends State<LoginPage>
     );
   }
 
-  // Show validation message
-  void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
-  }
 }

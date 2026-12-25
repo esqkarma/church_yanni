@@ -1,3 +1,4 @@
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -16,12 +17,15 @@ class MyPrayerRequestsPage extends StatefulWidget {
 class _MyPrayerRequestsPageState extends State<MyPrayerRequestsPage> {
   int _selectedTabIndex = 0;
 
-  final List<String> _tabs = ['All', 'Prayer', 'Mass'];
+  List<String> get _tabs => [
+    AppLocalizations.of(context)!.all,
+    AppLocalizations.of(context)!.prayer,
+    AppLocalizations.of(context)!.mass,
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
@@ -47,7 +51,7 @@ class _MyPrayerRequestsPageState extends State<MyPrayerRequestsPage> {
   // Header
   Widget _buildHeader() {
     return Text(
-      'My submitted requests',
+      AppLocalizations.of(context)!.mySubmittedRequests,
       style: AppFonts.heading3,
     );
   }
@@ -106,21 +110,21 @@ class _MyPrayerRequestsPageState extends State<MyPrayerRequestsPage> {
     return Column(
       children: [
         _buildRequestTile(
-          title: 'Prayer request · Family health',
-          subtitle: 'Submitted',
-          status: 'Submitted',
+          title: AppLocalizations.of(context)!.prayerRequestFamilyHealth,
+          subtitle: AppLocalizations.of(context)!.submitted,
+          status: AppLocalizations.of(context)!.submitted,
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildRequestTile(
-          title: 'Mass intention ·\nThanksgiving',
-          subtitle: 'Scheduled for Mass',
-          status: 'Scheduled for Mass',
+          title: AppLocalizations.of(context)!.massIntentionThanksgiving,
+          subtitle: AppLocalizations.of(context)!.scheduledForMass,
+          status: AppLocalizations.of(context)!.scheduledForMass,
         ),
         SizedBox(height: AppSizes.marginSM),
         _buildRequestTile(
-          title: 'Prayer request · Departed soul',
-          subtitle: 'Prayed For',
-          status: 'Prayed For',
+          title: AppLocalizations.of(context)!.prayerRequestDepartedSoul,
+          subtitle: AppLocalizations.of(context)!.prayedFor,
+          status: AppLocalizations.of(context)!.prayedFor,
         ),
       ],
     );
@@ -132,7 +136,7 @@ class _MyPrayerRequestsPageState extends State<MyPrayerRequestsPage> {
     required String subtitle,
     required String status,
   }) {
-    final isSubmitted = status == 'Submitted';
+    final isSubmitted = status == AppLocalizations.of(context)!.submitted;
 
     return InkWell(
       onTap: () {
@@ -149,6 +153,7 @@ class _MyPrayerRequestsPageState extends State<MyPrayerRequestsPage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
+                flex: 2,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -167,24 +172,26 @@ class _MyPrayerRequestsPageState extends State<MyPrayerRequestsPage> {
               ),
             ),
             SizedBox(width: AppSizes.marginSM),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingSM,
-                vertical: AppSizes.paddingXS,
-              ),
-              decoration: BoxDecoration(
-                color: isSubmitted
-                    ? AppColors.warning.withOpacity(0.1)
-                    : AppColors.background,
-                borderRadius: BorderRadius.circular(AppSizes.radiusXL),
-              ),
-              child: Text(
-                status,
-                style: AppFonts.caption.copyWith(
+            Flexible(
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingSM,
+                  vertical: AppSizes.paddingXS,
+                ),
+                decoration: BoxDecoration(
                   color: isSubmitted
-                      ? AppColors.warning
-                      : AppColors.success,
-                  fontWeight: FontWeight.w600,
+                      ? AppColors.warning.withOpacity(0.1)
+                      : AppColors.background,
+                  borderRadius: BorderRadius.circular(AppSizes.radiusXL),
+                ),
+                child: Text(
+                  status,
+                  style: AppFonts.caption.copyWith(
+                    color: isSubmitted
+                        ? AppColors.warning
+                        : AppColors.success,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),

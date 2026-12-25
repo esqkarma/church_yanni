@@ -1,3 +1,5 @@
+import 'package:church_user/shared/widgets/app_snackbar/app_snack_bar.dart';
+import 'package:church_user/core/language/l10n/generated/app_localizations.dart';
 
 import 'dart:async';
 
@@ -11,11 +13,7 @@ class VerifyNumberPage extends StatefulWidget {
   final ValueChanged<String>? onVerify;
   final VoidCallback? onResendOtp;
 
-  const VerifyNumberPage({
-    super.key,
-    this.onVerify,
-    this.onResendOtp,
-  });
+  const VerifyNumberPage({super.key, this.onVerify, this.onResendOtp});
 
   @override
   State<VerifyNumberPage> createState() => _VerifyNumberPageState();
@@ -24,14 +22,14 @@ class VerifyNumberPage extends StatefulWidget {
 class _VerifyNumberPageState extends State<VerifyNumberPage> {
   static const int _initialSeconds = 28;
 
-  final List<TextEditingController> _controllers =
-      List.generate(6, (_) => TextEditingController());
+  final List<TextEditingController> _controllers = List.generate(
+    6,
+    (_) => TextEditingController(),
+  );
 
-  final List<FocusNode> _focusNodes =
-      List.generate(6, (_) => FocusNode());
+  final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
 
-  final ValueNotifier<int> _remainingSeconds =
-      ValueNotifier(_initialSeconds);
+  final ValueNotifier<int> _remainingSeconds = ValueNotifier(_initialSeconds);
 
   final ValueNotifier<bool> _isOtpComplete = ValueNotifier(false);
 
@@ -97,10 +95,9 @@ class _VerifyNumberPageState extends State<VerifyNumberPage> {
 
   void _verifyOtp() {
     if (!_isOtpComplete.value) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter the 6-digit verification code'),
-        ),
+      AppSnackBar.error(
+        context,
+        AppLocalizations.of(context)!.pleaseEnterThe6DigitVerificationCode,
       );
       return;
     }
@@ -132,10 +129,13 @@ class _VerifyNumberPageState extends State<VerifyNumberPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppAppBar(title: "OTP Verification" ,showBackButton: true,),
+      appBar: AppAppBar(
+        title: AppLocalizations.of(context)!.otpVerification,
+        showBackButton: true,
+      ),
       backgroundColor: AppColors.white,
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(
             horizontal: AppSizes.paddingLG,
             vertical: AppSizes.paddingLG,
@@ -145,7 +145,7 @@ class _VerifyNumberPageState extends State<VerifyNumberPage> {
             children: [
               // Heading
               Text(
-                'Verify your number',
+                AppLocalizations.of(context)!.verifyNumber,
                 style: AppFonts.title.copyWith(
                   color: AppColors.textPrimary,
                   fontWeight: FontWeight.w700,
@@ -156,7 +156,7 @@ class _VerifyNumberPageState extends State<VerifyNumberPage> {
 
               // Description
               Text(
-                'Enter the 6-digit code sent to your registered mobile number.',
+                AppLocalizations.of(context)!.enterOtpDescription,
                 style: AppFonts.caption.copyWith(
                   color: AppColors.textSecondary,
                 ),
@@ -185,8 +185,10 @@ class _VerifyNumberPageState extends State<VerifyNumberPage> {
               ValueListenableBuilder<bool>(
                 valueListenable: _isOtpComplete,
                 builder: (context, isComplete, child) {
-                  return SizedBox(
-                    height: AppSizes.buttonHeight * 0.9,
+                  return ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: AppSizes.buttonHeight * 0.9,
+                    ),
                     child: ElevatedButton(
                       onPressed: _verifyOtp,
                       style: ElevatedButton.styleFrom(
@@ -200,7 +202,7 @@ class _VerifyNumberPageState extends State<VerifyNumberPage> {
                         ),
                       ),
                       child: Text(
-                        'Verify & Continue',
+                        AppLocalizations.of(context)!.verifyContinue,
                         style: AppFonts.button.copyWith(
                           fontSize: AppSizes.fontSM,
                         ),
@@ -219,7 +221,8 @@ class _VerifyNumberPageState extends State<VerifyNumberPage> {
                   builder: (context, seconds, child) {
                     if (seconds > 0) {
                       return Text(
-                        'Resend code in ${_formatTime(seconds)}',
+                        AppLocalizations.of(context)!
+                            .resendCodeIn(_formatTime(seconds)),
                         style: AppFonts.caption.copyWith(
                           color: AppColors.textSecondary,
                         ),
@@ -229,7 +232,7 @@ class _VerifyNumberPageState extends State<VerifyNumberPage> {
                     return TextButton(
                       onPressed: _resendOtp,
                       child: Text(
-                        'Resend code',
+                        AppLocalizations.of(context)!.resendCode,
                         style: AppFonts.caption.copyWith(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w600,
@@ -255,9 +258,7 @@ class _VerifyNumberPageState extends State<VerifyNumberPage> {
         keyboardType: TextInputType.number,
         textAlign: TextAlign.center,
         maxLength: 1,
-        style: AppFonts.title.copyWith(
-          color: AppColors.textPrimary,
-        ),
+        style: AppFonts.title.copyWith(color: AppColors.textPrimary),
         inputFormatters: const [],
         decoration: InputDecoration(
           counterText: '',
@@ -266,16 +267,11 @@ class _VerifyNumberPageState extends State<VerifyNumberPage> {
           fillColor: AppColors.white,
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-            borderSide: const BorderSide(
-              color: AppColors.border,
-            ),
+            borderSide: const BorderSide(color: AppColors.border),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(AppSizes.radiusMD),
-            borderSide: const BorderSide(
-              color: AppColors.primary,
-              width: 1.5,
-            ),
+            borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
           ),
         ),
         onChanged: (value) => _onOtpChanged(value, index),
